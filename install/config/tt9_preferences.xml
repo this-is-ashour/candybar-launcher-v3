@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="key_filter_clear">20</string>
+    <boolean name="language_403177" value="false" />
+    <boolean name="language_468647" value="false" />
+    <boolean name="language_184019" value="false" />
+    <boolean name="language_505934" value="false" />
+    <boolean name="language_364580" value="false" />
+    <boolean name="language_672400" value="false" />
+    <boolean name="language_231650" value="false" />
+    <boolean name="language_407950" value="false" />
+    <boolean name="language_481590" value="false" />
+    <boolean name="language_54645" value="false" />
+    <boolean name="language_873203" value="false" />
+    <boolean name="language_282900" value="false" />
+    <string name="key_shift">17</string>
+    <string name="key_space_korean">17</string>
+    <string name="key_next_input_mode">18</string>
+    <string name="key_filter_suggestions">19</string>
+    <boolean name="language_502337" value="false" />
+    <boolean name="language_707250" value="false" />
+    <string name="key_next_suggestion">22</string>
+    <boolean name="language_596550" value="false" />
+    <boolean name="language_592528" value="false" />
+    <boolean name="language_855651" value="false" />
+    <boolean name="hotkeys_v5" value="true" />
+    <boolean name="language_627747" value="false" />
+    <boolean name="language_140745" value="false" />
+    <int name="pref_input_mode" value="1" />
+    <string name="key_backspace">4</string>
+    <boolean name="language_856314" value="false" />
+    <set name="pref_languages">
+        <string>453</string>
+    </set>
+    <int name="pref_text_case" value="2" />
+    <string name="key_add_word">0</string>
+    <string name="key_command_palette">-17</string>
+    <string name="key_next_language">-18</string>
+    <boolean name="language_665225" value="false" />
+    <boolean name="language_668300" value="false" />
+    <boolean name="language_410000" value="false" />
+    <string name="key_previous_suggestion">21</string>
+    <boolean name="language_301350" value="false" />
+    <boolean name="language_510450" value="false" />
+    <boolean name="language_168100" value="false" />
+    <boolean name="language_598600" value="false" />
+    <boolean name="language_628325" value="false" />
+    <boolean name="language_305450" value="false" />
+    <boolean name="language_453" value="true" />
+    <string name="key_show_settings">0</string>
+    <boolean name="language_597381" value="false" />
+    <string name="key_edit_text">0</string>
+    <boolean name="language_610900" value="false" />
+    <boolean name="language_697000" value="false" />
+    <boolean name="language_468421" value="false" />
+    <string name="key_select_keyboard">0</string>
+    <boolean name="language_468264" value="false" />
+    <boolean name="language_601579" value="false" />
+    <boolean name="dictionary_notifications" value="true" />
+    <string name="key_voice_input">0</string>
+    <int name="pref_input_language" value="453" />
+    <boolean name="language_46330" value="false" />
+    <string name="pref_layout_type">2</string>
+    <string name="pref_punctuation_453">.,?!':;-_()/"&amp;~`&#10;</string>
+</map>

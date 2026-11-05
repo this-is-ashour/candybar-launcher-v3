@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!-- Candybar launcher: K-series (Cyber-shot) style theme, own design, Sony Ericsson Theme.xml format -->
+<Sony_Ericsson_theme version="4.5">
+  <Background Color="0x1a1c1f"/>
+  <Background_image Source="wallpaper.png"/>
+  <Desktop_image Source="wallpaper.png"/>
+  <Standby_image Source="wallpaper.png"/>
+  <Desktop_title_text Color="0xffffff"/>
+  <Title_text Color="0xffffff"/>
+  <Title Color="0x4a5058"/>
+  <Text Color="0xe6e9ec"/>
+  <Highlight Color="0x2f79c8"/>
+  <Highlight_text Color="0xffffff"/>
+  <Popup Color="0x26292d"/>
+  <Popup_frame Color="0x8c939b"/>
+  <Popup_text Color="0xe6e9ec"/>
+  <Popup_highlight Color="0x2f79c8"/>
+  <Popup_highlight_text Color="0xffffff"/>
+  <Popup_scrollbar_background Color="0x4a5058"/>
+  <Popup_scrollbar_slider Color="0x2f79c8"/>
+  <Scrollbar_background Color="0x4a5058"/>
+  <Scrollbar_slider Color="0x2f79c8"/>
+  <Softkey_text_left Color="0xffffff"/>
+  <Softkey_text_right Color="0xffffff"/>
+  <Statusbar_clock Color="0xffffff"/>
+  <Standby_time Color="0xffffff"/>
+  <Standby_time_outline Color="0x000000"/>
+  <Standby_operatorname_text Color="0xc9d1d9"/>
+  <Standby_operatorname_outline Color="0x000000"/>
+</Sony_Ericsson_theme>

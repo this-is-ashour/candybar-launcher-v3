@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.candybar.launcher'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.simple.launcher' // stock name the framework expects, see com.simple.launcher.Launcher
+        minSdk 19
+        targetSdk 19
+        // Minutes since 2026-01-01: every build is newer than the /system/priv-app copy, so KitKat keeps
+        // the /data update across reboots (it drops updates whose versionCode is not higher).
+        versionCode 1000 + (int) ((System.currentTimeMillis() - 1767225600000L) / 60000L)
+        versionName '0.1'
+    }
+    signingConfigs {
+        debug {
+            storeFile rootProject.file('keystore/debug.keystore')
+            storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android'
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    lint { abortOnError false; checkReleaseBuilds false }
+}

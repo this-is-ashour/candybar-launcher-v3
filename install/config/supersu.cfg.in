@@ -1,0 +1,16 @@
+[default]
+notify=0
+log=1
+wait=10
+access=2
+respectcm=1
+trustsystem=0
+enablemultiuser=0
+enableduringboot=1
+
+[com.simple.launcher]
+uid=@APPID_LAUNCHER@
+access=1
+
+[ADB shell]
+access=1

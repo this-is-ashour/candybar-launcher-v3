@@ -1,0 +1,12 @@
+build/
+app/build/
+phoneai/build/
+.gradle/
+app/src/main/assets/
+*.apk
+!install/root/*.apk
+local.properties
+samples/
+dist/
+install/cache/
+.DS_Store

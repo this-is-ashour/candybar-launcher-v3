@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!-- Candybar launcher: W810i-style orange Walkman theme, written in the Sony Ericsson Theme.xml format -->
+<Sony_Ericsson_theme version="4.5">
+  <Background Color="0xff7a0a"/>
+  <Background_image Source="wallpaper.png"/>
+  <Desktop_image Source="wallpaper.png"/>
+  <Standby_image Source="wallpaper.png"/>
+  <Desktop_title_text Color="0xffffff"/>
+  <Title_text Color="0xffffff"/>
+  <Title Color="0xc44500"/>
+  <Text Color="0xffffff"/>
+  <Highlight Color="0xffffff"/>
+  <Highlight_text Color="0xe05a00"/>
+  <Popup Color="0xffffff"/>
+  <Popup_frame Color="0xc44500"/>
+  <Popup_text Color="0x333333"/>
+  <Popup_highlight Color="0xff7a0a"/>
+  <Popup_highlight_text Color="0xffffff"/>
+  <Popup_scrollbar_background Color="0xdddddd"/>
+  <Popup_scrollbar_slider Color="0xff7a0a"/>
+  <Scrollbar_background Color="0xc44500"/>
+  <Scrollbar_slider Color="0xffffff"/>
+  <Softkey_text_left Color="0xffffff"/>
+  <Softkey_text_right Color="0xffffff"/>
+  <Statusbar_clock Color="0xffffff"/>
+  <Standby_time Color="0xffffff"/>
+  <Standby_time_outline Color="0xb34700"/>
+  <Standby_operatorname_text Color="0xffffff"/>
+  <Standby_operatorname_outline Color="0xb34700"/>
+</Sony_Ericsson_theme>

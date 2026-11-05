@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320">
+  <!-- K-series / Cyber-shot style graphite wallpaper with a lens motif (own artwork) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3d42"/><stop offset="0.6" stop-color="#1a1c1f"/><stop offset="1" stop-color="#0b0c0d"/>
+    </linearGradient>
+    <radialGradient id="lens" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0b1a2e"/><stop offset="0.55" stop-color="#14365c"/>
+      <stop offset="0.8" stop-color="#5f7d99"/><stop offset="1" stop-color="#20262c"/>
+    </radialGradient>
+    <radialGradient id="glare" cx="0.35" cy="0.3" r="0.4">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="320" fill="url(#bg)"/>
+  <g transform="translate(168 232)">
+    <circle r="78" fill="#2a2d31" stroke="#8c939b" stroke-width="3"/>
+    <circle r="64" fill="none" stroke="#5a6067" stroke-width="2"/>
+    <circle r="52" fill="url(#lens)"/>
+    <circle r="52" fill="url(#glare)"/>
+    <circle r="20" fill="#061020"/>
+  </g>
+  <rect x="0" y="150" width="240" height="1" fill="#ffffff" fill-opacity="0.06"/>
+</svg>

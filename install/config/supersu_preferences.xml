@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <null name="config_com.simple.launcher_pin" />
+    <string name="config_default_logformat">31122359</string>
+    <int name="config_ADB shell_forceuser" value="-1" />
+    <string name="config_com.simple.launcher_access">grant</string>
+    <boolean name="dev_permisison_warning" value="false" />
+    <boolean name="enforce_permission" value="false" />
+    <string name="config_ADB shell_wait">-1</string>
+    <boolean name="refresh" value="true" />
+    <string name="config_ADB shell_access">grant</string>
+    <string name="config_default_access">prompt</string>
+    <int name="config_ADB shell_expireselect" value="-1" />
+    <boolean name="config_default_notify" value="false" />
+    <boolean name="freeload" value="false" />
+    <boolean name="survival" value="false" />
+    <boolean name="config_default_trustsystem" value="false" />
+    <boolean name="config_default_enableduringboot" value="true" />
+    <int name="shown_follow" value="1" />
+    <string name="config_ADB shell_forceshell"></string>
+    <string name="config_default_logage">3</string>
+    <string name="locale"></string>
+    <string name="config_com.simple.launcher_forceshell"></string>
+    <boolean name="config_default_enablemultiuser" value="false" />
+    <boolean name="shown_backup" value="true" />
+    <boolean name="reauthenticate" value="false" />
+    <long name="config_ADB shell_expire" value="0" />
+    <string name="config_com.simple.launcher_wait">-1</string>
+    <string name="config_com.simple.launcher_forcegroups"></string>
+    <boolean name="superuser" value="true" />
+    <string name="theme">dark</string>
+    <string name="config_default_log">access</string>
+    <string name="config_com.simple.launcher_log">parent</string>
+    <string name="config_ADB shell_notify">parent</string>
+    <string name="config_default_wait">10</string>
+    <string name="config_ADB shell_log">parent</string>
+    <string name="config_com.simple.launcher_notify">parent</string>
+    <int name="config_com.simple.launcher_forceuser" value="-1" />
+    <string name="config_ADB shell_forcegroups"></string>
+    <null name="config_ADB shell_pin" />
+</map>

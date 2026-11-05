@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320" viewBox="0 0 240 320">
+  <!-- Maemo-style graphite wallpaper (own artwork) -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2b2b"/><stop offset="0.5" stop-color="#121212"/><stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="320" fill="url(#bg)"/>
+  <rect x="-60" y="120" width="380" height="40" fill="url(#beam)" transform="rotate(-30 120 140)"/>
+  <rect x="-60" y="200" width="380" height="16" fill="url(#beam)" transform="rotate(-30 120 208)"/>
+</svg>
