@@ -146,7 +146,12 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
 
         /** A key was pressed while locked: the system has just switched the keypad light back on. */
         void onLockedKey();
+
+        /** Standby shown (true) or a screen opened on top of it (false). */
+        void onAtHomeChanged(boolean atHome);
     }
+
+    private Boolean atHome;
 
     private LockListener lockListener;
 
@@ -504,6 +509,12 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
 
     @Override
     protected void onDraw(Canvas c) {
+        // every stack change (push, pop, goHome, setShell) ends in a redraw: report standby vs. a screen on top
+        boolean home = stack.size() <= 1;
+        if (atHome == null || atHome != home) {
+            atHome = home;
+            if (lockListener != null) lockListener.onAtHomeChanged(home);
+        }
         int w = getWidth(), h = getHeight();
         Screen s = top();
         Rect content = shell.content(w, h, s.title() != null);

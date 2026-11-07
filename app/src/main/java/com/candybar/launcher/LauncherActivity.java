@@ -49,6 +49,8 @@ public class LauncherActivity extends Activity {
             @Override public void onLockChanged(boolean locked) { applyLock(locked); }
 
             @Override public void onLockedKey() { keysOffSoon(); }
+
+            @Override public void onAtHomeChanged(boolean atHome) { setWindowTitle(atHome); }
         });
         setContentView(view);
         view.requestFocus();
@@ -77,6 +79,8 @@ public class LauncherActivity extends Activity {
         super.onNewIntent(intent);
         // Home pressed while we're already in front: go back to standby like S60.
         if (Intent.ACTION_MAIN.equals(intent.getAction())) view.goHome();
+        // the red (power) key outside standby: the framework starts us with a bare component intent (see setWindowTitle)
+        if (intent.getAction() == null && intent.getExtras() == null) view.goHome();
         if (OPEN_SETTINGS.equals(intent.getStringExtra(EXTRA_OPEN))) view.showSettings();
         if (OPEN_MESSAGES.equals(intent.getStringExtra(EXTRA_OPEN))) view.openMessages();
         if ("contacts".equals(intent.getStringExtra(EXTRA_OPEN))) view.openContacts();
@@ -266,4 +270,22 @@ public class LauncherActivity extends Activity {
 
     @Override
     public void onBackPressed() { /* home screen: ignore */ }
+
+    /**
+     * The red (power) key's short press is handled by the stock framework and never reaches us: if the focused
+     * window's title contains "com.simple.launcher.Launcher" it puts the phone to sleep, otherwise it starts the
+     * launcher (the stock ZMI framework hard-codes this). Our screens (Messages, Calculator, ...) all live in this one window, so
+     * a press there used to switch the screen off. With a screen open on top of standby the window gets another
+     * title: the framework then starts the launcher, onNewIntent takes us to standby, and the next press sleeps.
+     */
+    private CharSequence homeTitle;
+
+    private void setWindowTitle(boolean atHome) {
+        android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
+        if (homeTitle == null) homeTitle = getComponentName().flattenToString();   // the stock title (as in dumpsys)
+        CharSequence want = atHome ? homeTitle : "CandybarLauncherScreen";
+        if (want.equals(lp.getTitle())) return;
+        lp.setTitle(want);
+        getWindow().setAttributes(lp);
+    }
 }

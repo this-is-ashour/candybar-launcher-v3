@@ -49,7 +49,7 @@ Every screen is shown in all three, side by side. The screenshots were taken wit
 | Centre of the D-pad | **Centre** | Whatever the bottom-centre label says (*Open*, *Select*, *Call*…) |
 | D-pad | **▲ ▼ ◀ ▶** | Navigation; special jobs on some screens |
 | Green key | **Call** | Calls the selected contact/number; recent calls on standby |
-| Red key | **End** | Short press: from any screen, **straight back to standby** (the screen also turns off). **Hold: power menu** (see [6](#6-keypad-lock-and-power-menu)) |
+| Red key | **End** | Short press: from any screen, **straight back to standby**; on standby it **turns the screen off**. **Hold: power menu** (see [6](#6-keypad-lock-and-power-menu)) |
 | `*` and `#` | | Depend on the screen (see below) |
 
 Rules that hold on every screen:
@@ -84,7 +84,7 @@ The same in all three interfaces:
 - **Right softkey:** Contacts.
 - **Call key:** recent calls.
 - **Digits, `*`, `#`:** open the dialler with that key already typed.
-- **End:** a short press comes back here from anywhere; holding it opens the power menu.
+- **End:** a short press comes back here from anywhere and, once here, turns the screen off; holding it opens the power menu.
 - **Holding centre:** quick settings.
 
 The D-pad and centre work differently in each interface:
@@ -596,7 +596,7 @@ Optional: the installer doesn't include a Java emulator. If you install [J2ME Lo
 
 **Everywhere**
 
-- **Red key:** back to standby from anywhere. **Hold it:** power menu (switch off, restart, screenshot, sound profile, airplane mode, keypad lock).
+- **Red key:** back to standby from anywhere; on standby it turns the screen off. **Hold it:** power menu (switch off, restart, screenshot, sound profile, airplane mode, keypad lock).
 - **Hold centre:** Quick settings.
   - ◀ ▶ go to the Open apps tab.
   - ▲ on the top row opens Settings.

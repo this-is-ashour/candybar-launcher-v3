@@ -49,7 +49,7 @@ Her ekranın üç arayüzdeki görüntüsü yan yana. Görüntüler arayüz dili
 | Yön tuşlarının ortası | **Orta tuş** | Ekranın ortasında yazan iş (*Aç*, *Seç*, *Ara*…) |
 | Yön tuşları | **▲ ▼ ◀ ▶** | Gezinme; bazı ekranlarda özel görevleri var |
 | Yeşil tuş | **Arama tuşu** | Seçili kişiyi/numarayı arar; bekleme ekranında son aramalar |
-| Kırmızı tuş | **Bitirme tuşu** | Kısa basış: hangi ekranda olursan ol **doğrudan bekleme ekranına** döner (ekran da kapanır). **Basılı tutma: güç menüsü** (bkz. [6](#6-tuş-kilidi-ve-güç-menüsü)) |
+| Kırmızı tuş | **Bitirme tuşu** | Kısa basış: hangi ekranda olursan ol **doğrudan bekleme ekranına** döner; bekleme ekranındayken **ekranı kapatır**. **Basılı tutma: güç menüsü** (bkz. [6](#6-tuş-kilidi-ve-güç-menüsü)) |
 | `*` ve `#` | | Ekrana göre değişir (aşağıda) |
 
 Her ekranda geçerli kurallar:
@@ -84,7 +84,7 @@ Her üç arayüzde aynı olanlar:
 - **Sağ tuş:** Rehber.
 - **Arama tuşu:** son aramalar.
 - **Rakam, `*`, `#`:** numara çeviriciyi o tuş yazılmış olarak açar.
-- **Bitirme tuşu:** kısa basınca her yerden buraya döner; basılı tutunca güç menüsü açılır.
+- **Bitirme tuşu:** kısa basınca her yerden buraya döner, buradayken ekranı kapatır; basılı tutunca güç menüsü açılır.
 - **Orta tuşa uzun basma:** hızlı ayarlar.
 
 Yön tuşları ve orta tuş her arayüzde farklı çalışır:
@@ -596,7 +596,7 @@ Slayt gösterisinde sol tuş dışında herhangi bir tuş gösteriyi durdurur.
 
 **Her yerde**
 
-- **Kırmızı tuş:** her yerden bekleme ekranına. **Uzun basma:** güç menüsü (kapat, yeniden başlat, ekran görüntüsü, ses profili, uçak modu, tuş kilidi).
+- **Kırmızı tuş:** her yerden bekleme ekranına, bekleme ekranında ekranı kapatır. **Uzun basma:** güç menüsü (kapat, yeniden başlat, ekran görüntüsü, ses profili, uçak modu, tuş kilidi).
 - **Orta tuşa uzun basma:** Hızlı ayarlar.
   - ◀ ▶ Açık uygulamalar sekmesine geçer.
   - En üstte ▲ Ayarlar'ı açar.
