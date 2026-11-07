@@ -95,6 +95,7 @@ public class LauncherActivity extends Activity {
                 & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {   // screenshots: made-up data
             Demo.set(this, intent.getBooleanExtra("candybar.demo", false));
         }
+        if (intent.getBooleanExtra("candybar.lock", false) && !view.locked()) view.lock();   // power menu "Lock keypad"
         if (intent.getBooleanExtra("candybar.unlock", false) && (getApplicationInfo().flags
                 & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) view.unlock();   // test scripts
         if ("files".equals(intent.getStringExtra(EXTRA_OPEN))) view.push(new FilesScreen(view, FilesScreen.root()));
@@ -227,6 +228,10 @@ public class LauncherActivity extends Activity {
             event.startTracking();
             return true;
         }
+        // The red key is also the power key: held, it opens the power menu (PowerMenu). So its own job (back to
+        // standby) happens on release and only for a short press; acting on the press threw the user to standby
+        // before the power menu came up over it.
+        if (keyCode == KeyEvent.KEYCODE_ENDCALL) return true;
         // Select fires on release so that a long press (centre-key action) doesn't also open the item.
         if (Keys.map(keyCode) == Keys.SELECT) {
             if (event.getRepeatCount() == 0) selectLong = false;
@@ -243,6 +248,11 @@ public class LauncherActivity extends Activity {
     public boolean onKeyUp(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_STAR) {
             if (event.isTracking() && !event.isCanceled()) view.handleKey(keyCode, event);
+            return true;
+        }
+        if (keyCode == KeyEvent.KEYCODE_ENDCALL) {
+            boolean held = event.getEventTime() - event.getDownTime() >= android.view.ViewConfiguration.getLongPressTimeout();
+            if (!held && !event.isCanceled()) view.handleKey(keyCode, event);
             return true;
         }
         if (Keys.map(keyCode) == Keys.SELECT) {

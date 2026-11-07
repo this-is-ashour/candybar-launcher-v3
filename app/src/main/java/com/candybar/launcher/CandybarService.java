@@ -36,6 +36,8 @@ public final class CandybarService extends Service {
     private final Handler handler = new Handler();
     private int lastSlider = -1;
     private boolean polling;
+    /** Replaces the stock power-key menu (see PowerMenu). */
+    private BroadcastReceiver powerMenu;
 
     /** (Re)start the service so it picks up preference changes. */
     public static void start(Context c) { c.startService(new Intent(c, CandybarService.class)); }
@@ -113,6 +115,7 @@ public final class CandybarService extends Service {
         f.addAction(Intent.ACTION_SCREEN_OFF);
         registerReceiver(screen, f);
         registerReceiver(ap, new IntentFilter(AP_STATE_CHANGED));
+        powerMenu = PowerMenu.register(this);
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
         setPolling(pm.isScreenOn());
         checkSlider(); // apply the slider position at boot
@@ -133,6 +136,7 @@ public final class CandybarService extends Service {
         setPolling(false);
         unregisterReceiver(screen);
         unregisterReceiver(ap);
+        unregisterReceiver(powerMenu);
         super.onDestroy();
     }
 

@@ -19,7 +19,7 @@ Every screen is shown in all three, side by side. The screenshots were taken wit
 3. [Standby screen](#3-standby-screen)
 4. [Main menu (app drawer)](#4-main-menu-app-drawer)
 5. [Quick settings and open apps](#5-quick-settings-and-open-apps)
-6. [Keypad lock](#6-keypad-lock)
+6. [Keypad lock and power menu](#6-keypad-lock-and-power-menu)
 7. [Typing (TT9)](#7-typing-tt9)
 8. [Dialling and recent calls](#8-dialling-and-recent-calls)
 9. [Contacts](#9-contacts)
@@ -49,7 +49,7 @@ Every screen is shown in all three, side by side. The screenshots were taken wit
 | Centre of the D-pad | **Centre** | Whatever the bottom-centre label says (*Open*, *Select*, *Call*…) |
 | D-pad | **▲ ▼ ◀ ▶** | Navigation; special jobs on some screens |
 | Green key | **Call** | Calls the selected contact/number; recent calls on standby |
-| Red key | **End** | From any screen, **straight back to standby** |
+| Red key | **End** | Short press: from any screen, **straight back to standby** (the screen also turns off). **Hold: power menu** (see [6](#6-keypad-lock-and-power-menu)) |
 | `*` and `#` | | Depend on the screen (see below) |
 
 Rules that hold on every screen:
@@ -84,7 +84,7 @@ The same in all three interfaces:
 - **Right softkey:** Contacts.
 - **Call key:** recent calls.
 - **Digits, `*`, `#`:** open the dialler with that key already typed.
-- **End:** comes back here from anywhere.
+- **End:** a short press comes back here from anywhere; holding it opens the power menu.
 - **Holding centre:** quick settings.
 
 The D-pad and centre work differently in each interface:
@@ -192,7 +192,7 @@ Maemo's 3 shortcuts are the first three apps in the menu.
 
 The long-press action can be changed: *Settings → Interface & keys → Centre key (long)*. Choices: Quick settings / apps, Torch, An app, Camera, Candybar Settings, Nothing.
 
-## 6. Keypad lock
+## 6. Keypad lock and power menu
 
 | Nokia Symbian | Sony Ericsson | Maemo |
 |:-:|:-:|:-:|
@@ -206,6 +206,25 @@ The long-press action can be changed: *Settings → Interface & keys → Centre 
 - While locked, pressing any other key shows how to unlock.
 - While locked the screen is dimmed, the key lights are off and the screen turns off after 8 s.
 - Locking always goes back to standby.
+
+### Power menu
+
+| Nokia Symbian | Sony Ericsson | Maemo |
+|:-:|:-:|:-:|
+| ![](img/s60/power.png) | ![](img/se/power.png) | ![](img/maemo/power.png) |
+
+**Hold the red (power) key.** Instead of Android's own power dialog, the current interface's popup comes up. It opens over any app; closing it goes back to that app.
+
+| Row | What it does |
+|---|---|
+| Switch off | Turns the phone off |
+| Restart | Restarts the phone |
+| Screenshot | After the menu closes, saves the screen to `Pictures/Screenshots`; it shows in the Gallery's "Screenshots" album |
+| Sound profile | Normal → Vibrate → Silent; **the menu stays open** and shows the new value |
+| Airplane mode | Turns it on / off; the menu stays open |
+| Lock keypad | Locks the keypad and goes back to standby |
+
+▲▼ choose, centre or the left softkey apply, the right softkey or the red key close. Letting go of the key you held to open the menu doesn't close it.
 
 ## 7. Typing (TT9)
 
@@ -577,7 +596,7 @@ Optional: the installer doesn't include a Java emulator. If you install [J2ME Lo
 
 **Everywhere**
 
-- **Red key:** back to standby from anywhere.
+- **Red key:** back to standby from anywhere. **Hold it:** power menu (switch off, restart, screenshot, sound profile, airplane mode, keypad lock).
 - **Hold centre:** Quick settings.
   - ◀ ▶ go to the Open apps tab.
   - ▲ on the top row opens Settings.

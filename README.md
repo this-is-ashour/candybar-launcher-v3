@@ -16,6 +16,7 @@ The phone's own apps were built for a touch screen, so the launcher brings its o
 - Camera, Gallery, Music, Sound recorder, File manager
 - A web browser, Wi-Fi and hotspot screens, Settings
 - Quick settings on a long press of the centre key
+- A power menu in the same style on a long press of the red key: switch off, restart, screenshot, sound profile, airplane mode
 - Keypad lock
 
 Text input is [TT9](https://github.com/sspanak/tt9) (T9 with predictive text).

@@ -58,6 +58,11 @@ public final class I18n {
         s("quick_title", "Hızlı ayarlar", "Quick settings");
         s("quick_shell", "Arayüz", "Interface");
         s("quick_sound_profile", "Ses profili", "Sound profile");
+        s("power_off", "Kapat", "Switch off");
+        s("power_restart", "Yeniden başlat", "Restart");
+        s("power_screenshot", "Ekran görüntüsü", "Screenshot");
+        s("power_lock", "Tuşları kilitle", "Lock keypad");
+        s("power_shot_saved", "Ekran görüntüsü kaydedildi", "Screenshot saved");
         s("gallery_title", "Galeri", "Gallery");
         s("calc_title", "Hesap makinesi", "Calculator");
         s("notes_title", "Notlar", "Notes");

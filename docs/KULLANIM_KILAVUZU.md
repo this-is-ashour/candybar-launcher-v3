@@ -19,7 +19,7 @@ Her ekranın üç arayüzdeki görüntüsü yan yana. Görüntüler arayüz dili
 3. [Bekleme ekranı](#3-bekleme-ekranı)
 4. [Ana menü (uygulama çekmecesi)](#4-ana-menü-uygulama-çekmecesi)
 5. [Hızlı ayarlar ve açık uygulamalar](#5-hızlı-ayarlar-ve-açık-uygulamalar)
-6. [Tuş kilidi](#6-tuş-kilidi)
+6. [Tuş kilidi ve güç menüsü](#6-tuş-kilidi-ve-güç-menüsü)
 7. [Yazı yazma (TT9)](#7-yazı-yazma-tt9)
 8. [Arama ve son aramalar](#8-arama-ve-son-aramalar)
 9. [Rehber](#9-rehber)
@@ -49,7 +49,7 @@ Her ekranın üç arayüzdeki görüntüsü yan yana. Görüntüler arayüz dili
 | Yön tuşlarının ortası | **Orta tuş** | Ekranın ortasında yazan iş (*Aç*, *Seç*, *Ara*…) |
 | Yön tuşları | **▲ ▼ ◀ ▶** | Gezinme; bazı ekranlarda özel görevleri var |
 | Yeşil tuş | **Arama tuşu** | Seçili kişiyi/numarayı arar; bekleme ekranında son aramalar |
-| Kırmızı tuş | **Bitirme tuşu** | Hangi ekranda olursan ol **doğrudan bekleme ekranına** döner |
+| Kırmızı tuş | **Bitirme tuşu** | Kısa basış: hangi ekranda olursan ol **doğrudan bekleme ekranına** döner (ekran da kapanır). **Basılı tutma: güç menüsü** (bkz. [6](#6-tuş-kilidi-ve-güç-menüsü)) |
 | `*` ve `#` | | Ekrana göre değişir (aşağıda) |
 
 Her ekranda geçerli kurallar:
@@ -84,7 +84,7 @@ Her üç arayüzde aynı olanlar:
 - **Sağ tuş:** Rehber.
 - **Arama tuşu:** son aramalar.
 - **Rakam, `*`, `#`:** numara çeviriciyi o tuş yazılmış olarak açar.
-- **Bitirme tuşu:** her yerden buraya döner.
+- **Bitirme tuşu:** kısa basınca her yerden buraya döner; basılı tutunca güç menüsü açılır.
 - **Orta tuşa uzun basma:** hızlı ayarlar.
 
 Yön tuşları ve orta tuş her arayüzde farklı çalışır:
@@ -192,7 +192,7 @@ Maemo'nun 3 kısayolu menüdeki ilk üç uygulamadır.
 
 Uzun basmanın işi değiştirilebilir: *Ayarlar → Arayüz ve tuşlar → Orta tuş (uzun)*. Seçenekler: Hızlı ayarlar / uygulamalar, Fener, Bir uygulama, Kamera, Candybar Ayarları, Hiçbiri.
 
-## 6. Tuş kilidi
+## 6. Tuş kilidi ve güç menüsü
 
 | Nokia Symbian | Sony Ericsson | Maemo |
 |:-:|:-:|:-:|
@@ -206,6 +206,25 @@ Uzun basmanın işi değiştirilebilir: *Ayarlar → Arayüz ve tuşlar → Orta
 - Kilitliyken başka bir tuşa basınca kilidin nasıl açılacağı ekrana yazılır.
 - Kilitliyken ekran kısık yanar, tuş ışıkları söner ve ekran 8 saniyede kapanır.
 - Kilitlemek her zaman bekleme ekranına döndürür.
+
+### Güç menüsü
+
+| Nokia Symbian | Sony Ericsson | Maemo |
+|:-:|:-:|:-:|
+| ![](img/s60/power.png) | ![](img/se/power.png) | ![](img/maemo/power.png) |
+
+**Kırmızı tuşa (güç tuşu) uzun bas.** Android'in kendi kapatma penceresinin yerine, o anki arayüzün açılır menüsü gelir. Her uygulamanın üstünde açılır; kapanınca o uygulamaya dönülür.
+
+| Satır | Ne yapar |
+|---|---|
+| Kapat | Telefonu kapatır |
+| Yeniden başlat | Telefonu yeniden başlatır |
+| Ekran görüntüsü | Menü kapandıktan sonra ekranı `Pictures/Screenshots` klasörüne kaydeder; Galeri'de "Screenshots" albümünde görünür |
+| Ses profili | Normal → Titreşim → Sessiz; **menü açık kalır**, yeni değer görünür |
+| Uçak modu | Açar / kapatır; menü açık kalır |
+| Tuşları kilitle | Tuş kilidini açar ve bekleme ekranına döner |
+
+▲▼ ile seçilir, orta tuş ya da sol tuş uygular, sağ tuş ya da kırmızı tuş kapatır. Menüyü açmak için basılı tutulan tuşu bırakmak menüyü kapatmaz.
 
 ## 7. Yazı yazma (TT9)
 
@@ -577,7 +596,7 @@ Slayt gösterisinde sol tuş dışında herhangi bir tuş gösteriyi durdurur.
 
 **Her yerde**
 
-- **Kırmızı tuş:** her yerden bekleme ekranına.
+- **Kırmızı tuş:** her yerden bekleme ekranına. **Uzun basma:** güç menüsü (kapat, yeniden başlat, ekran görüntüsü, ses profili, uçak modu, tuş kilidi).
 - **Orta tuşa uzun basma:** Hızlı ayarlar.
   - ◀ ▶ Açık uygulamalar sekmesine geçer.
   - En üstte ▲ Ayarlar'ı açar.
