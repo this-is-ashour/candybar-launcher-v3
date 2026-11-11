@@ -14,13 +14,18 @@ final class AlarmEditor {
 
     private AlarmEditor() { }
 
-    /** "HHMM" on the keypad ("730" = 07:30, "7" = 07:00). */
+    /**
+     * "HHMM" on the keypad ("730" = 07:30, "7" = 07:00). The current time is pre-filled and selected, so typing
+     * replaces it. Longer input counts by its last four digits: typing after the pre-filled value ("0700" + "0730")
+     * used to give hour 70007 and was rejected, which looked like the keys weren't taken.
+     */
     static void askTime(final ScreenView host, int h, int m, final OnTime cb) {
         TextPrompt.show(host.getContext(), I18n.t("alarm_time_hint"), String.format(java.util.Locale.US, "%02d%02d", h, m),
-                TextPrompt.PHONE, I18n.t("ok"), new TextPrompt.OnText() {
+                TextPrompt.TIME, I18n.t("ok"), new TextPrompt.OnText() {
                     @Override public void onText(String t) {
                         String d = t.replaceAll("[^0-9]", "");
                         if (d.isEmpty()) return;
+                        if (d.length() > 4) d = d.substring(d.length() - 4);
                         if (d.length() <= 2) d = d + "00";
                         int hh = Integer.parseInt(d.substring(0, d.length() - 2)), mm = Integer.parseInt(d.substring(d.length() - 2));
                         if (hh > 23 || mm > 59) { host.toast(I18n.t("cal_bad_time")); return; }

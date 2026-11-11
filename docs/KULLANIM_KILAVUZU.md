@@ -28,7 +28,7 @@ Her ekranın üç arayüzdeki görüntüsü yan yana. Görüntüler arayüz dili
 12. [Saat: alarm, kronometre, zamanlayıcı](#12-saat-alarm-kronometre-zamanlayıcı)
 13. [Takvim](#13-takvim)
 14. [Kamera](#14-kamera)
-15. [Galeri ve fotoğraf görüntüleyici](#15-galeri-ve-fotoğraf-görüntüleyici)
+15. [Galeri, fotoğraf görüntüleyici ve videolar](#15-galeri-fotoğraf-görüntüleyici-ve-videolar)
 16. [Müzik (Walkman)](#16-müzik-walkman)
 17. [Hesap makinesi](#17-hesap-makinesi)
 18. [Ses kaydedici](#18-ses-kaydedici)
@@ -353,7 +353,7 @@ Başka bir uygulamadaki SMS bağlantıları da buraya, yazı kutusu açık olara
 
 **Alarmlar:**
 
-- Seçenekler → **Yeni alarm** → saat **SSDD** biçiminde yazılır: `0730` = 07:30, `7` = 07:00.
+- Seçenekler → **Yeni alarm** → saat **SSDD** biçiminde yazılır: `0730` = 07:30, `7` = 07:00. Kutudaki saat seçili gelir; yazmaya başlayınca yerine geçer.
 - Orta tuş alarmı düzenler:
   - Açık/kapalı
   - Saat
@@ -420,7 +420,7 @@ Kamera üç arayüzde de aynıdır.
 | Sol tuş | Seçenekler: Flaş (Kapalı → Otomatik → Açık → Fener), Zamanlayıcı (kapalı → 3 sn → 10 sn), Fotoğraf boyutu, Video/Fotoğraf, Galeri |
 | Sağ tuş | Kaydı durdurur; kayıt yoksa kameradan çıkar |
 
-## 15. Galeri ve fotoğraf görüntüleyici
+## 15. Galeri, fotoğraf görüntüleyici ve videolar
 
 | Nokia Symbian | Sony Ericsson | Maemo |
 |:-:|:-:|:-:|
@@ -428,7 +428,7 @@ Kamera üç arayüzde de aynıdır.
 
 - Albümler listelenir; birden çok albüm varsa ilk satır **Tümü**.
 - Albümde 3 sütunlu küçük resimler çıkar. Başlıkta sıra yazar (ör. "Camera 3/23").
-- Video seçilirse telefonun oynatıcısı açılır.
+- Video seçilirse video oynatıcısı açılır (aşağıda).
 
 **Fotoğraf görüntüleyici** (tam ekran):
 
@@ -444,6 +444,28 @@ Kamera üç arayüzde de aynıdır.
 | Sol tuş | Seçenekler: Slayt gösterisi, Döndür, Yakınlaştır/Sığdır, Ayrıntılar, Bluetooth ile gönder, Sil |
 
 Slayt gösterisinde sol tuş dışında herhangi bir tuş gösteriyi durdurur.
+
+### Videolar
+
+| Nokia Symbian | Sony Ericsson | Maemo |
+|:-:|:-:|:-:|
+| ![](img/s60/videos.png) | ![](img/se/videos.png) | ![](img/maemo/videos.png) |
+| ![](img/s60/video.png) | ![](img/se/video.png) | ![](img/maemo/video.png) |
+
+Menüdeki **Videolar** uygulaması, telefondaki ve SD karttaki bütün videoları en yenisi üstte listeler: küçük resim, ad, tarih, süre ve boyut. Kameranın video modunda çekilenler de buradadır.
+
+- Orta tuş oynatır. Seçenekler: Oynat, Bluetooth ile gönder, Sil.
+
+**Video oynatıcı** (tam ekran; Galeri'den ve dosya yöneticisinden açılan videolar da burada oynar):
+
+| Tuş | Ne yapar |
+|---|---|
+| Orta | Oynat / duraklat (bittiyse baştan) |
+| ◀ ▶ ya da **4 / 6** | 10 sn geri / ileri |
+| ▲ ▼ | Ses (ekranın ortasında seviye görünür) |
+| Sağ tuş | Geri |
+
+Üstte adı, altta süre çubuğu ve softkey'ler bir tuşa basınca görünür; oynarken 3 saniye sonra kaybolur, duraklatılınca kalır. Ekran kapanınca ya da arama gelince video duraklar.
 
 ## 16. Müzik (Walkman)
 
@@ -512,6 +534,7 @@ Slayt gösterisinde sol tuş dışında herhangi bir tuş gösteriyi durdurur.
   - Resmi görüntüleyicide açar.
   - `.jar` dosyası Java oyununu kurar.
   - `.vcf` / `.csv` dosyası rehbere aktarır.
+  - Videoyu video oynatıcıda açar.
   - Diğer dosyaları kendi uygulamasıyla açar.
 - **Seçenekler:** Aç, Adı değiştir, Kopyala, Kes, **Buraya yapıştır**, Sil, Yeni klasör, Bilgi, Gizli dosyaları göster/gizle.
 
@@ -630,6 +653,7 @@ Slayt gösterisinde sol tuş dışında herhangi bir tuş gösteriyi durdurur.
 - **Takvim:** `*` / `#` önceki / sonraki ay.
 - **Fotoğraf:** `#`/2 yakın, `*`/8 uzak, 5 sığdır, 1/3 döndür.
 - **Müzik:** ▲▼ ses; 4/6 10 sn geri/ileri.
+- **Video:** ◀▶ ya da 4/6 10 sn geri/ileri; ▲▼ ses.
 - **Hesap makinesi:** ▲+ ▼− ◀× ▶÷, orta =, `#` virgül, `*` ±.
 - **Tarayıcı:** 1 adres, 2/8 sayfa, 3 yenile.
 - **Dosyalar:** ◀ telefon, ▶ SD kart, sağ tuş üst klasör.

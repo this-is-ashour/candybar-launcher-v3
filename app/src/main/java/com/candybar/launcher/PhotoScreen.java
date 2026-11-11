@@ -49,7 +49,7 @@ public final class PhotoScreen extends Screen {
     static void open(ScreenView host, List<Gallery.Item> items, int index, GalleryGridScreen grid) {
         Gallery.Item it = items.get(index);
         if (it.video) {
-            host.startSafe(new Intent(Intent.ACTION_VIEW).setDataAndType(Uri.fromFile(new File(it.path)), "video/*"));
+            host.startSafe(VideoPlayerActivity.intent(host.getContext(), it.path));
             return;
         }
         host.push(new PhotoScreen(host, items, index, grid));

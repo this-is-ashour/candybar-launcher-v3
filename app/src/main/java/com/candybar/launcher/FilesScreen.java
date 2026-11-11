@@ -150,6 +150,11 @@ public final class FilesScreen extends Screen {
             for (int k = 0; k < l.size(); k++) if (l.get(k).path.equals(f.getPath())) at = k;
             if (!l.isEmpty()) { PhotoScreen.open(host, l, at, null); return; }
         }
+        String m = mime(f);
+        if (m != null && m.startsWith("video/")) {   // our player (the stock one is made for touch)
+            host.startSafe(VideoPlayerActivity.intent(host.getContext(), f.getPath()));
+            return;
+        }
         if (ext.equals("vcf") || ext.equals("csv")) {
             ContactsScreen.importFile(host, f, null);
             return;

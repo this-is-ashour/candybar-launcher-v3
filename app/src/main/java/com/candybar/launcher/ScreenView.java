@@ -34,6 +34,8 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
         setFocusableInTouchMode(true);
         prefs = ctx.getSharedPreferences("candybar", Context.MODE_PRIVATE);
         I18n.setLang(prefs.getString("lang", "tr".equals(java.util.Locale.getDefault().getLanguage()) ? I18n.TR : I18n.EN));
+        // save the first choice too: the camera, browser, note editor, alarm and video player read it from prefs
+        if (!prefs.contains("lang")) prefs.edit().putString("lang", I18n.lang()).apply();
         repo = new AppRepo(ctx);
         repo.reload();
         status = new StatusInfo(ctx, this);
@@ -270,6 +272,10 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
             return;
         }
         if ("com.android.deskclock".equals(e.packageName())) { push(new ClockScreen(this)); return; }
+        if (e.component != null && "com.android.music.VideoBrowserActivity".equals(e.component.getClassName())) {
+            push(new VideosScreen(this));   // the stock Videos entry: our list and player
+            return;
+        }
         if ("com.android.music".equals(e.packageName())) { openMusic(); return; }
         if (e.action != null && e.action.startsWith(J2me.ACTION_PREFIX)) {
             startSafe(J2me.startIntent(e.action.substring(J2me.ACTION_PREFIX.length())));

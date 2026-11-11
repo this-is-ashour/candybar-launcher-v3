@@ -28,7 +28,7 @@ Every screen is shown in all three, side by side. The screenshots were taken wit
 12. [Clock: alarms, stopwatch, timer](#12-clock-alarms-stopwatch-timer)
 13. [Calendar](#13-calendar)
 14. [Camera](#14-camera)
-15. [Gallery and photo viewer](#15-gallery-and-photo-viewer)
+15. [Gallery, photo viewer and videos](#15-gallery-photo-viewer-and-videos)
 16. [Music (Walkman)](#16-music-walkman)
 17. [Calculator](#17-calculator)
 18. [Sound recorder](#18-sound-recorder)
@@ -353,7 +353,7 @@ SMS links in other apps also open here, with the input sheet already open.
 
 **Alarms:**
 
-- Options → **New alarm** → type the time as **HHMM**: `0730` = 07:30, `7` = 07:00.
+- Options → **New alarm** → type the time as **HHMM**: `0730` = 07:30, `7` = 07:00. The time in the box starts selected; typing replaces it.
 - Centre edits an alarm:
   - On/off
   - Time
@@ -420,7 +420,7 @@ The camera is the same in all three interfaces.
 | Left softkey | Options: Flash (Off → Auto → On → Torch), Self-timer (off → 3 s → 10 s), Photo size, Video/Photo, Gallery |
 | Right softkey | Stops a recording; otherwise closes the camera |
 
-## 15. Gallery and photo viewer
+## 15. Gallery, photo viewer and videos
 
 | Nokia Symbian | Sony Ericsson | Maemo |
 |:-:|:-:|:-:|
@@ -428,7 +428,7 @@ The camera is the same in all three interfaces.
 
 - Albums are listed; with more than one album, the first row is **All**.
 - An album shows 3-column thumbnails. The title shows the position (e.g. "Camera 3/23").
-- Picking a video opens the phone's video player.
+- Picking a video opens the video player (below).
 
 **Photo viewer** (full screen):
 
@@ -444,6 +444,28 @@ The camera is the same in all three interfaces.
 | Left softkey | Options: Slideshow, Rotate, Zoom in/Fit, Details, Send via Bluetooth, Delete |
 
 During a slideshow any key except the left softkey stops it.
+
+### Videos
+
+| Nokia Symbian | Sony Ericsson | Maemo |
+|:-:|:-:|:-:|
+| ![](img/s60/videos.png) | ![](img/se/videos.png) | ![](img/maemo/videos.png) |
+| ![](img/s60/video.png) | ![](img/se/video.png) | ![](img/maemo/video.png) |
+
+The **Videos** app in the menu lists every video on the phone and the SD card, newest first: thumbnail, name, date, length and size. Videos shot in the camera's video mode are here too.
+
+- Centre plays. Options: Play, Send via Bluetooth, Delete.
+
+**Video player** (full screen; videos opened from the Gallery and the file manager play here too):
+
+| Key | What it does |
+|---|---|
+| Centre | Play / pause (from the start after the end) |
+| ◀ ▶ or **4 / 6** | 10 s back / forward |
+| ▲ ▼ | Volume (the level shows in the middle) |
+| Right softkey | Back |
+
+The name on top and the progress bar and softkeys at the bottom show on any key; while playing they fade after 3 seconds, paused they stay. The video pauses when the screen turns off or a call comes in.
 
 ## 16. Music (Walkman)
 
@@ -512,6 +534,7 @@ During a slideshow any key except the left softkey stops it.
   - Opens a picture in the viewer.
   - A `.jar` file installs the Java game.
   - A `.vcf` / `.csv` file imports into contacts.
+  - A video opens in the video player.
   - Anything else opens in its own app.
 - **Options:** Open, Rename, Copy, Cut, **Paste here**, Delete, New folder, Info, Show/hide hidden files.
 
@@ -630,6 +653,7 @@ Optional: the installer doesn't include a Java emulator. If you install [J2ME Lo
 - **Calendar:** `*` / `#` previous / next month.
 - **Photo:** `#`/2 zoom in, `*`/8 zoom out, 5 fit, 1/3 rotate.
 - **Music:** ▲▼ volume; 4/6 back/forward 10 s.
+- **Video:** ◀▶ or 4/6 back/forward 10 s; ▲▼ volume.
 - **Calculator:** ▲+ ▼− ◀× ▶÷, centre =, `#` decimal, `*` ±.
 - **Browser:** 1 address, 2/8 page, 3 reload.
 - **Files:** ◀ phone, ▶ SD card, right softkey up a folder.

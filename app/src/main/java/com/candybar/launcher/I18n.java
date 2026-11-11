@@ -145,6 +145,11 @@ public final class I18n {
         s("gallery_zoom_reset", "Sığdır", "Fit");
         s("gallery_details", "Ayrıntılar", "Details");
         s("gallery_send_bt", "Bluetooth ile gönder", "Send via Bluetooth");
+        s("videos", "Videolar", "Videos");
+        s("videos_none", "Video yok", "No videos");
+        s("video_delete_q", "Video silinsin mi?", "Delete this video?");
+        s("video_failed", "Video oynatılamadı", "Can't play this video");
+        s("video_volume", "Ses", "Volume");
         s("gallery_delete_q", "Fotoğraf silinsin mi?", "Delete this photo?");
         s("gallery_deleted", "Silindi", "Deleted");
         s("quick_change", "Değiştir", "Change");

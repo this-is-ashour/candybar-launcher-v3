@@ -114,6 +114,10 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+        <!-- video player (VideoPlayerActivity): explicit intents only, so other apps' VIEW intents get no chooser -->
+        <activity android:name=".VideoPlayerActivity" android:exported="false"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize" />
         <activity android:name=".NoteEditActivity" android:exported="false"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize"

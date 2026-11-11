@@ -34,7 +34,8 @@ public final class TextPrompt {
 
     private TextPrompt() { }
 
-    public static final int TEXT = 0, PASSWORD = 1, MESSAGE = 2, PHONE = 3, SMS = 4;
+    /** TIME: digits like PHONE, but the given value starts selected so the first key replaces it (alarm time). */
+    public static final int TEXT = 0, PASSWORD = 1, MESSAGE = 2, PHONE = 3, SMS = 4, TIME = 5;
 
     /** The interface currently shown (set by ScreenView): the sheet borrows its colours and softkeys. */
     static Shell shell;
@@ -58,7 +59,7 @@ public final class TextPrompt {
             edit.setMinLines(2);
             edit.setMaxLines(6);
             edit.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        } else if (kind == PHONE) {
+        } else if (kind == PHONE || kind == TIME) {
             edit.setSingleLine(true);
             edit.setInputType(InputType.TYPE_CLASS_PHONE);
         } else {
@@ -77,10 +78,12 @@ public final class TextPrompt {
         // a field a bit lighter / darker than the list background, with the accent colour as its frame
         field.setColor(luminance(text) > 0.5 ? 0x33000000 : 0xCCFFFFFF);
         field.setStroke(2, st.focus);
+        edit.setHighlightColor((st.focus & 0x00FFFFFF) | 0x66000000);   // selection in the accent colour, not Android's green
         edit.setBackgroundDrawable(field);
         if (initial != null) {
             edit.setText(initial);
-            edit.setSelection(initial.length());
+            if (kind == TIME) edit.setSelection(0, initial.length());   // typing replaces "0700" instead of appending
+            else edit.setSelection(initial.length());
         }
 
         // header: title + (SMS) counter, painted in the interface's colours
@@ -177,6 +180,9 @@ public final class TextPrompt {
         });
         d.show();
         edit.requestFocus();
+        // a field that took no keys once (alarm time, couldn't be reproduced): log the keyboard in charge
+        android.util.Log.i("CANDYBAR", "text prompt \"" + title + "\" kind=" + kind + " ime="
+                + android.provider.Settings.Secure.getString(ctx.getContentResolver(), android.provider.Settings.Secure.DEFAULT_INPUT_METHOD));
     }
 
     /** "142 · 1 SMS": characters left in the current message and how many messages the text takes. */

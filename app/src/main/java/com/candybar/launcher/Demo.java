@@ -131,6 +131,23 @@ public final class Demo {
             java.util.Arrays.sort(l);
             for (File f : l) out.add(new Gallery.Item(-1, f.getPath(), false, 0, f.lastModified(), f.length(), 640, 480, 0));
         }
+        // sample videos (pushed by the screenshot script to cache/demo/Videos, world-readable for the media server)
+        File[] v = new File(dir, "Videos").listFiles();
+        if (v != null) for (File f : v) {
+            long ms = 0;
+            android.media.MediaMetadataRetriever r = new android.media.MediaMetadataRetriever();
+            try {
+                r.setDataSource(f.getPath());
+                ms = Long.parseLong(r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION));
+            } catch (Exception ignored) {
+            } finally {
+                try { r.release(); } catch (Exception ignored) { }
+            }
+            out.add(new Gallery.Item(-1, f.getPath(), true, 0, f.lastModified(), f.length(), 320, 240, ms));
+        }
+        java.util.Collections.sort(out, new java.util.Comparator<Gallery.Item>() {
+            @Override public int compare(Gallery.Item x, Gallery.Item y) { return Long.compare(y.date, x.date); }
+        });
         return out;
     }
 
