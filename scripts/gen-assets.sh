@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs inside the zmi-build container. Builds every generated asset under app/src/main/assets:
+# Runs inside the shared android-derleme container (~/projects/derleme-ortami). Builds every generated asset under app/src/main/assets:
 #   s60/icons/   Nokia Ovi SVGs -> 40px PNG            (scripts/s60-icons.map)
 #   se/icons/    Sony Ericsson firmware PNGs, copied   (scripts/se-icons.map, value = file-name prefix)
 #   se/themes/   real Sony Ericsson themes (Theme.xml + images, Flash dropped) (scripts/se-themes.map)
