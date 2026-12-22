@@ -145,5 +145,6 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+                <activity android:name=".IconPickActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:exported="false" />
     </application>
 </manifest>
