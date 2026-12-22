@@ -16,7 +16,7 @@ import java.util.List;
 /** Notes list: "+ New note" on top, then notes (title, preview, date), newest change first. */
 public final class NotesScreen extends Screen {
     private static final int ROW = 40;
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
     private List<Notes.Note> notes = new ArrayList<>();

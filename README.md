@@ -18,6 +18,8 @@ The phone's own apps were built for a touch screen, so the launcher brings its o
 - Quick settings on a long press of the centre key
 - A power menu in the same style on a long press of the red key: switch off, restart, screenshot, sound profile, airplane mode
 - Keypad lock
+- Nokia look and feel: over 40 themes, S60 menu views, plain S60 and Series 40 standby screens, own wallpaper, theme effects,
+  key sounds and ringing tones
 
 Text input is [TT9](https://github.com/sspanak/tt9) (T9 with predictive text).
 
@@ -43,7 +45,7 @@ times. The stock launcher is backed up to `/sdcard/stock-backup`.
 - [User guide (English)](docs/USER_GUIDE.md)
 - [Kullanım kılavuzu (Türkçe)](docs/KULLANIM_KILAVUZU.md)
 
-The launcher is in English and Turkish.
+The launcher is in English, Turkish and Arabic (mirrored, right to left).
 
 ## Building
 
@@ -55,6 +57,11 @@ You only need Docker:
 
 `install/install.sh` uses your own build from `dist/` when it is there. To update a phone that is already installed, run
 `./deploy.sh`.
+
+### Fonts
+
+The interface uses "Candybar Sans", built from Fira Sans and Vazirmatn (both SIL Open Font License) by
+`scripts/build-fonts.py`. The result is committed in `app/src/main/assets-bundled/fonts`, so a build doesn't need the script.
 
 ### Icons and themes
 

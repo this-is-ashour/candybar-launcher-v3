@@ -3,9 +3,11 @@ package com.candybar.launcher;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Runtime-switchable TR/EN strings (Android resources can't switch language per-app on KitKat cleanly). */
+/** Runtime-switchable TR/EN strings, with Arabic in {@link I18nAr} (Android resources can't switch language per-app on KitKat cleanly). */
 public final class I18n {
-    public static final String TR = "tr", EN = "en";
+    public static final String TR = "tr", EN = "en", AR = "ar";
+    /** Languages in the order the settings list them, each under its own name. */
+    static final String[] LANGS = {TR, EN, AR}, NAMES = {"Türkçe", "English", "العربية"};
     private static String lang = TR;
     private static final Map<String, String[]> S = new HashMap<>();
 
@@ -495,9 +497,140 @@ public final class I18n {
         s("today", "Bugün", "Today");
         s("yesterday", "Dün", "Yesterday");
         s("launch_failed", "Açılamadı", "Could not open");
+        s("am", "ÖÖ", "AM");
+        s("pm", "ÖS", "PM");
+        s("app_web", "Web", "Web");
+        s("shell_n95", "Nokia N95 (S60 3rd FP1)", "Nokia N95 (S60 3rd FP1)");
+        s("shell_era_mono", "Klasik Mono", "Classic Mono");
+        s("shell_era_mid", "Renkli Izgara", "Colour Grid");
+        s("shell_era_prime", "Prime Koyu", "Prime Dark");
+        s("skin_s60_n73", "N73 Music Edition", "N73 Music Edition");
+        s("skin_s60_n81", "N81 Petrol", "N81 Petrol");
+        s("skin_s60_n97", "N97 Buz", "N97 Ice");
+        s("skin_s60_n70", "N70 Bordo", "N70 Burgundy");
+        s("skin_s60_n3230", "3230 Yeşil", "3230 Green");
+        s("skin_s60_n5500", "5500 Sport", "5500 Sport");
+        s("skin_s60_n7373", "7373 Gül", "7373 Rose");
+        s("skin_s60_n5530", "5530 Mor", "5530 Violet");
+        s("skin_s60_e72", "E72 Grafit", "E72 Graphite");
+        s("skin_s60_sunset", "Gün batımı", "Sunset");
+        s("skin_n95_blue", "N95 Mavi (Nseries)", "N95 Blue (Nseries)");
+        s("skin_n95_deep_plum", "N95 Erik", "N95 Deep Plum");
+        s("skin_n95_sand", "N95 Kum", "N95 Sand");
+        s("skin_n95_8gb", "N95 8GB Siyah", "N95 8GB Black");
+        s("skin_n95_ruby", "N95 Yakut", "N95 Ruby");
+        s("skin_n95_copper", "N95 Bakır", "N95 Copper");
+        s("skin_n95_green", "N95 Yeşil", "N95 Green");
+        s("skin_era_mono", "Yeşil ışık", "Green backlight");
+        s("skin_mono_grey", "Işıksız gri", "Backlight off");
+        s("skin_mono_blue", "Mavi ışık", "Blue backlight");
+        s("skin_mono_amber", "Kehribar", "Amber");
+        s("skin_mono_night", "Gece (ters)", "Night (inverted)");
+        s("skin_era_mid", "Mavi", "Blue");
+        s("skin_mid_silver", "Gümüş", "Silver");
+        s("skin_mid_green", "Yeşil", "Green");
+        s("skin_mid_rose", "Gül", "Rose");
+        s("skin_mid_sunset", "Gün batımı", "Sunset");
+        s("skin_era_prime", "Mavi", "Blue");
+        s("skin_prime_red", "Kırmızı", "Red");
+        s("skin_prime_green", "Yeşil", "Green");
+        s("skin_prime_gold", "Altın", "Gold");
+        s("skin_prime_light", "Açık", "Light");
+        s("menu_pin", "PIN", "PIN");
+        s("menu_pin_hint", "(boş = yok)", "(empty = none)");
+        s("menu_pin_wrong", "PIN yanlış", "Wrong PIN");
+        s("menu_pin_set", "PIN koy", "Set PIN");
+        s("menu_pin_change", "PIN'i değiştir", "Change PIN");
+        s("menu_pin_removed", "Kilit kaldırıldı", "Lock removed");
+        s("menu_folder_delete", "Klasörü sil", "Delete folder");
+        s("menu_folder_deleted", "Klasör silindi", "Folder deleted");
+        s("menu_folder_remove", "Klasörden çıkar", "Remove from folder");
+        s("menu_folder_removed", "Klasörden çıkarıldı", "Removed from folder");
+        s("menu_folder_move", "Klasöre taşı", "Move to folder");
+        s("menu_folder_moved", "Taşındı", "Moved to");
+        s("menu_folder_name", "Klasör adı", "Folder name");
+        s("menu_folder_exists", "Bu ad kullanılıyor", "Name already used");
+        s("menu_icon_change", "Simgeyi değiştir", "Change icon");
+        s("menu_icon_reset", "Simgeyi sıfırla", "Reset icon");
+        s("menu_icon_was_reset", "Simge sıfırlandı", "Icon reset");
+        s("set_menu_view", "Menü görünümü", "Menu view");
+        s("view_grid", "Izgara (arayüzün kendisi)", "Grid (interface's own)");
+        s("view_list", "Liste", "List");
+        s("view_horseshoe", "At nalı", "Horseshoe");
+        s("view_vshape", "V şekli", "V-shaped");
+        s("view_big", "Büyük simgeler (3x3)", "Large icons (3x3)");
+        s("view_small", "Küçük simgeler (4x4)", "Small icons (4x4)");
+        s("set_effect", "Geçiş efekti", "Theme effects");
+        s("effect_slide", "Kaydırma", "Slide");
+        s("effect_fade", "Solma", "Fade");
+        s("effect_zoom", "Yakınlaştırma", "Zoom");
+        s("effect_off", "Kapalı", "Off");
+        s("set_font", "Yazı tipi", "Font");
+        s("font_native", "Candybar Sans (Nokia tarzı)", "Candybar Sans (Nokia style)");
+        s("font_system", "Sistem (Roboto)", "System (Roboto)");
+        s("set_wallpaper", "Duvar kağıdı", "Wallpaper");
+        s("wall_theme", "Temanın kendisi", "Theme's own");
+        s("wall_waves", "Dalgalar", "Waves");
+        s("wall_rays", "Işınlar", "Rays");
+        s("wall_bubbles", "Baloncuklar", "Bubbles");
+        s("wall_horizon", "Ufuk", "Horizon");
+        s("wall_plain", "Düz", "Plain");
+        s("wall_photo", "Fotoğraf", "Photo");
+        s("wall_pick", "Galeriden seç…", "Choose from Gallery…");
+        s("wall_pick_hint", "Fotoğrafı aç, Seçenek > Duvar kağıdı yap", "Open a photo, then Options > Use as wallpaper");
+        s("wall_use", "Duvar kağıdı yap", "Use as wallpaper");
+        s("wall_set", "Duvar kağıdı değişti", "Wallpaper changed");
+        s("set_home", "Ana ekran", "Home screen");
+        s("set_home_sum", "Görünüm, saat, kısayollar, tuşlar", "Layout, clock, shortcuts, keys");
+        s("home_style", "Bekleme ekranı", "Standby screen");
+        s("home_default", "Arayüzün kendisi", "Interface's own");
+        s("home_basic", "Nokia: sade", "Nokia: basic");
+        s("home_vertical", "Nokia: dikey simge çubuğu", "Nokia: vertical icon bar");
+        s("home_s40", "Nokia Series 40", "Nokia Series 40");
+        s("home_clock", "Saat", "Clock");
+        s("clock_digital", "Dijital", "Digital");
+        s("clock_analogue", "Analog", "Analogue");
+        s("clock_none", "Yok", "None");
+        s("home_clock_size", "Saat boyutu", "Clock size");
+        s("size_small", "Küçük", "Small");
+        s("size_normal", "Normal", "Normal");
+        s("size_large", "Büyük", "Large");
+        s("home_date", "Tarihi göster", "Show date");
+        s("home_text", "Kendi yazınız", "Your own text");
+        s("home_text_none", "(yok)", "(none)");
+        s("home_rsk", "Sağ tuş", "Right softkey");
+        s("home_up", "Yukarı tuşu", "Up key");
+        s("home_down", "Aşağı tuşu", "Down key");
+        s("home_left", "Sol tuşu", "Left key");
+        s("home_right", "Sağ yön tuşu", "Right key");
+        s("home_rows", "Bilgi satırları", "Info rows");
+        s("home_rows_sum", "Bekleme ekranında neler görünsün", "What standby shows");
+        s("row_notif", "Bildirimler", "Notifications");
+        s("row_music", "Çalan müzik", "Music playing");
+        s("row_alarm", "Sonraki alarm", "Next alarm");
+        s("row_calendar", "Bugünkü etkinlik", "Today's event");
+        s("row_net", "Wi-Fi / hotspot", "Wi-Fi / hotspot");
+        s("row_mobile", "Mobil veri", "Mobile data");
+        s("act_none", "(hiçbiri)", "(nothing)");
+        s("act_menu", "Menü", "Menu");
+        s("act_goto", "Git", "Go to");
+        s("act_contacts", "Rehber", "Contacts");
+        s("act_notifications", "Bildirimler", "Notifications");
+        s("act_quick", "Hızlı ayarlar", "Quick settings");
+        s("goto_edit", "Kısayolları düzenle…", "Edit shortcuts…");
+        s("set_key_sound", "Tuş sesi", "Key sound");
+        s("key_off", "Kapalı", "Off");
+        s("key_click", "S60 tık sesi", "S60 click");
+        s("key_beep", "Series 40 bip", "Series 40 beep");
+        s("key_tones", "Rakamlarda nota", "Number key notes");
+        s("set_key_volume", "Tuş sesi düzeyi", "Key sound volume");
+        s("set_tones", "Klasik zil seslerini ekle", "Add classic ringing tones");
+        s("set_tones_sum", "3 zil ve 2 mesaj sesi; zil listesine gelir", "3 ringing and 2 message tones, added to the lists");
+        s("set_tones_done", "Zil sesleri eklendi", "Tones added");
     }
 
     private static final String[] DAYS_TR = {"Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"};
+    private static final String[] DAYS_AR = {"أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"};
     private static final String[] DAYS_EN = {"Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"};
 
     /** "3 bildirim" / "1 notification". */
@@ -505,25 +638,34 @@ public final class I18n {
         return n == 1 ? t("notif_one") : String.format(java.util.Locale.US, t("notif_count"), n);
     }
 
-    public static void setLang(String l) { lang = EN.equals(l) ? EN : TR; }
+    public static void setLang(String l) { lang = AR.equals(l) ? AR : EN.equals(l) ? EN : TR; }
     public static String lang() { return lang; }
+
+    /** Arabic: layouts are mirrored ({@link RtlCanvas}). */
+    public static boolean rtl() { return AR.equals(lang); }
 
     public static String t(String key) {
         String[] v = S.get(key);
         if (v == null) return key;
+        if (rtl()) {
+            String ar = I18nAr.S.get(key);
+            // a right-to-left mark, so that text starting with a Latin word ("Wi-Fi ...") still runs right to left
+            return ar == null ? v[1] : Character.UnicodeBlock.of(ar.charAt(0)) == Character.UnicodeBlock.ARABIC ? ar : "\u200F" + ar;
+        }
         return EN.equals(lang) ? v[1] : v[0];
     }
 
     private static final String[] DAYS_LONG_TR = {"Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"};
+    private static final String[] DAYS_LONG_AR = {"الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"};
     private static final String[] DAYS_LONG_EN = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
 
     /** Full weekday name, dayOfWeek per java.util.Calendar (1 = Sunday). */
     public static String dayLong(int dayOfWeek) {
-        return (EN.equals(lang) ? DAYS_LONG_EN : DAYS_LONG_TR)[(dayOfWeek - 1) % 7];
+        return (rtl() ? DAYS_LONG_AR : EN.equals(lang) ? DAYS_LONG_EN : DAYS_LONG_TR)[(dayOfWeek - 1) % 7];
     }
 
     /** Short weekday name, dayOfWeek per java.util.Calendar (1 = Sunday). */
     public static String day(int dayOfWeek) {
-        return (EN.equals(lang) ? DAYS_EN : DAYS_TR)[(dayOfWeek - 1) % 7];
+        return (rtl() ? DAYS_AR : EN.equals(lang) ? DAYS_EN : DAYS_TR)[(dayOfWeek - 1) % 7];
     }
 }

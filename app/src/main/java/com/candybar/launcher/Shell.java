@@ -46,6 +46,9 @@ public abstract class Shell {
     /** The root screen of this interface (standby). */
     public abstract Screen createHome(ScreenView host);
 
+    /** The main menu, opened from standby. */
+    public Screen createMenu(ScreenView host) { return new MenuScreen(host); }
+
     /** Key of our browser entry; each interface shows it under the name its own phones used. */
     public static final String BROWSER = AppRepo.ACTION_BROWSER;
 
@@ -59,6 +62,55 @@ public abstract class Shell {
 
     /** Area screens draw into. {@code titled}: the screen shows a title (some shells reserve a title bar). */
     public abstract Rect content(int w, int h, boolean titled);
+
+    // ---------------------------------------------------------------- standby wallpaper
+
+    /** Standby background: the user's wallpaper, or the theme's. {@code r} is the area to fill. */
+    public final void drawStandbyBackground(Canvas c, Rect r) {
+        if (!Wallpaper.draw(ctx, c, r, wallpaperColors())) drawThemeWallpaper(c, r);
+    }
+
+    protected abstract void drawThemeWallpaper(Canvas c, Rect r);
+
+    /** Gradient (top to bottom) that the built-in patterns are drawn in. */
+    protected abstract int[] wallpaperColors();
+
+    /** Text on the standby background, and its shadow (0 = none). */
+    public int standbyText() { return 0xFFFFFFFF; }
+    public int standbyShadow() { return 0x90000000; }
+
+    // ---------------------------------------------------------------- menu
+
+    private final Paint mbp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+    private final RectF mrf = new RectF();
+
+    public int gridColumns() { return 3; }
+    public int gridRows(Rect a) { return Math.max(1, a.height() / 62); }
+
+    /** The interface's own menu; {@link MenuViews} draws the other views. */
+    public void drawMenu(Canvas c, Rect a, List<AppEntry> apps, int selected, int firstRow, String folder) {
+        MenuViews.grid(this, c, a, apps, selected, firstRow, gridColumns(), gridRows(a));
+    }
+
+    /** An entry's picture in a square: the user's own, the folder drawing or the app's icon. */
+    public void drawMenuIcon(Canvas c, AppEntry e, float x, float y, float size) {
+        if (e.action != null && e.action.startsWith(AppRepo.FOLDER_PREFIX)) {
+            c.save();
+            c.translate(x, y);
+            c.scale(size / 40f, size / 40f);
+            drawFolder(c, !LockedFolders.pin(ctx, e.action.substring(AppRepo.FOLDER_PREFIX.length())).isEmpty());
+            c.restore();
+            return;
+        }
+        Bitmap b = e.component == null ? null : CustomIcons.load(ctx, e.packageName());
+        if (b == null) b = icon(e);
+        if (b == null) return;
+        mrf.set(x, y, x + size, y + size);
+        c.drawBitmap(b, null, mrf, mbp);
+    }
+
+    /** Folder picture in a 40 x 40 box at 0, 0. */
+    protected void drawFolder(Canvas c, boolean locked) { }
 
     public abstract void drawStatus(Canvas c, int w, StatusInfo s, String title);
 
@@ -123,7 +175,7 @@ public abstract class Shell {
     // ---------------------------------------------------------------- notification centre (shared layout)
 
     protected static final int NOTIF_ROW = 44;
-    private final TextPaint ntp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint ntp = new TextPaint(Fonts.TEXT);
     private final Paint nbp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Paint np = new Paint(Paint.ANTI_ALIAS_FLAG);
     protected final RectF nrf = new RectF();
@@ -165,7 +217,7 @@ public abstract class Shell {
     public boolean nowPlayingFullScreen() { return false; }
 
     protected final Paint npP = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-    protected final TextPaint npT = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    protected final TextPaint npT = new TextPaint(Fonts.TEXT);
 
     /** Shared layout (S60, Maemo): cover, title/artist/album, progress, time, transport, shuffle/repeat. */
     public void drawNowPlaying(Canvas c, Rect full, Rect a, NowPlaying np) {
@@ -301,6 +353,9 @@ public abstract class Shell {
     /** Background behind the list; shells paint their menu/list background. */
     protected abstract void drawListBackground(Canvas c, Rect full, Rect a);
 
+    /** Scroll bar thumb of popups and menus. */
+    protected int scrollColor() { return bubbleStyle().focus; }
+
     /** Selection bar of a list row, in the shell's style. */
     protected abstract void drawListHighlight(Canvas c, RectF r);
 
@@ -365,7 +420,7 @@ public abstract class Shell {
         Calendar now = Calendar.getInstance(), c = Calendar.getInstance();
         c.setTimeInMillis(ms);
         if (now.get(Calendar.YEAR) == c.get(Calendar.YEAR) && now.get(Calendar.DAY_OF_YEAR) == c.get(Calendar.DAY_OF_YEAR))
-            return String.format(Locale.US, "%02d:%02d", c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE));
+            return TimeFmt.hm(c);
         return String.format(Locale.US, "%02d.%02d", c.get(Calendar.DAY_OF_MONTH), c.get(Calendar.MONTH) + 1);
     }
 

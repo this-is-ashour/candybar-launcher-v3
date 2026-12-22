@@ -10,9 +10,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
-import android.net.Uri;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.Log;
@@ -58,7 +56,7 @@ public final class TaskScreen extends Screen {
         }
     }
 
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF rf = new RectF();
     private List<Task> tasks = new ArrayList<>();

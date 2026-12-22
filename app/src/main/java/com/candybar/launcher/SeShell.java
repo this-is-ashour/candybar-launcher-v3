@@ -16,7 +16,6 @@ import android.text.TextUtils;
 
 import java.util.Calendar;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Sony Ericsson interface (2005-2006 feature phones, W810i / K750 layout): status row with the real
@@ -28,7 +27,7 @@ public final class SeShell extends Shell {
     static final int WALL_STANDBY = 0, WALL_DESKTOP = 1, WALL_LIST = 2;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     /** Bitmaps get their own paint: {@code p}'s colour alpha would otherwise fade them. */
     private final Paint bp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF rf = new RectF();
@@ -54,6 +53,7 @@ public final class SeShell extends Shell {
         skin = new SeSkin(ctx, SeSkin.IDS[0]);
     }
 
+    @Override public Screen createMenu(ScreenView host) { return new SeDesktopScreen(host); }
     @Override public Screen createHome(ScreenView host) { return new SeStandbyScreen(host); }
 
     /** No SE per-app icons: list rows use the apps' own icons. */
@@ -103,6 +103,13 @@ public final class SeShell extends Shell {
         float w = b.getWidth() * s, h = b.getHeight() * s;
         rf.set(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2);
         c.drawBitmap(b, null, rf, bp);
+    }
+
+    @Override protected void drawThemeWallpaper(Canvas c, Rect r) { drawWallpaper(c, r, WALL_STANDBY); }
+
+    @Override protected int[] wallpaperColors() {
+        int base = bg();
+        return new int[]{darken(base, 0.35f), base, lighten(base, 0.35f)};
     }
 
     public void drawWallpaper(Canvas c, Rect r, int kind) {
@@ -160,7 +167,7 @@ public final class SeShell extends Shell {
         if (bat != null) fit(c, bat, w - 19, STATUS_H / 2f, 34, 20);
         tp.setTypeface(Fonts.BOLD);
         tp.setTextSize(12);
-        String time = clock();
+        String time = TimeFmt.now();
         outlined(c, time, (w - tp.measureText(time)) / 2f, 16,
                 skin.color(titleText(), "Statusbar_clock"), bar != null ? 0 : outlineFor(skin.color(titleText(), "Statusbar_clock")));
         if (s.showSpeed) {   // ↓ / ↑ speed between the clock and the battery (Settings > Appearance)
@@ -208,9 +215,17 @@ public final class SeShell extends Shell {
         c.drawText(s, x, y, tp);
     }
 
-    static String clock() {
-        Calendar cal = Calendar.getInstance();
-        return String.format(Locale.US, "%02d:%02d", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
+    /** The standby clock, with a small AM / PM behind it in 12-hour format. */
+    private void bigClock(Canvas c, Calendar now, float cx, float y, int color, int outline) {
+        int h = now.get(Calendar.HOUR_OF_DAY);
+        String d = TimeFmt.digits(h, now.get(Calendar.MINUTE)), s = TimeFmt.suffix(h);
+        float dw = tp.measureText(d);
+        tp.setTextSize(16);
+        float sw = s.isEmpty() ? 0 : tp.measureText(s) + 5;
+        tp.setTextSize(54);
+        outlined(c, d, cx - (dw + sw) / 2f, y, color, outline);
+        tp.setTextSize(16);
+        if (sw > 0) outlined(c, s, cx - (dw + sw) / 2f + dw + 5, y, color, outline);
     }
 
     // ---------------------------------------------------------------- softkeys
@@ -239,7 +254,7 @@ public final class SeShell extends Shell {
     // ---------------------------------------------------------------- standby
 
     public void drawStandby(Canvas c, Rect full, StatusInfo s) {
-        drawWallpaper(c, full, WALL_STANDBY);
+        drawStandbyBackground(c, full);
         int w = full.width();
         int opCol = skin.color(0xFFFFFFFF, "Standby_operatorname_text", "Home_screen_text", "Title_text");
         int opOut = skin.color(outlineFor(opCol), "Standby_operatorname_outline");
@@ -254,12 +269,11 @@ public final class SeShell extends Shell {
         if (tOut == tCol) tOut = outlineFor(tCol); // Walkman draws orange-on-orange; keep it legible
         tp.setTypeface(Fonts.CONDENSED_BOLD);
         tp.setTextSize(54);
-        String time = clock();
-        outlined(c, time, (w - tp.measureText(time)) / 2f, STATUS_H + 100, tCol, tOut);
+        Calendar now = Calendar.getInstance();
+        bigClock(c, now, w / 2f, STATUS_H + 100, tCol, tOut);
 
         Calendar cal = Calendar.getInstance();
-        String date = String.format(Locale.US, "%s %02d.%02d.%04d", I18n.day(cal.get(Calendar.DAY_OF_WEEK)),
-                cal.get(Calendar.DAY_OF_MONTH), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.YEAR));
+        String date = TimeFmt.date(cal);
         tp.setTypeface(Fonts.BOLD);
         tp.setTextSize(14);
         outlined(c, date, (w - tp.measureText(date)) / 2f, STATUS_H + 124, opCol, opOut);
@@ -313,7 +327,7 @@ public final class SeShell extends Shell {
         npT.setTypeface(Fonts.NORMAL);
         npT.setTextSize(11);
         npT.setColor(WM_GREY);
-        c.drawText(clock(), a.left + 8, a.top + 15, npT);
+        c.drawText(TimeFmt.now(), a.left + 8, a.top + 15, npT);
         if (np.status != null) {
             String bat = np.status.batteryPercent + "%";
             c.drawText(bat, a.right - 8 - npT.measureText(bat), a.top + 15, npT);

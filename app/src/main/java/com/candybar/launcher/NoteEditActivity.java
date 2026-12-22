@@ -46,7 +46,7 @@ public final class NoteEditActivity extends Activity {
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         SharedPreferences prefs = getSharedPreferences("candybar", Context.MODE_PRIVATE);
-        I18n.setLang(prefs.getString("lang", I18n.TR));
+        Ui.init(this);
         shell = Shells.create(this, prefs.getString("shell", Shells.S60));
         shell.setSkin(prefs.getString("skin_" + shell.id(), shell.skinIds()[0]));
 
@@ -62,7 +62,7 @@ public final class NoteEditActivity extends Activity {
         mid.addView(new Back(this), new FrameLayout.LayoutParams(-1, -1));
         edit = new EditText(this);
         edit.setBackgroundColor(0);
-        edit.setGravity(Gravity.TOP | Gravity.START);
+        edit.setGravity(Gravity.TOP | (I18n.rtl() ? Gravity.RIGHT : Gravity.LEFT));
         edit.setTextColor(shell.listText(false));
         edit.setTextSize(TypedValue.COMPLEX_UNIT_PX, 15);
         edit.setTypeface(Fonts.NORMAL);
@@ -180,7 +180,7 @@ public final class NoteEditActivity extends Activity {
     /** Title bar (note title, character count) or the softkeys, drawn by the interface. */
     private final class Bar extends View {
         private final boolean isTop;
-        private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        private final TextPaint tp = new TextPaint(Fonts.TEXT);
         private final Paint p = new Paint();
         private final Rect r = new Rect();
 

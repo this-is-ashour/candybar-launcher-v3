@@ -64,12 +64,16 @@ Her ekranda geçerli kurallar:
 
 - **En hızlı yol:** orta tuşa uzun bas, açılan **Hızlı ayarlar**da **Interface / Arayüz** satırında orta tuşa bas. Nokia Symbian (S60 Mavi) ile Sony Ericsson (W810i) arasında geçer. Maemo'dayken ilk basış S60'a götürür.
 - **Tüm seçenekler:** *Ayarlar → Arayüz ve tuşlar*:
-  - **Arayüz:** Nokia Symbian / Sony Ericsson / Maemo (N900)
+  - **Arayüz:** Nokia N95 / Nokia Symbian / Sony Ericsson / Maemo (N900) / Klasik Mono / Renkli Izgara / Prime
   - **Tema:**
-    - S60: Mavi, Gece
+    - Nokia Symbian: 20 tema; Nokia N95: 7; Klasik Mono, Renkli Izgara ve Prime: 5'er tema
     - SE: W810i Walkman, K750 Cyber-shot, Walkman 2006, Spinnin, Female lines, Gold record, Floroflow, Floom
     - Maemo: Mavi, Grafit
-- **Dil:** *Ayarlar → Telefon ve sistem → Launcher dili* (Türkçe / English).
+- **Dil:** *Ayarlar → Telefon ve sistem → Launcher dili* (Türkçe / English / العربية). Arapçada ekranlar aynalanır: listeler sağdan başlar, ızgara sağdan sola gider, ◀ sonraki öğeye geçer. Sol ve sağ tuş, Nokia telefonlardaki gibi yerinde kalır.
+- **Duvar kağıdı:** temanın kendisi, temanın renklerinde bir desen ya da bir fotoğraf: Galeri'de aç, *Seçenek → Duvar kağıdı yap*.
+- **Geçiş efekti:** ekranlar arasında kaydırma, solma, yakınlaştırma ya da kapalı.
+- **Yazı tipi:** Candybar Sans (Nokia tarzı) ya da sistemin Roboto'su.
+- **Tuş sesi:** *Ayarlar → Ses ve titreşim*: S60 tık sesi, Series 40 bip, her rakama bir nota ya da kapalı; düzeyi ayrı ayarlanır. Sessiz ve Titreşim profillerinde susar. Aynı yerdeki **Klasik zil seslerini ekle**, zil listelerine 3 zil ve 2 mesaj sesi ekler.
 - Arayüz değişince TT9 klavyesinin rengi de ona uyar: Nokia'da açık, Sony ve Maemo'da koyu.
 
 ## 3. Bekleme ekranı
@@ -81,11 +85,22 @@ Her ekranda geçerli kurallar:
 Her üç arayüzde aynı olanlar:
 
 - **Sol tuş:** ana menü.
-- **Sağ tuş:** Rehber.
+- **Sağ tuş:** Rehber (değiştirilebilir, aşağıya bakın).
 - **Arama tuşu:** son aramalar.
 - **Rakam, `*`, `#`:** numara çeviriciyi o tuş yazılmış olarak açar.
 - **Bitirme tuşu:** kısa basınca her yerden buraya döner, buradayken ekranı kapatır; basılı tutunca güç menüsü açılır.
 - **Orta tuşa uzun basma:** hızlı ayarlar.
+
+**Kendine göre ayarla:** *Ayarlar → Arayüz ve tuşlar → Ana ekran*:
+
+- **Bekleme ekranı**, her arayüzde:
+  - *Arayüzün kendisi*: aşağıda anlatılan
+  - *Nokia: sade*: yalnızca duvar kağıdı, saat ve tuş adları
+  - *Nokia: dikey simge çubuğu*: ▲ ▼ kısayollardan birini seçer, orta tuş açar
+  - *Nokia Series 40*: yanlarda sinyal ve pil sütunları; sol tuş **Git** (kısayollar), orta tuş **Menü**
+- **Saat:** dijital, analog ya da yok, üç boyda; tarih gösterilsin ya da gösterilmesin; kendi yazınız.
+- **Bilgi satırları:** bildirimler, Wi-Fi, mobil veri, alarm, müzik ve bugünkü etkinlikten hangileri görünsün.
+- **Kısayollar**, **sağ tuşun** ve sade görünümlerde **yön tuşlarının** neyi açacağı.
 
 Yön tuşları ve orta tuş her arayüzde farklı çalışır:
 
@@ -95,12 +110,12 @@ Yön tuşları ve orta tuş her arayüzde farklı çalışır:
 |---|---|
 | ◀ ▶ | Üstteki **kısayol çubuğunda** gezinir (6 uygulama) |
 | Orta | Seçili kısayolu açar |
-| ▼ | Çubuğun altındaki **bilgi satırlarına** iner. Sırası: bildirimler (varsa) → çalan şarkı (varsa) → 24 saat içindeki alarm (varsa) → Wi-Fi → mobil ağ |
+| ▼ | Çubuğun altındaki **bilgi satırlarına** iner. Sırası: bildirimler (varsa) → çalan şarkı (varsa) → 24 saat içindeki alarm (varsa) → bugünkü sıradaki etkinlik (varsa) → Wi-Fi → mobil ağ |
 | ▲ | Satırlarda yukarı çıkar, en üstte yine kısayol çubuğuna döner |
 | Orta (bir satırdayken) | O satırı açar: bildirimler, Walkman, Saat, Wi-Fi ayarı ya da mobil ağ ayarı |
 | ◀ ▶ (şarkı satırındayken) | **Önceki / sonraki şarkı** |
 
-Kısayol çubuğu değiştirilebilir: *Ayarlar → Arayüz ve tuşlar → Bekleme kısayolları*. Altı yuvadan birini seçip uygulama atanır. "(boş)" seçilebilir; "Varsayılana dön" ilk sıraya döndürür. Varsayılan sıra: Telefon, Mesajlar, Rehber, Notlar, Kamera, Web.
+Kısayol çubuğu değiştirilebilir: *Ayarlar → Arayüz ve tuşlar → Ana ekran → Bekleme kısayolları*. Altı yuvadan birini seçip uygulama atanır. "(boş)" seçilebilir; "Varsayılana dön" ilk sıraya döndürür. Varsayılan sıra: Telefon, Mesajlar, Rehber, Notlar, Kamera, Web.
 
 ### Sony Ericsson
 
@@ -135,15 +150,15 @@ Maemo'nun 3 kısayolu menüdeki ilk üç uygulamadır.
 |:-:|:-:|:-:|
 | ![](img/s60/menu.png) | ![](img/se/menu.png) | ![](img/maemo/menu.png) |
 
-**Nokia Symbian** — 3 sütunlu ızgara.
+**Nokia** — başta ızgara. *Seçenek → Menü görünümü* (*Ayarlar → Arayüz ve tuşlar* içinde de var) liste, at nalı, V şekli, büyük simgeler (3×3) ve küçük simgeler (4×4) sunar. At nalı ve V şeklinde yön tuşları simgeleri çevirir.
 
 | Tuş | Ne yapar |
 |---|---|
 | ◀ ▶ | Uygulamalar arasında gezinir, sondan başa döner |
 | ▲ ▼ | Satır değiştirir |
-| **1–9** | Ekrandaki sayfanın o hücresini **doğrudan açar**: 1 sol üst, 9 sağ alt |
+| **1–9** | Ekrandaki sayfanın **o hücresine gider**: 1 sol üst, 9 sağ alt |
 | Orta | Açar |
-| Sol tuş | Seçenekler: Aç, Uygulama bilgisi, Candybar Ayarları |
+| Sol tuş | Seçenekler: Aç, simge, Uygulama bilgisi, klasörler, Menü görünümü |
 | Sağ tuş | Çıkış |
 
 **Sony Ericsson** — 12 kategori, telefonun tuş takımı gibi dizili:
@@ -562,12 +577,11 @@ Menüdeki **Videolar** uygulaması, telefondaki ve SD karttaki bütün videolar�
   - Wi-Fi, Wi-Fi ağları, Mobil veri
   - Hotspot, kullanılmayan hotspot'u kapatma süresi
   - Bluetooth, Uçak modu, APN
-- **Ses ve titreşim:** profil, ses seviyeleri, zil / bildirim / alarm sesi, titreşim, tuş sesleri.
+- **Ses ve titreşim:** profil, ses seviyeleri, zil / bildirim / alarm sesi, titreşim, tuş sesi, klasik zil sesleri, arama tuşu sesleri.
 - **Ekran ve güç:** otomatik parlaklık, parlaklık, ekran zaman aşımı, pil.
 - **Arayüz ve tuşlar:**
-  - Arayüz, Tema
+  - Arayüz, Tema, Ana ekran, Duvar kağıdı, Menü görünümü, Geçiş efekti, Yazı tipi
   - İnternet hızı, HD etiketi
-  - Bekleme kısayolları
   - Orta tuş (uzun)
   - Tuş kilidi yöntemi, Otomatik kilit
   - Tuş testi (basılan tuşun kodunu gösterir)

@@ -60,6 +60,17 @@ final class SetPages {
             l.add(SetScreen.action(I18n.t("set_skin"), h.shell().skinName(h.shell().skin()), new Runnable() {
                 @Override public void run() { h.showSkinPicker(); }
             }));
+            l.add(SetScreen.page(I18n.t("set_home"), I18n.t("set_home_sum"), I18n.t("set_home"), HOME));
+            l.add(wallpaper(h));
+            if (h.shell().createMenu(h) instanceof MenuScreen) {   // Sony Ericsson and Maemo have fixed menus of their own
+                l.add(SetScreen.action(I18n.t("set_menu_view"), I18n.t("view_" + MenuViews.current(h.shell())), new Runnable() {
+                    @Override public void run() { h.showMenuViewPicker(); }
+                }));
+            }
+            l.add(pref(ctx, "set_effect", "effect_", Ui.PREF_EFFECT, Motion.ALL, Motion.current(ctx), null));
+            l.add(pref(ctx, "set_font", "font_", Ui.PREF_FONT, Fonts.ALL, Fonts.current(), new Runnable() {
+                @Override public void run() { Ui.init(ctx); }
+            }));
             final StatusInfo st = h.status();
             l.add(SetScreen.toggle(I18n.t("set_show_speed"), I18n.t("set_show_speed_sum"), st.showSpeed, new SetScreen.Toggle() {
                 @Override public void set(boolean on) {
@@ -73,7 +84,6 @@ final class SetPages {
                     st.applyPrefs();
                 }
             }));
-            l.add(SetScreen.page(I18n.t("set_shortcuts"), I18n.t("set_shortcuts_sum"), I18n.t("set_shortcuts"), SHORTCUTS));
             l.add(SetScreen.action(I18n.t("center_key"), CenterAction.label(ctx, CenterAction.current(ctx), h.repo()), new Runnable() {
                 @Override public void run() { h.showCenterActions(); }
             }));
@@ -102,6 +112,122 @@ final class SetPages {
             l.add(SetScreen.action(I18n.t("reload"), I18n.t("set_reload_sum"), new Runnable() {
                 @Override public void run() { h.reloadApps(); h.toast(I18n.t("files_done")); }
             }));
+            return l;
+        }
+    };
+
+    /** A choice stored as a string preference; its names are the I18n keys {@code prefix + id}. */
+    private static SetScreen.Item pref(final Context ctx, String title, String prefix, final String key, final String[] ids,
+                                       String current, final Runnable then) {
+        String[] names = new String[ids.length];
+        for (int i = 0; i < ids.length; i++) names[i] = I18n.t(prefix + ids[i]);
+        return SetScreen.choice(I18n.t(title), names, java.util.Arrays.asList(ids).indexOf(current), new SetScreen.Choice() {
+            @Override public void pick(int i) {
+                Ui.set(ctx, key, ids[i]);
+                if (then != null) then.run();
+            }
+        });
+    }
+
+    private static SetScreen.Item wallpaper(final ScreenView h) {
+        final Context ctx = h.getContext();
+        final String[] ids = Wallpaper.ALL;
+        String[] names = new String[ids.length + 1];
+        for (int i = 0; i < ids.length; i++) names[i] = Wallpaper.name(ids[i]);
+        names[ids.length] = I18n.t("wall_pick");
+        int cur = java.util.Arrays.asList(ids).indexOf(Wallpaper.current(ctx));
+        SetScreen.Item it = SetScreen.choice(I18n.t("set_wallpaper"), names, cur, new SetScreen.Choice() {
+            @Override public void pick(int i) {
+                if (i < ids.length) { Wallpaper.set(ctx, ids[i]); return; }
+                h.push(new GalleryScreen(h));
+                h.toast(I18n.t("wall_pick_hint"), 3500);
+            }
+        });
+        if (cur < 0) it.value = Wallpaper.name(Wallpaper.PHOTO);
+        return it;
+    }
+
+    /** Home screen: layout, clock, texts, shortcuts and keys. Shows only what the current layout uses. */
+    static final SetScreen.Builder HOME = new SetScreen.Builder() {
+        @Override public List<SetScreen.Item> build(final SetScreen p) {
+            final ScreenView h = p.host();
+            final Context ctx = h.getContext();
+            List<SetScreen.Item> l = new ArrayList<>();
+            String style = Standby.style(ctx);
+            boolean own = Standby.DEFAULT.equals(style), nokia = !own || h.shell() instanceof ActiveStandbyScreen.Look;
+            l.add(pref(ctx, "home_style", "home_", Ui.PREF_STANDBY, Standby.STYLES, style, new Runnable() {
+                @Override public void run() { h.rebuildHome(); }
+            }));
+            l.add(wallpaper(h));
+            if (nokia) {
+                String clock = Ui.get(ctx, Ui.PREF_CLOCK, Standby.CLOCKS[0]);
+                l.add(pref(ctx, "home_clock", "clock_", Ui.PREF_CLOCK, Standby.CLOCKS, clock, null));
+                if (!clock.equals(Standby.CLOCKS[2]))
+                    l.add(pref(ctx, "home_clock_size", "size_", Ui.PREF_CLOCK_SIZE, Standby.SIZES, Ui.get(ctx, Ui.PREF_CLOCK_SIZE, Standby.SIZES[1]), null));
+                if (!own) {   // the active standby has the date in its status pane
+                    l.add(SetScreen.toggle(I18n.t("home_date"), null, Ui.on(ctx, Ui.PREF_DATE), new SetScreen.Toggle() {
+                        @Override public void set(boolean on) { Ui.setOn(ctx, Ui.PREF_DATE, on); }
+                    }));
+                }
+                final String text = Standby.ownText(ctx);
+                l.add(SetScreen.action(I18n.t("home_text"), text.isEmpty() ? I18n.t("home_text_none") : text, new Runnable() {
+                    @Override public void run() {
+                        TextPrompt.show(ctx, I18n.t("home_text"), text, false, new TextPrompt.OnText() {
+                            @Override public void onText(String t) {
+                                Ui.set(ctx, Ui.PREF_TEXT, t.trim());
+                                p.refresh();
+                            }
+                        });
+                    }
+                }));
+                l.add(SetScreen.page(I18n.t("home_rows"), I18n.t("home_rows_sum"), I18n.t("home_rows"), ROWS));
+                if (!Standby.BASIC.equals(style) || "@goto".equals(Standby.action(ctx, Standby.UP)))
+                    l.add(SetScreen.page(I18n.t("set_shortcuts"), I18n.t("set_shortcuts_sum"), I18n.t("set_shortcuts"), SHORTCUTS));
+            }
+            l.add(key(p, "home_rsk", Standby.RIGHT_SOFTKEY));
+            if (!own) {
+                if (!Standby.VERTICAL.equals(style)) {
+                    l.add(key(p, "home_up", Standby.UP));
+                    l.add(key(p, "home_down", Standby.DOWN));
+                }
+                l.add(key(p, "home_left", Standby.LEFT));
+                l.add(key(p, "home_right", Standby.RIGHT));
+            }
+            return l;
+        }
+    };
+
+    /** What a standby key opens: a built-in action or any application. */
+    private static SetScreen.Item key(final SetScreen p, String title, final String pref) {
+        final ScreenView h = p.host();
+        final Context ctx = h.getContext();
+        String label = Standby.label(h, pref);
+        return SetScreen.action(I18n.t(title), label.isEmpty() ? I18n.t("act_none") : label, new Runnable() {
+            @Override public void run() {
+                final List<String> ids = new ArrayList<>();
+                List<String> names = new ArrayList<>();
+                for (String a : Standby.ACTIONS) { ids.add(a); names.add(I18n.t("act_" + a.substring(1))); }
+                for (AppEntry e : h.repo().apps()) {
+                    if (e.component == null && e.action == null) continue;
+                    ids.add(StandbyShortcuts.key(e));
+                    names.add(e.label);
+                }
+                h.showPopup(new Popup(names.toArray(new String[0]), new Popup.OnPick() {
+                    @Override public void onPick(int i) { Ui.set(ctx, pref, ids.get(i)); p.refresh(); }
+                }).select(Math.max(0, ids.indexOf(Standby.action(ctx, pref)))));
+            }
+        });
+    }
+
+    static final SetScreen.Builder ROWS = new SetScreen.Builder() {
+        @Override public List<SetScreen.Item> build(SetScreen p) {
+            final Context ctx = p.host().getContext();
+            List<SetScreen.Item> l = new ArrayList<>();
+            for (final String r : Standby.ROWS) {
+                l.add(SetScreen.toggle(I18n.t("row_" + r), null, Ui.on(ctx, Ui.PREF_ROW + r), new SetScreen.Toggle() {
+                    @Override public void set(boolean on) { Ui.setOn(ctx, Ui.PREF_ROW + r, on); }
+                }));
+            }
             return l;
         }
     };
@@ -274,6 +400,18 @@ final class SetPages {
             l.add(SetScreen.toggle(I18n.t("set_vibrate_ring"), null, vib, new SetScreen.Toggle() {
                 @Override public void set(boolean on) { Settings.System.putInt(cr, "vibrate_when_ringing", on ? 1 : 0); }
             }));
+            final Runnable play = new Runnable() {
+                @Override public void run() { KeySounds.play(ctx, KeySounds.KEY, 5); }
+            };
+            l.add(pref(ctx, "set_key_sound", "key_", KeySounds.PREF, KeySounds.ALL, KeySounds.current(ctx), play));
+            if (!KeySounds.OFF.equals(KeySounds.current(ctx))) {
+                l.add(SetScreen.slider(I18n.t("set_key_volume"), KeySounds.volume(ctx), 3, new SetScreen.Slider() {
+                    @Override public void set(int level) { KeySounds.setVolume(ctx, level); play.run(); }
+                }));
+            }
+            l.add(SetScreen.action(I18n.t("set_tones"), I18n.t("set_tones_sum"), new Runnable() {
+                @Override public void run() { p.host().toast(I18n.t(KeySounds.install(ctx) ? "set_tones_done" : "save_failed")); }
+            }));
             boolean keyTones = Settings.System.getInt(cr, Settings.System.DTMF_TONE_WHEN_DIALING, 1) == 1;
             l.add(SetScreen.toggle(I18n.t("set_key_tones"), null, keyTones, new SetScreen.Toggle() {
                 @Override public void set(boolean on) { Settings.System.putInt(cr, Settings.System.DTMF_TONE_WHEN_DIALING, on ? 1 : 0); }
@@ -390,14 +528,13 @@ final class SetPages {
                     catch (Exception e) { h.toast(I18n.t("save_failed")); }
                 }
             }));
-            boolean h24 = !"12".equals(Settings.System.getString(cr, Settings.System.TIME_12_24));
-            l.add(SetScreen.toggle(I18n.t("set_24h"), null, h24, new SetScreen.Toggle() {
-                @Override public void set(boolean on) { Settings.System.putString(cr, Settings.System.TIME_12_24, on ? "24" : "12"); }
+            l.add(SetScreen.toggle(I18n.t("set_24h"), TimeFmt.is24() ? "13:00" : TimeFmt.hm(13, 0), TimeFmt.is24(), new SetScreen.Toggle() {
+                @Override public void set(boolean on) { TimeFmt.set24(ctx, on); }
             }));
             l.add(SetScreen.action(I18n.t("set_date_time"), I18n.t("set_opens_stock"), stock(h, Settings.ACTION_DATE_SETTINGS)));
-            l.add(SetScreen.choice(I18n.t("set_language"), new String[]{"Türkçe", "English"}, I18n.EN.equals(I18n.lang()) ? 1 : 0,
+            l.add(SetScreen.choice(I18n.t("set_language"), I18n.NAMES, java.util.Arrays.asList(I18n.LANGS).indexOf(I18n.lang()),
                     new SetScreen.Choice() {
-                        @Override public void pick(int i) { h.setLanguage(i == 1 ? I18n.EN : I18n.TR); }
+                        @Override public void pick(int i) { h.setLanguage(I18n.LANGS[i]); }
                     }));
             l.add(SetScreen.action(I18n.t("set_sys_language"), I18n.t("set_opens_stock"), stock(h, Settings.ACTION_LOCALE_SETTINGS)));
             l.add(SetScreen.page(I18n.t("set_storage"), storageSummary(), I18n.t("set_storage"), STORAGE));

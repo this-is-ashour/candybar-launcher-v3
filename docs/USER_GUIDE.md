@@ -64,12 +64,16 @@ Rules that hold on every screen:
 
 - **Fastest:** hold centre to open **Quick settings**, then press centre on the **Interface** row. It switches between Nokia Symbian (S60 Blue) and Sony Ericsson (W810i). From Maemo the first press goes to S60.
 - **All options:** *Settings → Interface & keys*:
-  - **Interface:** Nokia Symbian / Sony Ericsson / Maemo (N900)
+  - **Interface:** Nokia N95 / Nokia Symbian / Sony Ericsson / Maemo (N900) / Classic Mono / Colour Grid / Prime
   - **Theme:**
-    - S60: Blue, Night
+    - Nokia Symbian: 20 themes; Nokia N95: 7; Classic Mono, Colour Grid and Prime: 5 each
     - SE: W810i Walkman, K750 Cyber-shot, Walkman 2006, Spinnin, Female lines, Gold record, Floroflow, Floom
     - Maemo: Blue, Graphite
-- **Language:** *Settings → Phone & system → Launcher language* (Türkçe / English).
+- **Language:** *Settings → Phone & system → Launcher language* (Türkçe / English / العربية). In Arabic the screens are mirrored: lists start on the right, grids run from right to left, ◀ goes to the next item. The softkeys keep their sides, as on Nokia phones.
+- **Wallpaper:** the theme's own, a pattern in the theme's colours, or a photo: open it in Gallery, then *Options → Use as wallpaper*.
+- **Theme effects:** slide, fade or zoom between screens, or off.
+- **Font:** Candybar Sans (Nokia style) or the system's Roboto.
+- **Key sound:** *Settings → Sound & vibration*: S60 click, Series 40 beep, a note per digit, or off, with its own volume. The Silent and Vibrate profiles mute it. **Add classic ringing tones** there puts 3 ringing and 2 message tones in the tone lists.
 - The TT9 keyboard follows the interface: light on Nokia, dark on Sony and Maemo.
 
 ## 3. Standby screen
@@ -81,11 +85,22 @@ Rules that hold on every screen:
 The same in all three interfaces:
 
 - **Left softkey:** main menu.
-- **Right softkey:** Contacts.
+- **Right softkey:** Contacts (can be changed, see below).
 - **Call key:** recent calls.
 - **Digits, `*`, `#`:** open the dialler with that key already typed.
 - **End:** a short press comes back here from anywhere and, once here, turns the screen off; holding it opens the power menu.
 - **Holding centre:** quick settings.
+
+**Make it yours:** *Settings → Interface & keys → Home screen*:
+
+- **Standby screen**, for every interface:
+  - *Interface's own*: described below
+  - *Nokia: basic*: wallpaper, clock and softkeys only
+  - *Nokia: vertical icon bar*: ▲ ▼ choose one of your shortcuts, centre opens it
+  - *Nokia Series 40*: signal and battery columns at the sides; left softkey **Go to** (your shortcuts), centre **Menu**
+- **Clock:** digital, analogue or none, in three sizes; show the date or not; a line of your own text.
+- **Info rows:** which of notifications, Wi-Fi, mobile data, alarm, music and today's event are shown.
+- **Shortcuts**, and what the **right softkey** and, in the plain layouts, the **D-pad** open.
 
 The D-pad and centre work differently in each interface:
 
@@ -95,12 +110,12 @@ The D-pad and centre work differently in each interface:
 |---|---|
 | ◀ ▶ | Move along the **shortcut bar** (6 apps) |
 | Centre | Open the selected shortcut |
-| ▼ | Go down into the **info rows** under the bar. Order: notifications (if any) → playing song (if any) → alarm within 24 h (if any) → Wi-Fi → mobile network |
+| ▼ | Go down into the **info rows** under the bar. Order: notifications (if any) → playing song (if any) → alarm within 24 h (if any) → today's next event (if any) → Wi-Fi → mobile network |
 | ▲ | Go back up through the rows; from the top row, back to the shortcut bar |
 | Centre (on a row) | Open that row: notifications, Walkman, Clock, Wi-Fi settings or mobile network settings |
 | ◀ ▶ (on the song row) | **Previous / next song** |
 
-The shortcut bar is editable: *Settings → Interface & keys → Standby shortcuts*. Pick one of the six slots and assign an app. "(empty)" is allowed; "Back to default" restores the original order. Default order: Phone, Messages, Contacts, Notes, Camera, Web.
+The shortcut bar is editable: *Settings → Interface & keys → Home screen → Standby shortcuts*. Pick one of the six slots and assign an app. "(empty)" is allowed; "Back to default" restores the original order. Default order: Phone, Messages, Contacts, Notes, Camera, Web.
 
 ### Sony Ericsson
 
@@ -135,15 +150,15 @@ Maemo's 3 shortcuts are the first three apps in the menu.
 |:-:|:-:|:-:|
 | ![](img/s60/menu.png) | ![](img/se/menu.png) | ![](img/maemo/menu.png) |
 
-**Nokia Symbian** — a 3-column grid.
+**Nokia** — a grid by default. *Options → Menu view* (also in *Settings → Interface & keys*) offers list, horseshoe, V-shaped, large icons (3×3) and small icons (4×4). In horseshoe and V-shaped the arrow keys turn the icons past the selected one.
 
 | Key | What it does |
 |---|---|
 | ◀ ▶ | Move through the apps, wrapping around |
 | ▲ ▼ | Change row |
-| **1–9** | **Open that cell of the visible page directly**: 1 top left, 9 bottom right |
+| **1–9** | **Go to that cell of the visible page**: 1 top left, 9 bottom right |
 | Centre | Open |
-| Left softkey | Options: Open, App info, Candybar Settings |
+| Left softkey | Options: Open, icon, App info, folders, Menu view |
 | Right softkey | Exit |
 
 **Sony Ericsson** — 12 categories, laid out like the phone's keypad:
@@ -562,12 +577,11 @@ The name on top and the progress bar and softkeys at the bottom show on any key;
   - Wi-Fi, Wi-Fi networks, Mobile data
   - Hotspot, idle hotspot turn-off time
   - Bluetooth, Airplane mode, APN
-- **Sound & vibration:** profile, volumes, ringtone / notification / alarm sound, vibration, dial pad tones.
+- **Sound & vibration:** profile, volumes, ringtone / notification / alarm sound, vibration, key sounds, classic ringing tones, dial pad tones.
 - **Display & power:** auto brightness, brightness, screen timeout, battery.
 - **Interface & keys:**
-  - Interface, Theme
+  - Interface, Theme, Home screen, Wallpaper, Menu view, Theme effects, Font
   - Network speed, HD label
-  - Standby shortcuts
   - Centre key (long)
   - Keypad lock method, Automatic lock
   - Key test (shows the code of each key you press)

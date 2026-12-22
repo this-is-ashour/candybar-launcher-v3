@@ -108,7 +108,7 @@ public class LauncherActivity extends Activity {
         if (OPEN_COMPOSE.equals(intent.getStringExtra(EXTRA_OPEN)))
             view.composeTo(intent.getStringExtra(EXTRA_NUMBER), intent.getStringExtra(EXTRA_BODY));
         // Testing / scripting aid: am start -c android.intent.category.HOME --es candybar.shell se --es candybar.skin walkman
-        if (intent.hasExtra("candybar.lang")) view.setLanguage(intent.getStringExtra("candybar.lang"));   // screenshots: tr / en
+        if (intent.hasExtra("candybar.lang")) view.setLanguage(intent.getStringExtra("candybar.lang"));   // screenshots: tr / en / ar
         String shellId = intent.getStringExtra("candybar.shell"), skinId = intent.getStringExtra("candybar.skin");
         if (shellId != null) view.setShell(shellId);
         if (skinId != null) view.setSkin(skinId);

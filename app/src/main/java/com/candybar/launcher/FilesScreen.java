@@ -303,8 +303,8 @@ public final class FilesScreen extends Screen {
     private void info(File f) {
         Calendar c = Calendar.getInstance();
         c.setTimeInMillis(f.lastModified());
-        String date = String.format(Locale.US, "%02d.%02d.%d %02d:%02d", c.get(Calendar.DAY_OF_MONTH), c.get(Calendar.MONTH) + 1,
-                c.get(Calendar.YEAR), c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE));
+        String date = String.format(Locale.US, "%02d.%02d.%d ", c.get(Calendar.DAY_OF_MONTH), c.get(Calendar.MONTH) + 1,
+                c.get(Calendar.YEAR)) + TimeFmt.hm(c);
         String size = f.isDirectory() ? FileDraw.size(treeSize(f)) + " · " + count(f) + " " + I18n.t("files_items") : FileDraw.size(f.length());
         host.showPopup(new Popup(new String[]{f.getName(), size, date, f.getParent()}, new Popup.OnPick() {
             @Override public void onPick(int i) { }

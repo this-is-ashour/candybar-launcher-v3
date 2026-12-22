@@ -1,9 +1,7 @@
 package com.candybar.launcher;
 
-import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Rect;
-import android.net.Uri;
 import android.view.KeyEvent;
 
 import java.util.ArrayList;
@@ -31,7 +29,7 @@ public final class MaemoHomeScreen extends Screen implements MusicService.Listen
     }
 
     @Override public String leftSoftkey() { return I18n.t("menu"); }
-    @Override public String rightSoftkey() { return I18n.t("contacts"); }
+    @Override public String rightSoftkey() { return Standby.label(host, Standby.RIGHT_SOFTKEY); }
 
     /** Widgets in focus order; the notifications widget exists only while there are notifications. */
     private int[] widgets() {
@@ -85,7 +83,7 @@ public final class MaemoHomeScreen extends Screen implements MusicService.Listen
                 host.push(new MaemoMenuScreen(host));
                 return true;
             case Keys.RSK:
-                host.openContacts();
+                Standby.run(host, Standby.RIGHT_SOFTKEY);
                 return true;
             case Keys.CALL:
                 host.openCallLog();

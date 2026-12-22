@@ -13,7 +13,7 @@ import java.util.Locale;
 /** Clock app drawing in the shell's colours: tab strip, alarm rows, stopwatch, timer. */
 final class ClockDraw {
     static final int TAB_H = 22, ALARM_ROW = 42;
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
 
@@ -137,7 +137,9 @@ final class ClockDraw {
         p.setStrokeCap(Paint.Cap.ROUND);
         rf.set(cx - r, cy - r, cx + r, cy + r);
         float frac = duration <= 0 ? 0 : Math.max(0, Math.min(1, remaining / (float) duration));
+        RtlCanvas.keep(c, cx);   // clockwise in Arabic too
         c.drawArc(rf, -90, 360 * frac, false, p);
+        c.restore();
         p.setStrokeCap(Paint.Cap.BUTT);
         p.setStyle(Paint.Style.FILL);
         String t = hms(remaining + (running ? 999 : 0), false);

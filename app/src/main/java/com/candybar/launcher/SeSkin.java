@@ -40,6 +40,7 @@ public final class SeSkin {
                 if (f != null && f.length > 0) out.add(id);
             } catch (Exception ignored) { }
         }
+        if (out.isEmpty()) out.add(IDS[0]);   // built without assets: plain colours instead of a crash
         return out.toArray(new String[0]);
     }
 

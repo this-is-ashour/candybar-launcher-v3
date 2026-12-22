@@ -83,7 +83,8 @@ public final class AppRepo {
                 continue;
             }
             ComponentName cn = new ComponentName(pkg, ri.activityInfo.name);
-            String label = shellLabels.containsKey(pkg) ? shellLabels.get(pkg)
+            String arabic = I18n.rtl() ? I18nAr.APPS.get(pkg) : null;   // the phone itself may have no Arabic
+            String label = arabic != null ? arabic : shellLabels.containsKey(pkg) ? shellLabels.get(pkg)
                     : LABELS.containsKey(cn.getClassName()) ? LABELS.get(cn.getClassName())
                     : String.valueOf(ri.loadLabel(pm));
             Log.i("CANDYBAR", "app " + cn.flattenToShortString() + " = " + label);
@@ -92,7 +93,7 @@ public final class AppRepo {
         boolean stockSms = false;
         for (AppEntry e : list) if (SMS_ICON_KEY.equals(e.packageName())) stockSms = true;
         if (!stockSms) list.add(new AppEntry(I18n.t("messages"), null, SMS_ICON_KEY, null, ACTION_MESSAGES));
-        list.add(new AppEntry(shellLabels.containsKey(ACTION_BROWSER) ? shellLabels.get(ACTION_BROWSER) : "Web", null,
+        list.add(new AppEntry(shellLabels.containsKey(ACTION_BROWSER) ? shellLabels.get(ACTION_BROWSER) : I18n.t("app_web"), null,
                 BROWSER_ICON_KEY, null, ACTION_BROWSER));
 
         final Collator coll = Collator.getInstance(new Locale("tr"));

@@ -15,7 +15,7 @@ import android.view.KeyEvent;
  */
 public final class CalcScreen extends Screen {
     private final CalcEngine e = new CalcEngine();
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
     private char lit;          // operator highlighted on the cross (until a digit is typed)
@@ -23,10 +23,12 @@ public final class CalcScreen extends Screen {
 
     public CalcScreen(ScreenView host) {
         super(host);
-        e.setDecimalSeparator(I18n.EN.equals(I18n.lang()) ? '.' : ',');
+        e.setDecimalSeparator(I18n.TR.equals(I18n.lang()) ? ',' : '.');
     }
 
     @Override public String title() { return I18n.t("calc_title"); }
+    /** Sums are written left to right in Arabic too. */
+    @Override public boolean mirrors() { return false; }
     @Override public String leftSoftkey() { return I18n.t("options"); }
     @Override public String centerSoftkey() { return "="; }
     /** No C key on this phone: like the dialer, the right softkey deletes while there is something to delete. */
@@ -138,7 +140,7 @@ public final class CalcScreen extends Screen {
         tp.setTypeface(Fonts.NORMAL);
         tp.setTextSize(10);
         tp.setColor(sh.listSubText(false));
-        String hint = "#  " + (I18n.EN.equals(I18n.lang()) ? "." : ",") + "      *  ±";
+        String hint = "#  " + (I18n.TR.equals(I18n.lang()) ? "," : ".") + "      *  ±";
         c.drawText(hint, a.left + (a.width() - tp.measureText(hint)) / 2f, a.bottom - 6, tp);
     }
 

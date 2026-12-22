@@ -21,7 +21,6 @@ import android.view.Window;
 import android.view.WindowManager;
 
 import java.util.Calendar;
-import java.util.Locale;
 
 /**
  * Ringing alarm / finished timer, over the lock screen, in the current interface's look. Left softkey or
@@ -47,7 +46,7 @@ public final class AlarmActivity extends Activity {
                 | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON | WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
                 | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         SharedPreferences prefs = getSharedPreferences("candybar", Context.MODE_PRIVATE);
-        I18n.setLang(prefs.getString("lang", I18n.TR));
+        Ui.init(this);
         shell = Shells.create(this, prefs.getString("shell", Shells.S60));
         shell.setSkin(prefs.getString("skin_" + shell.id(), shell.skinIds()[0]));
         kind = getIntent().getStringExtra("kind");
@@ -140,7 +139,7 @@ public final class AlarmActivity extends Activity {
 
     /** Big time, label, bell; softkeys Stop / Snooze. */
     private final class Face extends View {
-        private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        private final TextPaint tp = new TextPaint(Fonts.TEXT);
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         Face(Context c) {
@@ -157,11 +156,9 @@ public final class AlarmActivity extends Activity {
             float t = (System.currentTimeMillis() / 400) % 2 == 0 ? 0 : 3;   // bell sways
             bell(c, w / 2f + (t == 0 ? -2 : 2), h * 0.22f, accent);
             Calendar cal = Calendar.getInstance();
-            String time = String.format(Locale.US, "%02d:%02d", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
             tp.setTypeface(Fonts.LIGHT);
             tp.setTextSize(52);
-            tp.setColor(shell.listText(false));
-            c.drawText(time, (w - tp.measureText(time)) / 2f, h * 0.55f, tp);
+            TimeFmt.big(c, tp, cal, w / 2f, h * 0.55f, w - 20, shell.listText(false), 0);
             String title = alarm == null ? I18n.t("timer_done") : alarm.label.isEmpty() ? I18n.t("alarm_title") : alarm.label;
             tp.setTypeface(Fonts.BOLD);
             tp.setTextSize(16);

@@ -33,7 +33,7 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
         setFocusable(true);
         setFocusableInTouchMode(true);
         prefs = ctx.getSharedPreferences("candybar", Context.MODE_PRIVATE);
-        I18n.setLang(prefs.getString("lang", "tr".equals(java.util.Locale.getDefault().getLanguage()) ? I18n.TR : I18n.EN));
+        Ui.init(ctx);
         // save the first choice too: the camera, browser, note editor, alarm and video player read it from prefs
         if (!prefs.contains("lang")) prefs.edit().putString("lang", I18n.lang()).apply();
         repo = new AppRepo(ctx);
@@ -54,7 +54,8 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
         repo.reload();
         for (Screen s : stack) s.onHide();
         stack.clear();
-        stack.add(shell.createHome(this));
+        stack.add(Standby.create(this));
+        motion.cancel();
         popup = null;
         invalidate();
     }
@@ -76,16 +77,24 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
 
     public void start() {
         status.start();
+        Standby.onToday = new Runnable() {
+            @Override public void run() { postInvalidate(); }
+        };
         CandybarNotifications.addListener(this);
         CandybarNotifications.refresh();
     }
 
     public void stop() {
         status.stop();
+        Standby.onToday = null;
         CandybarNotifications.removeListener(this);
     }
 
-    @Override public void onStatusChanged() { postInvalidate(); }
+    /** Also called on every minute and when the time or its format was set. */
+    @Override public void onStatusChanged() {
+        TimeFmt.refresh(getContext());
+        postInvalidate();
+    }
     @Override public void onNotificationsChanged() { postInvalidate(); }
 
     public void showNotifications() { push(new NotificationsScreen(this)); }
@@ -109,7 +118,35 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
 
     private Screen top() { return stack.get(stack.size() - 1); }
 
+    /** Theme effects between screens, and since when the popup is up. */
+    private final Motion motion = new Motion();
+    private long popupAt;
+
+    private final Motion.Scene scene = new Motion.Scene() {
+        @Override public void draw(Canvas c) { drawScene(c); }
+    };
+
+    /** Keep a picture of the current screen (without popup and toast) for the change that follows. */
+    private void effect(int dir) {
+        if (keyLock.locked || !isShown()) return;
+        Popup p = popup;
+        String t = toast;
+        popup = null;
+        toast = null;
+        motion.begin(getContext(), getWidth(), getHeight(), dir, scene);
+        popup = p;
+        toast = t;
+    }
+
+    /** The standby layout or its contents changed in the settings: build it again, under the open settings pages. */
+    public void rebuildHome() {
+        stack.get(0).onHide();
+        stack.set(0, Standby.create(this));
+        invalidate();
+    }
+
     public void push(Screen s) {
+        effect(1);
         stack.add(s);
         s.onShow();
         invalidate();
@@ -117,12 +154,15 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
 
     /** The launcher came back to the front (from the note editor, the camera, another app): refresh the top screen. */
     public void activityResumed() {
+        TimeFmt.refresh(getContext());
+        Standby.forgetToday();
         top().onResume();
         invalidate();
     }
 
     public void pop() {
         if (stack.size() > 1) {
+            effect(-1);
             stack.remove(stack.size() - 1).onHide();
             top().onResume();
         }
@@ -131,6 +171,7 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
 
     /** Home / End pressed: back to standby. */
     public void goHome() {
+        if (stack.size() > 1) effect(-1);
         while (stack.size() > 1) stack.remove(stack.size() - 1).onHide();
         popup = null;
         invalidate();
@@ -208,6 +249,7 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
 
     public void showPopup(Popup p) {
         popup = p;
+        popupAt = Motion.on(getContext()) ? android.os.SystemClock.uptimeMillis() : 0;
         invalidate();
     }
 
@@ -340,6 +382,7 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
     public void setLanguage(String lang) {
         I18n.setLang(lang);
         prefs.edit().putString("lang", I18n.lang()).apply();
+        repo.setShellLabels(shell.appLabels());
         reloadApps();
     }
 
@@ -417,6 +460,18 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
         }).select(sel));
     }
 
+    public void showMenuViewPicker() {
+        final String[] ids = MenuViews.ALL;
+        String[] items = new String[ids.length];
+        for (int i = 0; i < ids.length; i++) items[i] = I18n.t("view_" + ids[i]);
+        showPopup(new Popup(items, new Popup.OnPick() {
+            @Override public void onPick(int i) {
+                MenuViews.set(shell, ids[i]);
+                invalidate();
+            }
+        }).select(java.util.Arrays.asList(ids).indexOf(MenuViews.current(shell))));
+    }
+
     public void showCenterActions() {
         final Context ctx = getContext();
         String[] items = new String[CenterAction.ALL.length];
@@ -466,6 +521,13 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
         }
         int key = Keys.map(keyCode);
         if (key == Keys.NONE) return false;
+        if (ev.getRepeatCount() == 0 && !keyLock.locked) {
+            KeySounds.play(getContext(), key == Keys.SELECT || key == Keys.LSK ? KeySounds.SELECT
+                    : key == Keys.RSK || key == Keys.END || key == Keys.CLEAR ? KeySounds.BACK : KeySounds.KEY,
+                    key == Keys.DIGIT ? keyCode - KeyEvent.KEYCODE_0 : -1);
+        }
+        // Arabic: the layout is mirrored, so "next" is to the left
+        if ((key == Keys.LEFT || key == Keys.RIGHT) && popup == null && mirrored(top())) key = key == Keys.LEFT ? Keys.RIGHT : Keys.LEFT;
         if (keyLock.locked) {   // keypad lock: only the unlock sequence gets through
             if (lockListener != null) lockListener.onLockedKey();
             if (key == Keys.LSK && keyLock.s60()) {
@@ -521,29 +583,56 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
             atHome = home;
             if (lockListener != null) lockListener.onAtHomeChanged(home);
         }
+        if (motion.draw(c, getWidth(), getHeight(), scene) || popupMoving()) postInvalidate();
+    }
+
+    private final RtlCanvas rtl = new RtlCanvas();
+
+    private static boolean mirrored(Screen s) { return I18n.rtl() && s.mirrors() && !s.fullScreen(); }
+
+    private boolean popupMoving() { return popup != null && popupAt != 0; }
+
+    /** The popup, rising from behind the softkeys while it is new. */
+    private void drawPopup(Canvas c, Rect content) {
+        popup.visible = shell.popupRows(content);
+        popup.clamp();
+        float t = popupAt == 0 ? 1 : Motion.at(popupAt, 140);
+        if (t >= 1) popupAt = 0;
+        c.save();
+        c.clipRect(0, 0, content.right, content.bottom);
+        c.translate(0, content.height() * 0.4f * (1 - t));
+        boolean flip = I18n.rtl() && !(c instanceof RtlCanvas);   // over a screen that isn't mirrored
+        shell.drawPopup(flip ? rtl.begin(c, content.right / 2f) : c, content, popup.items, popup.selected, popup.first);
+        if (flip) rtl.end();
+        c.restore();
+    }
+
+    private void drawScene(Canvas real) {
         int w = getWidth(), h = getHeight();
         Screen s = top();
         Rect content = shell.content(w, h, s.title() != null);
+        // Arabic: everything but the softkeys is mirrored; those keep their sides, as on Nokia phones
+        boolean all = mirrored(s);
+        Canvas c = all ? rtl.begin(real, w / 2f) : real;
         if (s.fullScreen() && !keyLock.locked) {
             s.draw(c, new Rect(0, 0, w, h));
             if (popup != null) {   // options over the full-screen app; only the softkeys switch
-                popup.visible = shell.popupRows(content);
-                popup.clamp();
-                shell.drawPopup(c, content, popup.items, popup.selected, popup.first);
+                drawPopup(c, content);
             }
             if (toast != null) shell.drawToast(c, content, toast);
             return;
         }
+        if (s.ownStatus()) content.top = 0;
         s.draw(c, content);
-        shell.drawStatus(c, w, status, s.title());
+        if (!s.ownStatus()) shell.drawStatus(c, w, status, s.title());
+        if (popup != null && !keyLock.locked) drawPopup(c, content);
+        if (all) rtl.end();
+        c = real;
         if (Shell.animating(status)) postInvalidateDelayed(Shell.CHARGE_STEP_MS);   // charging animation
         if (keyLock.locked) {
             shell.drawSoftkeys(c, w, h, keyLock.s60() ? I18n.t("lock_unlock") : null, null, null);
             drawPadlock(c, w / 2f, h - 11);
         } else if (popup != null) {
-            popup.visible = shell.popupRows(content);
-            popup.clamp();
-            shell.drawPopup(c, content, popup.items, popup.selected, popup.first);
             shell.drawSoftkeys(c, w, h, I18n.t("select"), null, I18n.t("cancel"));
         } else {
             shell.drawSoftkeys(c, w, h, s.leftSoftkey(), s.centerSoftkey(), s.rightSoftkey());

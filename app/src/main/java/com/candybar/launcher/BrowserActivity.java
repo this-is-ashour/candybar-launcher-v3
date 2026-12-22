@@ -64,7 +64,7 @@ public final class BrowserActivity extends Activity {
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         prefs = getSharedPreferences("candybar", Context.MODE_PRIVATE);
-        I18n.setLang(prefs.getString("lang", I18n.TR));
+        Ui.init(this);
         shell = Shells.create(this, prefs.getString("shell", Shells.S60));
         shell.setSkin(prefs.getString("skin_" + shell.id(), shell.skinIds()[0]));
         navJs = asset("browser/nav.js");
@@ -101,7 +101,7 @@ public final class BrowserActivity extends Activity {
         if (!id.equals(shell.id()) || (skin != null && !skin.equals(shell.skin()))) {
             shell = Shells.create(this, id);
             shell.setSkin(prefs.getString("skin_" + id, shell.skinIds()[0]));
-            I18n.setLang(prefs.getString("lang", I18n.TR));
+            Ui.init(this);
             bars();
         }
     }
@@ -495,7 +495,7 @@ public final class BrowserActivity extends Activity {
     /** Top bar (title, lock, focused link, progress) or bottom softkeys, drawn by the current shell. */
     private final class Bar extends View {
         private final boolean isTop;
-        private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        private final TextPaint tp = new TextPaint(Fonts.TEXT);
         private final Paint p = new Paint();
         private final Rect r = new Rect();
 

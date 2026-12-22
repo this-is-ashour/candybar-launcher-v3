@@ -2,7 +2,7 @@ package com.candybar.launcher;
 
 import java.util.Locale;
 
-/** Keypad search: names as digit strings (Turkish letters included), matched by word prefix or number. */
+/** Keypad search: names as digit strings (Turkish and Arabic letters included), matched by word prefix or number. */
 public final class T9 {
     private T9() { }
 
@@ -26,7 +26,11 @@ public final class T9 {
 
     public static String digits(String number) { return number == null ? "" : number.replaceAll("[^0-9]", ""); }
 
+    /** Arabic letters on keys 2 to 9, as printed on Arabic keypads. */
+    private static final String[] ARABIC = {"بتةث", "اأإآءؤئىٱ", "سشصض", "دذرز", "جحخ", "نهوي", "فقكلم", "طظعغ"};
+
     private static int digitOf(char ch) {
+        for (int i = 0; i < ARABIC.length; i++) if (ARABIC[i].indexOf(ch) >= 0) return i + 2;
         if ("abcç".indexOf(ch) >= 0) return 2;
         if ("def".indexOf(ch) >= 0) return 3;
         if ("ghıiğ".indexOf(ch) >= 0) return 4;

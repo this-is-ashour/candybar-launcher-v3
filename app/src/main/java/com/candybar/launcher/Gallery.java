@@ -216,6 +216,9 @@ public final class Gallery {
         return b == null ? null : rotate(b, it.video ? 0 : it.orientation);
     }
 
+    /** The picture at screen size, decoded on the spot (not cached). */
+    static Bitmap picture(Item it) { return loadScreen(it); }
+
     private static Bitmap loadScreen(Item it) {
         if (it.video) return null;
         return rotate(decode(it.path, 640), it.orientation);

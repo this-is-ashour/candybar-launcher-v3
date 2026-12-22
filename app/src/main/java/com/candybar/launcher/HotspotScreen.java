@@ -18,7 +18,7 @@ import java.util.List;
 public final class HotspotScreen extends Screen {
     private static final int ROW = 34, DEV = 46;
     private static final int R_POWER = 0, R_NAME = 1, R_PASS = 2;   // selectable rows; devices follow
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
     private List<HotspotInfo.Client> clients = new ArrayList<>();

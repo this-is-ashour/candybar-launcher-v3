@@ -16,11 +16,10 @@ import android.text.TextUtils;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 
 /** Nokia S60 interface (3rd Edition layout), laid out for the ZMI Z1's 240x320 screen. */
-public class S60Shell extends Shell {
+public class S60Shell extends Shell implements ActiveStandbyScreen.Look {
     private static final int STATUS_H = 50, SOFTKEY_H = 22, SIDE = 16;
 
     /** A skin ("Tema") of the S60 interface: just colours, the layout is shared. */
@@ -35,6 +34,8 @@ public class S60Shell extends Shell {
         int scrollTrack, scrollThumb, infoText, infoLine, clockText;
         int barOn, barOff;
         int folderBack, folderFrontTop, folderFrontBottom, folderEdge;
+        /** Shadow under standby text; 0 where the text itself is dark. */
+        int shadow = 0x80000000;
     }
 
     private static final Palette BLUE = new Palette();
@@ -47,6 +48,52 @@ public class S60Shell extends Shell {
     private static final Palette N95_PLUM = new Palette();
     private static final Palette N95_SAND = new Palette();
     private static final Palette N95_8GB = new Palette();
+    /**
+     * A theme from two colours, for the ones that follow the common pattern: {@code accent} for bars and highlights,
+     * {@code deep} for the dark end of the gradients; {@code ink} is the text colour of light themes.
+     */
+    static Palette make(boolean dark, int accent, int deep, int ink) {
+        final int W = 0xFFFFFFFF, K = 0xFF000000;
+        Palette q = new Palette();
+        q.dark = dark;
+        q.statusTop = dark ? Colors.mix(deep, accent, 0.35f) : accent;
+        q.statusBottom = dark ? Colors.mix(deep, K, 0.6f) : deep;
+        q.statusLine = 0x55FFFFFF;
+        q.statusShade = Colors.mix(deep, K, 0.5f);
+        q.statusText = W;
+        q.softTop = dark ? Colors.mix(0xFF303030, deep, 0.4f) : Colors.mix(W, accent, 0.06f);
+        q.softBottom = dark ? Colors.mix(K, deep, 0.3f) : Colors.mix(W, accent, 0.32f);
+        q.softLine = dark ? accent : Colors.mix(W, accent, 0.6f);
+        q.softText = dark ? W : ink;
+        q.wallpaper = dark ? new int[]{Colors.mix(deep, K, 0.7f), deep, Colors.mix(accent, deep, 0.35f), Colors.mix(deep, K, 0.75f)}
+                : new int[]{deep, accent, Colors.mix(accent, W, 0.45f), Colors.mix(accent, W, 0.8f)};
+        q.wallpaperStops = new float[]{0f, 0.45f, 0.82f, 1f};
+        q.lens = dark ? Colors.alpha(accent, 0x35) : 0x50FFFFFF;
+        q.lens2 = dark ? 0x1AFFFFFF : 0x2EFFFFFF;
+        q.menuTop = dark ? Colors.mix(K, deep, 0.35f) : Colors.mix(W, accent, 0.04f);
+        q.menuBottom = dark ? Colors.mix(K, deep, 0.7f) : Colors.mix(W, accent, 0.2f);
+        q.menuText = dark ? W : ink;
+        q.hiTop = dark ? Colors.mix(accent, deep, 0.35f) : W;
+        q.hiBottom = dark ? Colors.mix(accent, deep, 0.75f) : Colors.mix(W, accent, 0.45f);
+        q.hiBorder = accent;
+        q.popupBg = dark ? Colors.mix(0xFF181818, deep, 0.4f) : Colors.mix(W, accent, 0.04f);
+        q.popupText = q.menuText;
+        q.popupHiTop = Colors.mix(accent, K, Colors.luma(accent) > 0.55f ? 0.35f : 0.05f);
+        q.popupHiBottom = Colors.mix(q.popupHiTop, K, 0.4f);
+        q.popupHiText = W;
+        q.scrollTrack = Colors.alpha(accent, 0x40);
+        q.scrollThumb = accent;
+        q.infoText = W;
+        q.infoLine = dark ? Colors.alpha(accent, 0x38) : 0x50FFFFFF;
+        q.clockText = W;
+        q.barOn = W;
+        q.barOff = 0x40FFFFFF;
+        q.folderBack = Colors.mix(accent, deep, 0.5f);
+        if (dark) bFolder(q, Colors.mix(accent, W, 0.3f), Colors.mix(accent, deep, 0.35f), deep);
+        else bFolder(q, 0xFFFFDF73, 0xFFE29D18, 0xFF996200);
+        return q;
+    }
+
     private static final Map<String, Palette> PALETTES = new HashMap<>();
 
     static {
@@ -250,6 +297,18 @@ public class S60Shell extends Shell {
         PALETTES.put("n95_plum", N95_PLUM);
         PALETTES.put("n95_sand", N95_SAND);
         PALETTES.put("n95_8gb", N95_8GB);
+        PALETTES.put("n73", make(true, 0xFFF07818, 0xFF2A1404, 0));       // N73 Music Edition: black and orange
+        PALETTES.put("n81", make(false, 0xFF1B8C94, 0xFF073B40, 0xFF06363A));
+        PALETTES.put("n97", make(false, 0xFF6F8FA8, 0xFF2C3B48, 0xFF1B2228));
+        PALETTES.put("n70", make(false, 0xFF9A2B3A, 0xFF3E0A12, 0xFF420B14));
+        PALETTES.put("n3230", make(false, 0xFF4E9A3A, 0xFF1A4310, 0xFF173A0E));
+        PALETTES.put("n5500", make(true, 0xFFB9CC1A, 0xFF23290A, 0));     // 5500 Sport: black and lime
+        PALETTES.put("n7373", make(false, 0xFFC8507E, 0xFF5E1535, 0xFF4A1029));
+        PALETTES.put("n5530", make(true, 0xFF8A5CF0, 0xFF1E1040, 0));
+        PALETTES.put("e72", make(true, 0xFF9AA3AD, 0xFF23272C, 0));
+        Palette sun = make(false, 0xFFE0662A, 0xFF6B1F3A, 0xFF4A1A14);
+        sun.wallpaper = new int[]{0xFF35174A, 0xFF9C2F5A, 0xFFF0803C, 0xFFFFD98A};
+        PALETTES.put("sunset", sun);
     }
 
     private static void bFolder(Palette p, int top, int bottom, int edge) {
@@ -259,15 +318,16 @@ public class S60Shell extends Shell {
     }
 
     private static final String[] SKINS = {"blue", "night", "silver", "xpress", "olive", "belle", "gold",
-            "n95_plum", "n95_sand", "n95_8gb"};
+            "n95_plum", "n95_sand", "n95_8gb", "n73", "n81", "n97", "n70", "n3230", "n5500", "n7373", "n5530", "e72", "sunset"};
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     /** Bitmaps get their own paint: {@code p}'s colour alpha would otherwise fade them. */
     private final Paint bp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF rf = new RectF();
     private final Path path = new Path();
     private String skin = "blue";
-    private Palette pal = BLUE;
+    /** RetroShell brings its own. */
+    protected Palette pal = BLUE;
 
     public S60Shell(Context ctx) { super(ctx); }
     @Override public String id() { return Shells.S60; }
@@ -288,9 +348,9 @@ public class S60Shell extends Shell {
         }
     }
 
-    @Override public Screen createHome(ScreenView host) { return new S60StandbyScreen(host); }
+    @Override public Screen createHome(ScreenView host) { return new ActiveStandbyScreen(host); }
     @Override public java.util.Map<String, String> appLabels() {
-        return java.util.Collections.singletonMap(BROWSER, "Web");
+        return java.util.Collections.singletonMap(BROWSER, I18n.t("app_web"));
     }
     @Override protected String iconDir() { return "s60/icons"; }
     @Override public int iconSize() { return 40; }
@@ -338,10 +398,9 @@ public class S60Shell extends Shell {
         Calendar cal = Calendar.getInstance();
         tp.setTypeface(Fonts.NORMAL);
         tp.setTextSize(12);
-        String date = String.format(Locale.US, "%s %02d.%02d.%04d", I18n.day(cal.get(Calendar.DAY_OF_WEEK)),
-                cal.get(Calendar.DAY_OF_MONTH), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.YEAR));
+        String date = TimeFmt.date(cal);
         c.drawText(date, rf.left + 5, 40, tp);
-        String time = String.format(Locale.US, "%02d:%02d", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
+        String time = TimeFmt.hm(cal);
         tp.setTypeface(Fonts.BOLD);
         float tx = rf.right - 5 - tp.measureText(time);
         c.drawText(time, tx, 40, tp);
@@ -417,8 +476,13 @@ public class S60Shell extends Shell {
     }
 
     // ---------------------------------------------------------------- standby
+    @Override public int[] rowOrder() {
+        return new int[]{Standby.NOTIF, Standby.MUSIC, Standby.ALARM, Standby.CALENDAR, Standby.NET, Standby.MOBILE};
+    }
+
+    @Override
     public void drawStandby(Canvas c, Rect a, StatusInfo s, List<AppEntry> shortcuts, int selected, int[] rows, int rowFocus) {
-        drawWallpaper(c, a);
+        drawStandbyBackground(c, a);
         int n = shortcuts.size();
         int cell = 37, barTop = a.top + 8;
         int x0 = (a.width() - cell * n) / 2;
@@ -429,97 +493,39 @@ public class S60Shell extends Shell {
             int cx = x0 + i * cell;
             if (i == selected && rowFocus < 0) {
                 rf.set(cx + 1, barTop - 1, cx + cell - 1, barTop + 35);
-                drawHighlight(c, rf);
+                drawListHighlight(c, rf);
             }
-            Bitmap b = appIcon(shortcuts.get(i));
-            if (b != null) {
-                Rect dst = new Rect(cx + 3, barTop + 1, cx + 35, barTop + 33);
-                c.drawBitmap(b, null, dst, bp);
-            }
+            drawMenuIcon(c, shortcuts.get(i), cx + 3, barTop + 1, 32);
         }
         if (selected >= 0 && selected < n && rowFocus < 0) {
             tp.setTypeface(Fonts.BOLD);
             tp.setTextSize(13);
             String label = TextUtils.ellipsize(shortcuts.get(selected).label, tp, a.width() - 16, TextUtils.TruncateAt.END).toString();
-            shadowText(c, label, (a.width() - tp.measureText(label)) / 2f, barTop + 54, pal.infoText);
+            shadowText(c, label, (a.width() - tp.measureText(label)) / 2f, barTop + 54, standbyText());
         }
         int y = barTop + 66;
         for (int r = 0; r < rows.length; r++, y += 22) {
             boolean f = r == rowFocus;
-            switch (rows[r]) {
-                case S60StandbyScreen.ROW_NOTIF: {
-                    List<CandybarNotifications.Item> it = CandybarNotifications.items();
-                    String t = I18n.notifCount(it.size()) + (it.isEmpty() ? "" : ": " + it.get(0).title);
-                    drawInfoRow(c, a, y, it.isEmpty() ? "candybar.default" : null, it.isEmpty() ? null : it.get(0).pkg, t, f);
-                    break;
-                }
-                case S60StandbyScreen.ROW_ALARM: {
-                    Object[] up = Alarms.upcoming(ctx);
-                    String t = up == null ? "" : I18n.t("alarm_next") + " " + I18n.day(dowOf((Long) up[1])) + " "
-                            + MsgDraw.clock((Long) up[1]);
-                    drawInfoRow(c, a, y, null, "com.android.deskclock", t, f);
-                    break;
-                }
-                case S60StandbyScreen.ROW_MUSIC: {
-                    String t = MusicService.standbyText();
-                    drawInfoRow(c, a, y, null, "com.android.music", t == null ? "" : t, f);
-                    break;
-                }
-                case S60StandbyScreen.ROW_NET:
-                    if (s.apOn) {
-                        drawInfoRow(c, a, y, "candybar.hotspot", null, s.hotspotLine(), f);
-                    } else {
-                        drawInfoRow(c, a, y, s.wifiOn ? "candybar.wlan" : "candybar.wlan_off", null,
-                                !s.wifiOn ? I18n.t("wifi_off") : s.wifiSsid != null ? s.wifiSsid : I18n.t("wifi_none"), f);
-                    }
-                    break;
-                default:
-                    drawInfoRow(c, a, y, "candybar.mobile", null, s.mobileLine(), f);
-            }
+            drawInfoRow(c, a, y, Standby.rowIcon(this, s, rows[r]), Standby.rowText(ctx, s, rows[r]), f);
         }
-        tp.setTypeface(Fonts.LIGHT);
-        tp.setTextSize(44);
-        String time = clock();
-        float tx = (a.width() - tp.measureText(time)) / 2f;
-        tp.setColor(0x60000000);
-        c.drawText(time, tx + 2, a.bottom - 18, tp);
-        tp.setColor(pal.clockText);
-        c.drawText(time, tx, a.bottom - 20, tp);
-    }
-
-    private static int dowOf(long t) {
-        java.util.Calendar c = java.util.Calendar.getInstance();
-        c.setTimeInMillis(t);
-        return c.get(java.util.Calendar.DAY_OF_WEEK);
-    }
-
-    private static String clock() {
-        Calendar cal = Calendar.getInstance();
-        return String.format(Locale.US, "%02d:%02d", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
+        Standby.clock(this, c, a.width() / 2f, y + 2, a.bottom - 4, a.width() - 16, 44);
     }
 
     private void shadowText(Canvas c, String t, float x, float y, int color) {
-        tp.setColor(0x80000000);
-        c.drawText(t, x + 1, y + 1, tp);
+        int shadow = standbyShadow();
+        tp.setColor(shadow);
+        if (shadow != 0) c.drawText(t, x + 1, y + 1, tp);
         tp.setColor(color);
         c.drawText(t, x, y, tp);
     }
 
-    private void drawInfoRow(Canvas c, Rect a, int top, String iconKey, String pkg, String text, boolean focused) {
+    private void drawInfoRow(Canvas c, Rect a, int top, Bitmap b, String text, boolean focused) {
         if (focused) {
             rf.set(a.left + 4, top + 1, a.right - 4, top + 21);
-            drawHighlight(c, rf);
+            drawListHighlight(c, rf);
         } else {
             p.setColor(pal.infoLine);
             c.drawRect(a.left + 6, top, a.right - 6, top + 1, p);
-        }
-        Bitmap b;
-        if (pkg != null) {
-            android.graphics.drawable.Drawable d = null;
-            try { d = ctx.getPackageManager().getApplicationIcon(pkg); } catch (Exception ignored) { }
-            b = icon(new AppEntry("", null, pkg, d, null));
-        } else {
-            b = icon(new AppEntry("", null, iconKey, null, null));
         }
         if (b != null) {
             rf.set(a.left + 8, top + 3, a.left + 24, top + 19);
@@ -529,10 +535,10 @@ public class S60Shell extends Shell {
         tp.setTextSize(13);
         String t = TextUtils.ellipsize(text, tp, a.width() - 40, TextUtils.TruncateAt.END).toString();
         if (focused) {
-            tp.setColor(pal.menuText);
+            tp.setColor(listText(true));
             c.drawText(t, a.left + 30, top + 16, tp);
         } else {
-            shadowText(c, t, a.left + 30, top + 16, pal.infoText);
+            shadowText(c, t, a.left + 30, top + 16, standbyText());
         }
     }
 
@@ -555,7 +561,11 @@ public class S60Shell extends Shell {
     @Override protected int listText(boolean sel) { return pal.menuText; }
     @Override protected int listSubText(boolean sel) { return (pal.menuText & 0x00FFFFFF) | 0xB0000000; }
 
-    private void drawWallpaper(Canvas c, Rect a) {
+    @Override protected int[] wallpaperColors() { return pal.wallpaper; }
+    @Override public int standbyText() { return Wallpaper.isPhoto(ctx) ? 0xFFFFFFFF : pal.infoText; }
+    @Override public int standbyShadow() { return Wallpaper.isPhoto(ctx) ? 0xA0000000 : pal.shadow; }
+
+    @Override protected void drawThemeWallpaper(Canvas c, Rect a) {
         p.setColor(0xFF000000); p.setShader(new LinearGradient(0, a.top, 0, a.bottom, pal.wallpaper, pal.wallpaperStops, Shader.TileMode.CLAMP));
         c.drawRect(a, p);
         float cx = a.width() * 0.55f, cy = a.top + a.height() * 0.78f;
@@ -581,58 +591,9 @@ public class S60Shell extends Shell {
     }
 
     // ---------------------------------------------------------------- menu grid
-        /** App icon: the user's own picture if one was set, otherwise the normal icon. */
-    private Bitmap appIcon(AppEntry e) {
-        if (e.component == null) return icon(e);
-        Bitmap custom = CustomIcons.load(ctx, e.packageName());
-        return custom != null ? custom : icon(e);
-    }
-    public int gridColumns() { return 3; }
-    public int gridRows(Rect a) { return Math.max(1, a.height() / 62); }
-
-    public void drawMenu(Canvas c, Rect a, List<AppEntry> apps, int selected, int firstRow) {
-        p.setColor(0xFF000000); p.setShader(new LinearGradient(0, a.top, 0, a.bottom, pal.menuTop, pal.menuBottom, Shader.TileMode.CLAMP));
-        c.drawRect(a, p);
-        p.setShader(null);
-        int cols = gridColumns(), rows = gridRows(a);
-        int totalRows = (apps.size() + cols - 1) / cols;
-        boolean scroll = totalRows > rows;
-        int gw = a.width() - (scroll ? 6 : 0);
-        float cw = gw / (float) cols;
-        float ch = a.height() / (float) rows;
-        for (int r = 0; r < rows; r++) {
-            for (int col = 0; col < cols; col++) {
-                int idx = (firstRow + r) * cols + col;
-                if (idx >= apps.size()) break;
-                AppEntry e = apps.get(idx);
-                float l = a.left + col * cw, t = a.top + r * ch;
-                if (idx == selected) {
-                    rf.set(l + 2, t + 2, l + cw - 2, t + ch - 2);
-                    drawHighlight(c, rf);
-                }
-                float ix = l + (cw - 40) / 2f, iy = t + 5;
-                if (e.action != null && e.action.startsWith(AppRepo.FOLDER_PREFIX)) {
-                    String fname = e.action.substring(AppRepo.FOLDER_PREFIX.length());
-                    drawFolderIcon(c, ix, iy, !LockedFolders.pin(ctx, fname).isEmpty());
-                } else {
-                    Bitmap b = appIcon(e);
-                    if (b != null) {
-                        rf.set(ix, iy, ix + 40, iy + 40);
-                        c.drawBitmap(b, null, rf, bp);
-                    }
-                }
-                tp.setTypeface(idx == selected ? Fonts.BOLD : Fonts.NORMAL);
-                tp.setTextSize(11);
-                tp.setColor(idx == selected && pal.dark ? 0xFFFFFFFF : pal.menuText);
-                String label = TextUtils.ellipsize(e.label, tp, cw - 6, TextUtils.TruncateAt.END).toString();
-                c.drawText(label, l + (cw - tp.measureText(label)) / 2f, t + ch - 7, tp);
-            }
-        }
-        if (scroll) drawScrollbar(c, a.right - 5, a.top + 3, a.bottom - 3, rows, totalRows, firstRow);
-    }
-
     /** Symbian S60-style 3D folder icon (40x40), with a small padlock badge when PIN-locked. */
-    private void drawFolderIcon(Canvas c, float x, float y, boolean locked) {
+    @Override protected void drawFolder(Canvas c, boolean locked) {
+        final float x = 0, y = 0;
         p.setColor(0x40000000);
         rf.set(x + 4, y + 32, x + 37, y + 37);
         c.drawRoundRect(rf, 3, 3, p);
@@ -676,16 +637,7 @@ public class S60Shell extends Shell {
         }
     }
 
-    private void drawScrollbar(Canvas c, float x, float trackT, float trackB, int visible, int total, int first) {
-        rf.set(x, trackT, x + 4, trackB);
-        p.setColor(pal.scrollTrack);
-        c.drawRoundRect(rf, 2, 2, p);
-        float th = (trackB - trackT) * visible / total;
-        float ty = trackT + (trackB - trackT - th) * first / Math.max(1, total - visible);
-        rf.set(x, ty, x + 4, ty + th);
-        p.setColor(pal.scrollThumb);
-        c.drawRoundRect(rf, 2, 2, p);
-    }
+    @Override protected int scrollColor() { return pal.scrollThumb; }
 
     // ---------------------------------------------------------------- popup / toast
     private static final int POPUP_ROW = 22;
@@ -727,7 +679,7 @@ public class S60Shell extends Shell {
             String s = TextUtils.ellipsize(items[i], tp, textW, TextUtils.TruncateAt.END).toString();
             c.drawText(s, l + 9, rt + 16, tp);
         }
-        if (scroll) drawScrollbar(c, l + w - 7, t + 4, b - 4, rows, items.length, first);
+        if (scroll) MenuViews.scrollbar(c, l + w - 7, t + 4, b - 4, rows, items.length, first, scrollColor());
     }
 
     @Override

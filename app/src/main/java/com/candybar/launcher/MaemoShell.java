@@ -25,7 +25,7 @@ public final class MaemoShell extends Shell {
     private static final String[] SKINS = {"blue", "graphite"};
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     /** Bitmaps get their own paint: {@code p}'s colour alpha would otherwise fade them. */
     private final Paint bp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF rf = new RectF();
@@ -47,11 +47,12 @@ public final class MaemoShell extends Shell {
         accent = "graphite".equals(skin) ? 0xFFF0A030 : 0xFF2E8BEA;
     }
 
+    @Override public Screen createMenu(ScreenView host) { return new MaemoMenuScreen(host); }
     @Override public Screen createHome(ScreenView host) { return new MaemoHomeScreen(host); }
 
     /** Maemo shares Nokia's icon language: reuse the Ovi icon set. */
     @Override public java.util.Map<String, String> appLabels() {
-        return java.util.Collections.singletonMap(BROWSER, "Web");
+        return java.util.Collections.singletonMap(BROWSER, I18n.t("app_web"));
     }
 
     @Override protected String iconDir() { return "s60/icons"; }
@@ -75,7 +76,7 @@ public final class MaemoShell extends Shell {
         tp.setTypeface(Fonts.BOLD);
         tp.setTextSize(15);
         tp.setColor(0xFFFFFFFF);
-        String time = clock();
+        String time = TimeFmt.now();
         c.drawText(time, x, 23, tp);
         x += tp.measureText(time) + 7;
 
@@ -144,11 +145,6 @@ public final class MaemoShell extends Shell {
         c.drawText(op, x + 2, 22, tp);
     }
 
-    static String clock() {
-        Calendar cal = Calendar.getInstance();
-        return String.format(Locale.US, "%02d:%02d", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
-    }
-
     // ---------------------------------------------------------------- softkeys (the N900 had none; our phone needs labels)
 
     @Override
@@ -168,7 +164,11 @@ public final class MaemoShell extends Shell {
 
     // ---------------------------------------------------------------- home: wallpaper + shortcut tiles
 
-    private void drawWallpaper(Canvas c, Rect r) {
+    @Override protected int[] wallpaperColors() {
+        return "graphite".equals(skin) ? new int[]{0xFF15181C, 0xFF3A4048, 0xFF0B0D10} : new int[]{0xFF061A33, 0xFF1C5C9C, 0xFF04101F};
+    }
+
+    @Override protected void drawThemeWallpaper(Canvas c, Rect r) {
         Bitmap b = asset("maemo/" + skin + "/wallpaper.png");
         if (b == null) {
             p.setColor(0xFF000000);
@@ -185,7 +185,7 @@ public final class MaemoShell extends Shell {
     private static final int SC_ICON = 32, SC_CELL = 50;
 
     public void drawHome(Canvas c, Rect full, Rect a, List<AppEntry> shortcuts, int focus, StatusInfo s) {
-        drawWallpaper(c, full);
+        drawStandbyBackground(c, full);
         // --- shortcuts, top-left
         float top = a.top + 8;
         for (int i = 0; i < shortcuts.size(); i++) {
@@ -204,15 +204,13 @@ public final class MaemoShell extends Shell {
         }
         // --- clock widget, right side
         Calendar cal = Calendar.getInstance();
-        String time = String.format(Locale.US, "%d:%02d", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
         String date = I18n.day(cal.get(Calendar.DAY_OF_WEEK)) + " " + String.format(Locale.US, "%02d.%02d.%d",
                 cal.get(Calendar.DAY_OF_MONTH), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.YEAR));
         float cw = 132, ch = 64, cl = a.right - cw - 8, ct = top + SC_ICON + 30;
         widget(c, cl, ct, cl + cw, ct + ch, focus == MaemoHomeScreen.CLOCK);
         tp.setTypeface(Fonts.LIGHT);
         tp.setTextSize(36);
-        tp.setColor(0xFFFFFFFF);
-        c.drawText(time, cl + (cw - tp.measureText(time)) / 2f, ct + 38, tp);
+        TimeFmt.big(c, tp, cal, cl + cw / 2f, ct + 38, cw - 12, 0xFFFFFFFF, 0);
         tp.setTypeface(Fonts.NORMAL);
         tp.setTextSize(11);
         tp.setColor(0xFFCCCCCC);

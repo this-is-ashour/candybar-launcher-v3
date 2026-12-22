@@ -1,9 +1,7 @@
 package com.candybar.launcher;
 
-import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Rect;
-import android.net.Uri;
 import android.view.KeyEvent;
 
 /** Sony Ericsson standby: wallpaper, operator, big clock, date. Centre key / left softkey open the menu. */
@@ -16,7 +14,7 @@ public final class SeStandbyScreen extends Screen implements MusicService.Listen
     @Override public void onMusicChanged() { host.invalidate(); }
 
     @Override public String leftSoftkey() { return I18n.t("menu"); }
-    @Override public String rightSoftkey() { return I18n.t("contacts"); }
+    @Override public String rightSoftkey() { return Standby.label(host, Standby.RIGHT_SOFTKEY); }
 
     @Override
     public void draw(Canvas c, Rect content) {
@@ -44,7 +42,7 @@ public final class SeStandbyScreen extends Screen implements MusicService.Listen
                 if (MusicService.current() != null) MusicService.next(host.getContext());
                 return true;
             case Keys.RSK:
-                host.openContacts();
+                Standby.run(host, Standby.RIGHT_SOFTKEY);
                 return true;
             case Keys.CALL:
                 host.openCallLog();

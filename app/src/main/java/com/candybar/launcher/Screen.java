@@ -28,6 +28,12 @@ public abstract class Screen {
     /** True: the screen draws the whole display itself (status line and softkeys too), e.g. the Walkman player. */
     public boolean fullScreen() { return false; }
 
+    /** False: Arabic doesn't mirror this screen (nor swaps its left and right keys). */
+    public boolean mirrors() { return true; }
+
+    /** True: the content area starts at the top of the display and the screen draws its own status indicators. */
+    public boolean ownStatus() { return false; }
+
     /** Back on top after the screen above it was closed (refresh data it may have changed). */
     public void onResume() { }
 

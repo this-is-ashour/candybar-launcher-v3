@@ -17,6 +17,8 @@ public final class NowPlayingScreen extends Screen implements MusicService.Liste
 
     private Context ctx() { return host.getContext(); }
 
+    /** Previous / next keep their sides in every language, like the keys on a player. */
+    @Override public boolean mirrors() { return false; }
     @Override public String title() { return I18n.t("music_now_playing"); }
     @Override public String leftSoftkey() { return I18n.t("options"); }
     @Override public String centerSoftkey() { return MusicService.playing ? I18n.t("music_pause") : I18n.t("music_play"); }

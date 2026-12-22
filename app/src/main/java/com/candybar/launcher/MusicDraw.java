@@ -14,7 +14,7 @@ import java.util.Locale;
 /** Music library rows (shell colours): note icon / playing marker, title, artist, duration. */
 final class MusicDraw {
     static final int ROW = 34;
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
 
@@ -82,6 +82,8 @@ final class MusicDraw {
         path.lineTo(cx + 6, cy);
         path.lineTo(cx - 4, cy + 6);
         path.close();
+        RtlCanvas.keep(c, cx);
         c.drawPath(path, p);
+        c.restore();
     }
 }

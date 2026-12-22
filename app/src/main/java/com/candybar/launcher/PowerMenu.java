@@ -80,7 +80,7 @@ public final class PowerMenu {
     /** The interface the launcher shows now (created again only when it changed). */
     private static Shell shell(Context c) {
         SharedPreferences prefs = c.getSharedPreferences("candybar", Context.MODE_PRIVATE);
-        I18n.setLang(prefs.getString("lang", "tr".equals(Locale.getDefault().getLanguage()) ? I18n.TR : I18n.EN));
+        Ui.init(c);
         String id = prefs.getString("shell", Shells.S60);
         String key = id + "/" + prefs.getString("skin_" + id, "");
         if (shell == null || !key.equals(shellKey)) {

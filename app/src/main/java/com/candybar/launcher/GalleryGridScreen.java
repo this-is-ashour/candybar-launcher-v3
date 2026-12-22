@@ -16,7 +16,7 @@ public final class GalleryGridScreen extends Screen {
     private final String name, folder;   // folder null = "All"
     private final List<Gallery.Item> items;
     private Watcher watcher;
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF rf = new RectF();
     private final Rect src = new Rect();
@@ -132,7 +132,9 @@ public final class GalleryGridScreen extends Screen {
         tri.lineTo(cx - 4, cy + 6);
         tri.close();
         p.setColor(0xFFFFFFFF);
+        RtlCanvas.keep(c, cx);
         c.drawPath(tri, p);
+        c.restore();
     }
 
     private void crop(Bitmap b, RectF dst) {

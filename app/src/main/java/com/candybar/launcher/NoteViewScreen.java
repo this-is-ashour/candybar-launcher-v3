@@ -12,7 +12,7 @@ import android.text.TextPaint;
 /** Reading a note: wrapped text, up/down scroll; centre edits. Options: edit, send via Bluetooth, delete. */
 public final class NoteViewScreen extends Screen {
     private Notes.Note note;
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint();
     private int scroll;
     private StaticLayout layout;
@@ -52,8 +52,7 @@ public final class NoteViewScreen extends Screen {
         scroll = Math.max(0, Math.min(max, scroll));
         c.save();
         c.clipRect(a.left, a.top + 4, a.right, a.bottom - 14);
-        c.translate(a.left + 8, a.top + 6 - scroll);
-        layout.draw(c);
+        RtlCanvas.layout(c, layout, a.left + 8, a.top + 6 - scroll);
         c.restore();
         // date of the last change, and a scroll bar when it doesn't fit
         tp.setTextSize(10);

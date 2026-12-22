@@ -25,7 +25,7 @@ import java.util.Locale;
  */
 public final class VideosScreen extends Screen {
     private static final int ROW = 46, THUMB_W = 52, THUMB_H = 40;
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF rf = new RectF();
     private final Rect src = new Rect();
@@ -184,6 +184,8 @@ public final class VideosScreen extends Screen {
         tri.lineTo(cx - 3, cy + 5);
         tri.close();
         p.setColor(0xFFFFFFFF);
+        RtlCanvas.keep(c, cx);
         c.drawPath(tri, p);
+        c.restore();
     }
 }

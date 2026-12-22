@@ -67,7 +67,7 @@ public final class CameraActivity extends Activity implements SurfaceHolder.Call
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         prefs = getSharedPreferences("candybar", Context.MODE_PRIVATE);
-        I18n.setLang(prefs.getString("lang", I18n.TR));
+        Ui.init(this);
         shell = Shells.create(this, prefs.getString("shell", Shells.S60));
         shell.setSkin(prefs.getString("skin_" + shell.id(), shell.skinIds()[0]));
         capture = MediaStore.ACTION_IMAGE_CAPTURE.equals(getIntent().getAction());
@@ -522,7 +522,7 @@ public final class CameraActivity extends Activity implements SurfaceHolder.Call
     // ---------------------------------------------------------------- overlay
 
     private final class Overlay extends View {
-        private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        private final TextPaint tp = new TextPaint(Fonts.TEXT);
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         private final RectF rf = new RectF();
 

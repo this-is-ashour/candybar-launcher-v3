@@ -23,9 +23,6 @@ public final class Shells {
     }
 
     public static String name(String id) {
-        RetroShell.Era era = RetroShell.find(id);
-        if (era != null) return era.name;
-        if (N95.equals(id)) return "Nokia N95 (S60 3rd FP1)";
         return I18n.t("shell_" + id);
     }
 }

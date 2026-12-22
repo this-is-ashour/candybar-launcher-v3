@@ -24,6 +24,7 @@ public final class PopupView extends View {
     private final OnClose onClose;
     private final Set<Integer> down = new HashSet<>();
     private final Rect soft = new Rect();
+    private final RtlCanvas rtl = new RtlCanvas();
     private int dim;
 
     public PopupView(Context c, Shell shell, Popup popup, OnClose onClose) {
@@ -45,7 +46,12 @@ public final class PopupView extends View {
         Rect content = shell.content(w, h, false);
         popup.visible = shell.popupRows(content);
         popup.clamp();
-        shell.drawPopup(c, content, popup.items, popup.selected, popup.first);
+        if (I18n.rtl()) {
+            shell.drawPopup(rtl.begin(c, w / 2f), content, popup.items, popup.selected, popup.first);
+            rtl.end();
+        } else {
+            shell.drawPopup(c, content, popup.items, popup.selected, popup.first);
+        }
         // cover what's under the softkeys first (some interfaces draw softkey text without a bar)
         soft.set(0, content.bottom, w, h);
         shell.drawListBackground(c, soft, soft);

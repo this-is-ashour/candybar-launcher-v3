@@ -33,7 +33,7 @@ public final class PhotoScreen extends Screen {
     private long overlayUntil;
     private boolean slideshow;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Matrix m = new Matrix();
     private final PhotoDetail detail = new PhotoDetail();   // full-resolution tile when zoomed in
 
@@ -242,6 +242,15 @@ public final class PhotoScreen extends Screen {
             acts.add(new Runnable() { @Override public void run() { viewer.rot = (viewer.rot + 90) % 360; } });
             names.add(viewer.zoom > 1 ? I18n.t("gallery_zoom_reset") : I18n.t("gallery_zoom"));
             acts.add(new Runnable() { @Override public void run() { viewer.setZoom(viewer.zoom > 1 ? 1 : 2); } });
+        }
+        if (!it.video) {
+            names.add(I18n.t("wall_use"));
+            acts.add(new Runnable() {
+                @Override public void run() {
+                    boolean ok = Wallpaper.setPhoto(host.getContext(), Gallery.picture(it), host.getWidth(), host.getHeight());
+                    host.toast(I18n.t(ok ? "wall_set" : "save_failed"));
+                }
+            });
         }
         names.add(I18n.t("gallery_details"));
         acts.add(new Runnable() { @Override public void run() { details(host, it); } });

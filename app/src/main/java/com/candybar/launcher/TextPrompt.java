@@ -71,7 +71,7 @@ public final class TextPrompt {
         edit.setHintTextColor(sh.listSubText(false));
         edit.setTextSize(TypedValue.COMPLEX_UNIT_PX, 15);
         edit.setTypeface(Fonts.NORMAL);
-        edit.setGravity(Gravity.TOP | Gravity.START);
+        edit.setGravity(Gravity.TOP | (I18n.rtl() ? Gravity.RIGHT : Gravity.LEFT));
         edit.setPadding(9, 7, 9, 7);
         GradientDrawable field = new GradientDrawable();
         field.setCornerRadius(9);
@@ -88,7 +88,7 @@ public final class TextPrompt {
 
         // header: title + (SMS) counter, painted in the interface's colours
         final View header = new View(ctx) {
-            private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            private final TextPaint tp = new TextPaint(Fonts.TEXT);
             @Override protected void onDraw(Canvas c) {
                 int w = getWidth(), h = getHeight();
                 String right = kind == SMS ? smsCounter(edit.getText().toString()) : null;

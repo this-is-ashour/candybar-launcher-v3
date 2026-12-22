@@ -14,7 +14,7 @@ import java.util.List;
 /** Gallery: albums (cover, name, count), "All" first. Centre opens the album's thumbnail grid. */
 public final class GalleryScreen extends Screen {
     private static final int ROW = 46;
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF rf = new RectF();
     private final Rect src = new Rect();

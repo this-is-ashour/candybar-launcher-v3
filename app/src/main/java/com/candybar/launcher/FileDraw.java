@@ -15,7 +15,7 @@ import java.util.Locale;
 /** File manager drawing (shell colours): type icons, name, size/date or item count, path line. */
 final class FileDraw {
     static final int ROW = 34, TAB_H = 19, PATH_H = 33;
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
     private final Path path = new Path();

@@ -16,7 +16,7 @@ import java.util.Locale;
 /** Dialer drawing (shell colours): number pad display with contact suggestions, and the call log. */
 final class DialDraw {
     static final int ROW = 38, NUMBER_H = 48;
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
     private final Path path = new Path();

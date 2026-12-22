@@ -12,7 +12,7 @@ import java.util.List;
 /** Wi-Fi list rows: signal arcs, SSID, state (connected / saved / secured), lock. */
 final class WifiDraw {
     static final int ROW = 34;
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
 

@@ -23,7 +23,7 @@ final class MsgDraw {
     private static final int TEXT = 12, META = 9, PAD_X = 7, PAD_Y = 5, GAP = 4, DAY_H = 18;
     private static final int[] AVATAR = {0xFF3D72C2, 0xFFE0632B, 0xFF3FA34D, 0xFF8E44AD, 0xFFC0392B, 0xFF16A085, 0xFFD4A017};
 
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
 
@@ -270,7 +270,7 @@ final class MsgDraw {
     /** Lays out messages for a content width; returns items with {@code top} set, separators between days. */
     List<Item> layout(List<Sms.Message> msgs, int width, Images images) {
         List<Item> out = new ArrayList<>();
-        TextPaint btp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        TextPaint btp = new TextPaint(Fonts.TEXT);
         btp.setTypeface(Fonts.NORMAL);
         btp.setTextSize(TEXT);
         int maxText = (int) (width * 0.78f) - 2 * PAD_X;
@@ -371,11 +371,8 @@ final class MsgDraw {
                 y += b.getHeight() + 4;
             }
             if (it.text != null) {
-                c.save();
-                c.translate(l + PAD_X, y);
                 it.text.getPaint().setColor(tc);
-                it.text.draw(c);
-                c.restore();
+                RtlCanvas.layout(c, it.text, l + PAD_X, y);
             }
             tp.setTypeface(Fonts.NORMAL);
             tp.setTextSize(META);
@@ -415,9 +412,7 @@ final class MsgDraw {
     }
 
     static String clock(long ms) {
-        Calendar c = Calendar.getInstance();
-        c.setTimeInMillis(ms);
-        return String.format(Locale.US, "%02d:%02d", c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE));
+        return TimeFmt.hm(ms);
     }
 
     /** Today: time; this year: dd.mm; else dd.mm.yy. */

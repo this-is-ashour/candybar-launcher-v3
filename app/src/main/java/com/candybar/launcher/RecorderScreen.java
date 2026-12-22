@@ -14,7 +14,7 @@ import java.io.File;
  * centre plays it back. Options: recordings, quality (high AAC / voice AMR).
  */
 public final class RecorderScreen extends Screen {
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
     private final float[] levels = new float[24];

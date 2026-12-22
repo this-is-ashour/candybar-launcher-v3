@@ -80,7 +80,7 @@ public final class RecordingsScreen extends Screen {
     }
 
     private static final int ROW = 38;
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
     private final Player player;
@@ -241,7 +241,9 @@ public final class RecordingsScreen extends Screen {
         tri.lineTo(cx + 6, cy);
         tri.lineTo(cx - 4, cy + 6);
         tri.close();
+        RtlCanvas.keep(c, cx);
         c.drawPath(tri, p);
+        c.restore();
     }
 
     private void pause(Canvas c, float cx, float cy, int col) {

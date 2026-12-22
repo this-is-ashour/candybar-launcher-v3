@@ -9,21 +9,23 @@ import android.text.TextUtils;
 
 import java.util.Calendar;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 
 /** Calendar drawing shared by every interface (shell colours): month grid, day agenda, detail lines. */
 final class CalDraw {
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
 
     static final String[] MONTHS_TR = {"Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül",
             "Ekim", "Kasım", "Aralık"};
+    /** Egypt and the Gulf use these names, the Levant others; Nokia's Arabic calendar had these. */
+    static final String[] MONTHS_AR = {"يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر",
+            "أكتوبر", "نوفمبر", "ديسمبر"};
     static final String[] MONTHS_EN = {"January", "February", "March", "April", "May", "June", "July", "August", "September",
             "October", "November", "December"};
 
-    static String monthName(int m) { return (I18n.EN.equals(I18n.lang()) ? MONTHS_EN : MONTHS_TR)[m]; }
+    static String monthName(int m) { return (I18n.rtl() ? MONTHS_AR : I18n.EN.equals(I18n.lang()) ? MONTHS_EN : MONTHS_TR)[m]; }
 
     static String dayTitle(long day) {
         Calendar c = Calendar.getInstance();
@@ -36,7 +38,7 @@ final class CalDraw {
         if (e.allDay) return e.birthday ? "★" : I18n.t("cal_all_day");
         Calendar c = Calendar.getInstance();
         c.setTimeInMillis(e.begin);
-        return String.format(Locale.US, "%02d:%02d", c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE));
+        return TimeFmt.hm(c);
     }
 
     // ---------------------------------------------------------------- month
@@ -178,8 +180,7 @@ final class CalDraw {
         Calendar b = Calendar.getInstance(), x = Calendar.getInstance();
         b.setTimeInMillis(e.begin);
         x.setTimeInMillis(e.end);
-        return String.format(Locale.US, "%02d:%02d – %02d:%02d", b.get(Calendar.HOUR_OF_DAY), b.get(Calendar.MINUTE),
-                x.get(Calendar.HOUR_OF_DAY), x.get(Calendar.MINUTE));
+        return TimeFmt.hm(b) + " – " + TimeFmt.hm(x);
     }
 
     // ---------------------------------------------------------------- detail (label / value lines)

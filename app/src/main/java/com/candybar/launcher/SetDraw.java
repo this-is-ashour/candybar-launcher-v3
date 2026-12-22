@@ -12,7 +12,7 @@ import java.util.List;
 /** Settings rows in the shell's list colours: title, value line, toggle pill, slider bar, sub-page chevron. */
 final class SetDraw {
     static final int ROW = 36;
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Fonts.TEXT);
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF rf = new RectF();
 
@@ -66,7 +66,7 @@ final class SetDraw {
                 rf.set(pl, pt, pl + pw, pt + ph);
                 p.setColor(it.on ? (sel ? sh.listText(true) : st.focus) : (sh.listSubText(sel) & 0x60FFFFFF));
                 c.drawRoundRect(rf, ph / 2, ph / 2, p);
-                p.setColor(0xFFFFFFFF);
+                p.setColor(it.on && sel && Shell.onColor(sh.listText(true)) != 0xFFFFFFFF ? st.focus : 0xFFFFFFFF);
                 c.drawCircle(it.on ? pl + pw - ph / 2 : pl + ph / 2, pt + ph / 2, ph / 2 - 2, p);
             } else if (it.kind == SetScreen.PAGE) {   // chevron
                 p.setColor(sh.listSubText(sel));

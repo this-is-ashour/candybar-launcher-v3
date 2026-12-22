@@ -36,7 +36,7 @@ public final class IconPickActivity extends Activity {
             try {
                 startActivityForResult(pick, REQ);
             } catch (Exception e) {
-                Toast.makeText(this, "No image picker found", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, I18n.t("launch_failed"), Toast.LENGTH_SHORT).show();
                 finish();
             }
         }
@@ -47,7 +47,7 @@ public final class IconPickActivity extends Activity {
         super.onActivityResult(req, res, data);
         if (req == REQ && res == RESULT_OK && data != null && data.getData() != null && key != null) {
             boolean ok = CustomIcons.set(this, key, data.getData());
-            Toast.makeText(this, ok ? "Icon changed" : "Could not read image", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, I18n.t(ok ? "saved" : "save_failed"), Toast.LENGTH_SHORT).show();
         }
         finish();
     }

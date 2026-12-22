@@ -16,7 +16,6 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Our own alarm clock: alarms (JSON in prefs), snooze and the countdown timer, all driven by one exact
@@ -51,7 +50,7 @@ public final class Alarms {
             return a;
         }
 
-        public String time() { return String.format(Locale.US, "%02d:%02d", hour, minute); }
+        public String time() { return TimeFmt.hm(hour, minute); }
     }
 
     static final String KIND_ALARM = "alarm", KIND_TIMER = "timer";
