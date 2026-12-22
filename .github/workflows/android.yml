@@ -16,23 +16,22 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      - name: Set up Gradle 8.5
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.5'
+
+      - name: Generate assets
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          sed "s|/src|$PWD|g" scripts/gen-assets.sh | sh
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug
+        run: gradle --no-daemon --no-watch-fs assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-        - name: Build apk
-  # You may pin to the exact commit or the version.
-  # uses: MirkoMajkicProductDock/BuildAPK@24cc2d17f0c8e391166603bffe50f207b9d75859
-  uses: MirkoMajkicProductDock/BuildAPK@v0.0.1
-  with:
-    # Pass the flavour you want to build artefacts for
-    flavour: # optional, default is release
-             
-          name: candybar-launcher-apk
+          name: CandybarLauncher-apk
           path: app/build/outputs/apk/debug/*.apk
-          
