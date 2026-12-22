@@ -46,6 +46,8 @@ final class SetPages {
         });
     }
 
+    static SetScreen sound(ScreenView host) { return new SetScreen(host, I18n.t("set_sound"), SOUND); }
+
     static SetScreen appearance(ScreenView host) { return new SetScreen(host, I18n.t("set_appearance"), APPEARANCE); }
 
     /** The former "Candybar Settings": interface, theme, centre key, key test, menu reload. */
@@ -73,6 +75,12 @@ final class SetPages {
                     st.applyPrefs();
                 }
             }));
+            if (Shells.N95.equals(h.shell().id())) {
+                l.add(SetScreen.toggle(I18n.t("n95_active_standby"), I18n.t("n95_active_standby_sum"),
+                        N95Menu.flag(ctx, N95Menu.PREF_ACTIVE, true), new SetScreen.Toggle() {
+                    @Override public void set(boolean on) { N95Menu.setFlag(ctx, N95Menu.PREF_ACTIVE, on); }
+                }));
+            }
             l.add(SetScreen.page(I18n.t("set_shortcuts"), I18n.t("set_shortcuts_sum"), I18n.t("set_shortcuts"), SHORTCUTS));
             l.add(SetScreen.action(I18n.t("center_key"), CenterAction.label(ctx, CenterAction.current(ctx), h.repo()), new Runnable() {
                 @Override public void run() { h.showCenterActions(); }

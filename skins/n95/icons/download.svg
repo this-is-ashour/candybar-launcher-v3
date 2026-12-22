@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="blud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E9FE0"/><stop offset="1" stop-color="#0B3F86"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A74"/><stop offset="1" stop-color="#CC1D12"/></linearGradient><linearGradient id="wht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D3DE"/></linearGradient><radialGradient id="shd"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="25" cy="43" rx="19" ry="4" fill="url(#shd)"/>
+<path d="M5 27 L19 25.2 L21 39.4 L7 41.4Z" fill="url(#blud)" stroke="#072A5E" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M27 24.4 L42 22.6 L44 37.4 L29 39.6Z" fill="url(#red)" stroke="#7E0A06" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M19.4 3.6 H29 V13.6 H35.6 L24.2 26 L12.8 13.6 H19.4Z" fill="url(#wht)" stroke="#1E242C" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

@@ -2,13 +2,14 @@
 
 *English version: [USER_GUIDE.md](USER_GUIDE.md)*
 
-Xiaomi ZMI Z1 (tuşlu, 240×320) için yazılmış arayüzün kullanımı. Üç arayüz var:
+Xiaomi ZMI Z1 (tuşlu, 240×320) için yazılmış arayüzün kullanımı. Dört arayüz var:
 
+- **Nokia N95 (Symbian OS 9.2, S60 3rd Edition FP1)**
 - **Nokia Symbian (S60)**
 - **Sony Ericsson (W810i Walkman)**
 - **Maemo (N900)**
 
-Her ekranın üç arayüzdeki görüntüsü yan yana. Görüntüler arayüz dili İngilizce iken alındı. Türkçede yazılar Türkçe çıkar, yerleşim aynıdır. Orijinal Sony Ericsson ikonları ve temaları hazır APK'da var; ikon paketleri olmadan derlenen sürüm uygulamaların kendi ikonlarını kullanır.
+Uygulama ekranlarının son üç arayüzdeki görüntüsü yan yana; N95'in kendi görüntüleri [3](#3-bekleme-ekranı) ve [4](#4-ana-menü-uygulama-çekmecesi) numaralı bölümlerde, uygulama ekranları aynı şekilde çalışır. Görüntüler arayüz dili İngilizce iken alındı. Türkçede yazılar Türkçe çıkar, yerleşim aynıdır. Orijinal Sony Ericsson ikonları ve temaları hazır APK'da var; ikon paketleri olmadan derlenen sürüm uygulamaların kendi ikonlarını kullanır.
 
 > Uzun süre kullanmayınca unutulan ayrıntılar en sonda: **[Kısa hatırlatma listesi](#kısa-hatırlatma-listesi)**.
 
@@ -62,10 +63,11 @@ Her ekranda geçerli kurallar:
 
 ## 2. Arayüz, tema ve dil değiştirme
 
-- **En hızlı yol:** orta tuşa uzun bas, açılan **Hızlı ayarlar**da **Interface / Arayüz** satırında orta tuşa bas. Nokia Symbian (S60 Mavi) ile Sony Ericsson (W810i) arasında geçer. Maemo'dayken ilk basış S60'a götürür.
+- **En hızlı yol:** orta tuşa uzun bas, açılan **Hızlı ayarlar**da **Interface / Arayüz** satırında orta tuşa bas. Nokia ile Sony Ericsson (W810i) arasında geçer. Nokia, en son hangisinden geçildiyse odur: N95 ya da Nokia Symbian (S60 Mavi). Maemo'dayken ilk basış Nokia'ya götürür.
 - **Tüm seçenekler:** *Ayarlar → Arayüz ve tuşlar*:
-  - **Arayüz:** Nokia Symbian / Sony Ericsson / Maemo (N900)
+  - **Arayüz:** Nokia N95 / Nokia Symbian / Sony Ericsson / Maemo (N900)
   - **Tema:**
+    - N95: Koyu Erik, Kum, N95 8GB Siyah, S60 Varsayılan
     - S60: Mavi, Gece
     - SE: W810i Walkman, K750 Cyber-shot, Walkman 2006, Spinnin, Female lines, Gold record, Floroflow, Floom
     - Maemo: Mavi, Grafit
@@ -78,7 +80,7 @@ Her ekranda geçerli kurallar:
 |:-:|:-:|:-:|
 | ![](img/s60/standby.png) | ![](img/se/standby.png) | ![](img/maemo/standby.png) |
 
-Her üç arayüzde aynı olanlar:
+Her arayüzde aynı olanlar:
 
 - **Sol tuş:** ana menü.
 - **Sağ tuş:** Rehber.
@@ -88,6 +90,24 @@ Her üç arayüzde aynı olanlar:
 - **Orta tuşa uzun basma:** hızlı ayarlar.
 
 Yön tuşları ve orta tuş her arayüzde farklı çalışır:
+
+### Nokia N95
+
+| Aktif bekleme (Koyu Erik) | Multimedya menüsü | Kum teması |
+|:-:|:-:|:-:|
+| ![](img/n95/standby.png) | ![](img/n95/multimedia.png) | ![](img/n95/standby_sand.png) |
+
+| Tuş | Ne yapar |
+|---|---|
+| ◀ ▶ | **Kısayol çubuğunda** gezinir (6 uygulama) |
+| ▼ ▲ | **Bilgi satırlarına** iner, geri çıkar. Sırası: ses profili (Normal değilse) → bildirimler (varsa) → çalan şarkı (varsa) → ajanda → 24 saat içindeki alarm (varsa) → WLAN → mobil ağ |
+| Orta | Seçili kısayolu ya da satırı açar |
+| ◀ ▶ (şarkı satırındayken) | **Önceki / sonraki şarkı** |
+| Kısayol çubuğundayken ▲ | **Multimedya menüsü**: ▲ ▼ döndürür, orta tuş açar, sağ tuş kapatır |
+
+Kısayollar aşağıdaki Nokia Symbian arayüzündekilerle aynıdır.
+
+**Sade bekleme:** *Ayarlar → Arayüz ve tuşlar → Aktif bekleme* kapatılırsa sade ekran gelir. Yön tuşları telefondaki gibi çalışır: ▶ Ajanda, ◀ Mesajlar, ▼ Rehber, ▲ Multimedya menüsü, orta tuş ana menü.
 
 ### Nokia Symbian
 
@@ -134,6 +154,26 @@ Maemo'nun 3 kısayolu menüdeki ilk üç uygulamadır.
 | Nokia Symbian | Sony Ericsson | Maemo |
 |:-:|:-:|:-:|
 | ![](img/s60/menu.png) | ![](img/se/menu.png) | ![](img/maemo/menu.png) |
+
+**Nokia N95** — ızgara ya da liste, klasörlü.
+
+| Izgara | Liste | Seçenekler |
+|:-:|:-:|:-:|
+| ![](img/n95/menu.png) | ![](img/n95/menu_list.png) | ![](img/n95/options.png) |
+
+| Tuş | Ne yapar |
+|---|---|
+| ◀ ▶ ▲ ▼ | Gezinir, sondan başa döner |
+| **1–9, \*, 0, #** | Ekrandaki sayfanın o hücresini **doğrudan açar**, dizilişi tuş takımı gibidir. Listede 1–6 |
+| Orta | Açar |
+| Sol tuş | Seçenekler (aşağıda) |
+| Sağ tuş | Çıkış, klasördeyken Geri |
+
+- Uygulamalar **Araçlar, Uygulamalar, Ofis** ve **Oyunlar** klasörlerine ayrılır; yeni uygulamalar Uygulamalar'a gider. Hâlâ çalışan uygulamanın simgesinde küçük yuvarlak bir işaret olur.
+- **Seçenek → Görünümü değiştir:** Izgara ya da Liste. **Simge animasyonu:** açık ya da kapalı.
+- **Seçenek → Taşı:** öğeye onay işareti gelir; yön tuşlarıyla taşınır, orta tuş bırakır, sağ tuş vazgeçer.
+- **Seçenek → Klasöre taşı** ve **Yeni klasör:** kendi klasörlerinin adı değiştirilebilir, silinebilir, PIN ile kilitlenebilir.
+- Seçenekler listesinde ok alt menü demektir: ▶ ya da orta tuş açar, ◀ geri döner.
 
 **Nokia Symbian** — 3 sütunlu ızgara.
 
@@ -409,7 +449,7 @@ Başka bir uygulamadaki SMS bağlantıları da buraya, yazı kutusu açık olara
 |:-:|:-:|:-:|
 | ![](img/s60/camera.png) | ![](img/se/camera.png) | ![](img/maemo/camera.png) |
 
-Kamera üç arayüzde de aynıdır.
+Kamera bütün arayüzlerde aynıdır.
 
 | Tuş | Ne yapar |
 |---|---|
@@ -567,6 +607,7 @@ Menüdeki **Videolar** uygulaması, telefondaki ve SD karttaki bütün videolar�
 - **Arayüz ve tuşlar:**
   - Arayüz, Tema
   - İnternet hızı, HD etiketi
+  - Aktif bekleme (yalnızca N95)
   - Bekleme kısayolları
   - Orta tuş (uzun)
   - Tuş kilidi yöntemi, Otomatik kilit

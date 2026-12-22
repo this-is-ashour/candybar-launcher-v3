@@ -56,7 +56,7 @@ public final class AppRepo {
 
     public AppRepo(Context ctx) { this.ctx = ctx; }
 
-    /** Per-interface names by package (set when the interface changes; call {@link #reload()} after). */
+    /** Per-interface names by activity or package (set when the interface changes; call {@link #reload()} after). */
     public void setShellLabels(Map<String, String> labels) { shellLabels = labels; }
 
     public List<AppEntry> apps() { return apps; }
@@ -83,7 +83,8 @@ public final class AppRepo {
                 continue;
             }
             ComponentName cn = new ComponentName(pkg, ri.activityInfo.name);
-            String label = shellLabels.containsKey(pkg) ? shellLabels.get(pkg)
+            String label = shellLabels.containsKey(cn.getClassName()) ? shellLabels.get(cn.getClassName())
+                    : shellLabels.containsKey(pkg) ? shellLabels.get(pkg)
                     : LABELS.containsKey(cn.getClassName()) ? LABELS.get(cn.getClassName())
                     : String.valueOf(ri.loadLabel(pm));
             Log.i("CANDYBAR", "app " + cn.flattenToShortString() + " = " + label);
@@ -91,7 +92,8 @@ public final class AppRepo {
         }
         boolean stockSms = false;
         for (AppEntry e : list) if (SMS_ICON_KEY.equals(e.packageName())) stockSms = true;
-        if (!stockSms) list.add(new AppEntry(I18n.t("messages"), null, SMS_ICON_KEY, null, ACTION_MESSAGES));
+        if (!stockSms) list.add(new AppEntry(shellLabels.containsKey(ACTION_MESSAGES) ? shellLabels.get(ACTION_MESSAGES)
+                : I18n.t("messages"), null, SMS_ICON_KEY, null, ACTION_MESSAGES));
         list.add(new AppEntry(shellLabels.containsKey(ACTION_BROWSER) ? shellLabels.get(ACTION_BROWSER) : "Web", null,
                 BROWSER_ICON_KEY, null, ACTION_BROWSER));
 

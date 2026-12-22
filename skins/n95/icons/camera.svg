@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="blud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E9FE0"/><stop offset="1" stop-color="#0B3F86"/></linearGradient><linearGradient id="gry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3E8EE"/><stop offset="1" stop-color="#7C8896"/></linearGradient><linearGradient id="drk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C7682"/><stop offset="1" stop-color="#1E242C"/></linearGradient><radialGradient id="shd"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="25" cy="43" rx="19" ry="4" fill="url(#shd)"/>
+<path d="M5 16 Q5 13 8 12.6 L14 12 L16.6 7.6 L29 6.4 L32.4 10.4 L40 9.6 Q43 9.4 43.4 12.4 L45 34 Q45 37 42 37.4 L9.6 41 Q6.8 41.2 6.4 38Z" fill="url(#gry)" stroke="#4C5662" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M5.2 19 L43.8 14.8 L44.2 20 L5.6 24Z" fill="#FFFFFF" opacity="0.35"/>
+<circle cx="25" cy="25.5" r="11.4" fill="url(#drk)" stroke="#1A2026" stroke-width="1.2"/>
+<circle cx="25" cy="25.5" r="8.2" fill="url(#blud)" stroke="#C6D0DA" stroke-width="1.4"/>
+<circle cx="25" cy="25.5" r="4.2" fill="#07203F"/>
+<circle cx="22" cy="22.4" r="2.2" fill="#FFFFFF"/>
+<circle cx="38.4" cy="14.6" r="1.8" fill="#FFF0A0" stroke="#7C8896" stroke-width="0.8"/>
+</svg>

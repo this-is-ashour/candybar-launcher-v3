@@ -1,13 +1,13 @@
 # Candybar Launcher
 
 A keypad-first home screen for the **Xiaomi ZMI Z1**, a rooted Android 4.4 phone with a T9 keypad and no touch screen.
-It replaces the stock launcher with three classic phone interfaces: **Nokia Symbian (S60)**, **Sony Ericsson (W810i Walkman)**
-and **Maemo (N900)**. Everything works with the keys.
+It replaces the stock launcher with four classic phone interfaces: **Nokia N95 (Symbian OS 9.2, S60 3rd Edition FP1)**,
+**Nokia Symbian (S60)**, **Sony Ericsson (W810i Walkman)** and **Maemo (N900)**. Everything works with the keys.
 
-| Nokia Symbian | Sony Ericsson | Maemo |
-|:-:|:-:|:-:|
-| ![](docs/img/s60/standby.png) | ![](docs/img/se/standby.png) | ![](docs/img/maemo/standby.png) |
-| ![](docs/img/s60/menu.png) | ![](docs/img/se/menu.png) | ![](docs/img/maemo/menu.png) |
+| Nokia N95 | Nokia Symbian | Sony Ericsson | Maemo |
+|:-:|:-:|:-:|:-:|
+| ![](docs/img/n95/standby.png) | ![](docs/img/s60/standby.png) | ![](docs/img/se/standby.png) | ![](docs/img/maemo/standby.png) |
+| ![](docs/img/n95/menu.png) | ![](docs/img/s60/menu.png) | ![](docs/img/se/menu.png) | ![](docs/img/maemo/menu.png) |
 
 The phone's own apps were built for a touch screen, so the launcher brings its own keypad versions:
 
@@ -63,7 +63,8 @@ release APK has them. Anyone who installs with `install/install.sh` gets them.
 
 If you build without them, the build still works:
 
-- The menus show the apps' own Android icons.
+- The menus show the apps' own Android icons. The Nokia N95 interface is complete: its icons are drawn for this project
+  (`skins/n95`).
 - On Sony Ericsson only our own themes, W810i and K750, are available.
 - The main menu shows the category names instead of icons.
 
@@ -94,3 +95,4 @@ If a Sony Ericsson file is missing, the build stops and names it. The pack folde
 ## License
 
 [GPL-3.0](LICENSE). The files in [`install/root/`](install/root/README.md) are third-party.
+The font in `skins/n95/fonts/` is Fira Sans Condensed, under the [SIL Open Font License](skins/n95/fonts/OFL.txt).

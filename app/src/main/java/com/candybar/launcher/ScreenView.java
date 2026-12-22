@@ -226,6 +226,7 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
     }
 
     public void reloadApps() {
+        repo.setShellLabels(shell.appLabels());   // they follow the language
         repo.reload();
         shell.clearIconCache();
         invalidate();
@@ -523,6 +524,7 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
         }
         int w = getWidth(), h = getHeight();
         Screen s = top();
+        shell.onScreen(s);
         Rect content = shell.content(w, h, s.title() != null);
         if (s.fullScreen() && !keyLock.locked) {
             s.draw(c, new Rect(0, 0, w, h));

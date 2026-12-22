@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="blud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E9FE0"/><stop offset="1" stop-color="#0B3F86"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A74"/><stop offset="1" stop-color="#CC1D12"/></linearGradient><linearGradient id="wht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D3DE"/></linearGradient><linearGradient id="gry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3E8EE"/><stop offset="1" stop-color="#7C8896"/></linearGradient><radialGradient id="shd"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="25" cy="43" rx="19" ry="4" fill="url(#shd)"/>
+<path d="M12 5 L34 4 Q36.6 4 36.8 6.6 L38.6 40 Q38.6 42.6 36 42.8 L14 44 Q11.4 44 11.2 41.4 L9.6 7.8 Q9.6 5.2 12 5Z" fill="url(#gry)" stroke="#4C5662" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M13.4 8.8 L33.4 7.8 L33.8 15.4 L13.8 16.4Z" fill="#CFE8B4" stroke="#5B7050" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M29 10.2 V13.6 M25.4 10.4 V13.8" fill="none" stroke="#2C3B22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.2 20.4 h4 v3.8 h-4Z" fill="url(#wht)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M19.6 20.1 h4 v3.8 h-4Z" fill="url(#wht)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M25.0 19.8 h4 v3.8 h-4Z" fill="url(#wht)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M30.4 19.5 h4 v3.8 h-4Z" fill="url(#blud)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M14.5 26.0 h4 v3.8 h-4Z" fill="url(#wht)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M19.9 25.7 h4 v3.8 h-4Z" fill="url(#wht)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M25.3 25.4 h4 v3.8 h-4Z" fill="url(#wht)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M30.7 25.1 h4 v3.8 h-4Z" fill="url(#blud)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M14.8 31.6 h4 v3.8 h-4Z" fill="url(#wht)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M20.2 31.3 h4 v3.8 h-4Z" fill="url(#wht)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M25.6 31.0 h4 v3.8 h-4Z" fill="url(#wht)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M31.0 30.7 h4 v3.8 h-4Z" fill="url(#blud)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M15.1 37.2 h4 v3.8 h-4Z" fill="url(#wht)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M20.5 36.9 h4 v3.8 h-4Z" fill="url(#wht)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M25.9 36.6 h4 v3.8 h-4Z" fill="url(#wht)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M31.3 36.3 h4 v3.8 h-4Z" fill="url(#red)" stroke="#4C5662" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

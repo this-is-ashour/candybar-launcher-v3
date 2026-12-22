@@ -14,6 +14,7 @@ public final class Shells {
     private Shells() { }
 
     public static Shell create(Context ctx, String id) {
+        Fonts.use(ctx, N95.equals(id));
         if (N95.equals(id)) return new N95Shell(ctx);
         if (SE.equals(id)) return new SeShell(ctx);
         if (MAEMO.equals(id)) return new MaemoShell(ctx);
@@ -21,7 +22,6 @@ public final class Shells {
     }
 
     public static String name(String id) {
-        if (N95.equals(id)) return "Nokia N95 (S60 3rd FP1)";
         return I18n.t("shell_" + id);
     }
 }

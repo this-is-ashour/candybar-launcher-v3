@@ -4,8 +4,14 @@ package com.candybar.launcher;
 public final class Popup {
     public interface OnPick { void onPick(int index); }
 
+    /** Ending of an item that opens a submenu (S60 shows an arrow); Right opens it too. */
+    static final String SUB = " \u25B8";
+
+    static boolean isSub(String item) { return item.endsWith(SUB); }
+
     final String[] items;
     final OnPick onPick;
+    private Runnable onCancel;
     int selected = 0;
     int first = 0;      // first visible row (long lists scroll)
     int visible = 99;   // rows that fit, set by the view from the theme
@@ -17,6 +23,12 @@ public final class Popup {
 
     public Popup select(int index) {
         selected = Math.max(0, Math.min(items.length - 1, index));
+        return this;
+    }
+
+    /** Runs when the list is closed without a choice (a submenu goes back to its parent). */
+    public Popup onCancel(Runnable r) {
+        onCancel = r;
         return this;
     }
 
@@ -41,9 +53,19 @@ public final class Popup {
             case Keys.LSK:
                 onPick.onPick(selected);
                 return true;
+            case Keys.RIGHT:
+                if (!isSub(items[selected])) return false;
+                onPick.onPick(selected);
+                return true;
+            case Keys.LEFT:
+                if (onCancel == null) return false;
+                onCancel.run();
+                return true;
             case Keys.RSK:
-            case Keys.END:
             case Keys.CLEAR:
+                if (onCancel != null) onCancel.run();
+                return true;
+            case Keys.END:
                 return true;
             default:
                 return false;

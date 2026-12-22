@@ -4,9 +4,14 @@
 #   se/icons/    Sony Ericsson firmware PNGs, copied   (scripts/se-icons.map, value = file-name prefix)
 #   se/themes/   real Sony Ericsson themes (Theme.xml + images, Flash dropped) (scripts/se-themes.map)
 #                plus our own themes from skins/se/<id>/ (SVG files rendered to PNG)
+#   n95/icons/   our own N95 icons, skins/n95/icons/*.svg -> 88px PNG (scripts/n95-icons.map)
+#   n95/fonts/   the N95 interface's narrow font (Fira Sans Condensed, SIL Open Font License)
 #   maemo/<id>/  our Maemo wallpapers from skins/maemo/<id>/
 set -e
-ASSETS=/src/app/src/main/assets
+# The GitHub build replaces /src with the checkout path in this file, so it may appear only once in a path.
+APP=/src/app
+MAIN=src/main
+ASSETS=$APP/$MAIN/assets
 # Third-party icon packs (not in the repo, see README "Building"). Without them the build still works:
 # menus use the apps' own Android icons and only our own SE themes (W810i, K750) are included.
 OVI=/samples/nokia_ovi_2009_icons
@@ -23,6 +28,15 @@ rm -rf "$OUT"; mkdir -p "$OUT"
   rsvg-convert -a -w $SIZE -h $SIZE "$TMP" -o "$OUT/$key.png"
 done
 echo "s60 icons: $(ls "$OUT" | wc -l)"
+
+# --- Nokia N95: our own icons and the font. 88px: the menu draws them at 42, the multimedia menu at up to 58.
+OUT=$ASSETS/n95
+rm -rf "$OUT"; mkdir -p "$OUT/icons" "$OUT/fonts"
+grep -v '^#' /src/scripts/n95-icons.map | grep '=' | while IFS='=' read -r key name; do
+  rsvg-convert -a -w 88 -h 88 "/src/skins/n95/icons/$name.svg" -o "$OUT/icons/$key.png"
+done
+cp /src/skins/n95/fonts/* "$OUT/fonts/"
+echo "n95 icons: $(ls "$OUT/icons" | wc -l)"
 
 # --- Sony Ericsson icons (exact file names carry a "(E6xx)" resource id, so match by prefix)
 OUT=$ASSETS/se/icons

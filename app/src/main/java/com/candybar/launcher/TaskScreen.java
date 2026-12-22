@@ -323,12 +323,19 @@ public final class TaskScreen extends Screen {
                 else wm.setWifiEnabled(!wifi);
             }
         }));
-        // interface: Nokia S60 (Blue) <-> Sony Ericsson (W810i); Quick settings reopens in the new look
-        final boolean s60 = Shells.S60.equals(host.shell().id());
+        // interface: Nokia (N95 or S60 Blue, whichever was used last) <-> Sony Ericsson (W810i); Quick settings
+        // reopens in the new look
+        final String from = host.shell().id();
+        final boolean nokia = Shells.S60.equals(from) || Shells.N95.equals(from);
+        final android.content.SharedPreferences sp = ctx.getSharedPreferences("candybar", Context.MODE_PRIVATE);
         l.add(new Quick(I18n.t("quick_shell"), Shells.name(host.shell().id()) + " \u00B7 " + host.shell().skinName(host.shell().skin()),
                 true, -1, new Runnable() {
             @Override public void run() {
-                if (s60) { host.setShell(Shells.SE); host.setSkin("w810i"); }
+                if (nokia) {
+                    sp.edit().putString("quick_nokia", from).apply();
+                    host.setShell(Shells.SE);
+                    host.setSkin("w810i");
+                } else if (Shells.N95.equals(sp.getString("quick_nokia", Shells.S60))) host.setShell(Shells.N95);
                 else { host.setShell(Shells.S60); host.setSkin("blue"); }
                 TaskScreen t = new TaskScreen(host);
                 host.push(t);

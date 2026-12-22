@@ -62,6 +62,9 @@ public abstract class Shell {
 
     public abstract void drawStatus(Canvas c, int w, StatusInfo s, String title);
 
+    /** Called before every redraw with the screen on top (N95: its application's icon goes beside the title). */
+    public void onScreen(Screen s) { }
+
     /** Half a second per step of the charging animation. */
     public static final long CHARGE_STEP_MS = 500;
 

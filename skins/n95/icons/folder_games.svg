@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0A0"/><stop offset="1" stop-color="#F2A915"/></linearGradient><linearGradient id="yeld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C443"/><stop offset="1" stop-color="#B87400"/></linearGradient><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A74"/><stop offset="1" stop-color="#CC1D12"/></linearGradient><linearGradient id="drk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C7682"/><stop offset="1" stop-color="#1E242C"/></linearGradient><radialGradient id="shd"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="25" cy="43" rx="19" ry="4" fill="url(#shd)"/>
+<path d="M5 13 Q5 10 8 9.6 L17 8.3 Q19 8 20 9.8 L21.5 12 L38 9.7 Q41 9.4 41.3 12.3 L43 35 L9 40Z" fill="url(#yeld)" stroke="#8A5500" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M8 16 L38 12 L40 32 L10 36Z" fill="#FFFFFF" stroke="#B9C2CC" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M3.6 21.5 Q3.4 18.8 6.2 18.4 L40 13.9 Q43 13.6 43.3 16.4 L45 35.6 Q45.2 38.4 42.4 38.8 L9.4 43.2 Q6.4 43.5 6 40.6Z" fill="url(#yel)" stroke="#9A6200" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M6 20.6 L41 16" fill="none" stroke="#FFFCE0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(12 12) scale(.6)">
+<path d="M10 32 L38 28.4 L42 38 Q30 45 13 42.4Z" fill="url(#drk)" stroke="#0E1216" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M24.6 33 L22.4 17" fill="none" stroke="#7C8896" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="22" cy="12" r="8" fill="url(#red)" stroke="#7E0A06" stroke-width="1.2"/>
+<circle cx="19.6" cy="9.4" r="2.4" fill="#FFD5CC"/>
+<circle cx="34" cy="33.4" r="2.8" fill="url(#yel)" stroke="#9A6200" stroke-width="0.9"/>
+</g>
+</svg>

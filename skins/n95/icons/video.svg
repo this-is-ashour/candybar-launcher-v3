@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="grn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9F07A"/><stop offset="1" stop-color="#2F9A1C"/></linearGradient><linearGradient id="gry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3E8EE"/><stop offset="1" stop-color="#7C8896"/></linearGradient><linearGradient id="drk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C7682"/><stop offset="1" stop-color="#1E242C"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8F1FF"/><stop offset="1" stop-color="#6DB4E8"/></linearGradient><radialGradient id="shd"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="25" cy="43" rx="19" ry="4" fill="url(#shd)"/>
+<path d="M5 11 L41 6.6 Q43.4 6.4 43.6 8.8 L45.6 32 Q45.8 34 43.4 34.4 L9.4 38.6 Q7.2 38.8 7 36.6Z" fill="url(#drk)" stroke="#0E1216" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M8.2 14 L40.6 10 L42.4 31 L10 35Z" fill="url(#sky)" />
+<path d="M9.4 28 Q18 18 25 25 Q33 17 42 26 L42.4 31 L10 35Z" fill="url(#grn)" />
+<path d="M20 38 L31 36.6 L33 42 L18 43.6Z" fill="url(#gry)" stroke="#4C5662" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="35" cy="34" r="8.4" fill="url(#grn)" stroke="#1D6A10" stroke-width="1.2"/>
+<path d="M32.312 29.631999999999998 L39.872 34 L32.312 38.368Z" fill="#FFFFFF" />
+</svg>

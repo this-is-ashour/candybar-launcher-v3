@@ -2,13 +2,14 @@
 
 *Türkçe sürüm: [KULLANIM_KILAVUZU.md](KULLANIM_KILAVUZU.md)*
 
-How to use the keypad interface on the Xiaomi ZMI Z1 (240×320, keys only). There are three interfaces:
+How to use the keypad interface on the Xiaomi ZMI Z1 (240×320, keys only). There are four interfaces:
 
+- **Nokia N95 (Symbian OS 9.2, S60 3rd Edition FP1)**
 - **Nokia Symbian (S60)**
 - **Sony Ericsson (W810i Walkman)**
 - **Maemo (N900)**
 
-Every screen is shown in all three, side by side. The screenshots were taken with the launcher language set to English. The original Sony Ericsson icons and themes are in the release APK; a build without the icon packs uses the apps' own icons.
+The app screens are shown in the last three, side by side; the N95 has its own pictures in [3](#3-standby-screen) and [4](#4-main-menu-app-drawer), and its app screens work the same way. The screenshots were taken with the launcher language set to English. The original Sony Ericsson icons and themes are in the release APK; a build without the icon packs uses the apps' own icons.
 
 > The easy-to-forget details are collected at the end: **[Cheat sheet](#cheat-sheet)**.
 
@@ -62,10 +63,11 @@ Rules that hold on every screen:
 
 ## 2. Changing interface, theme and language
 
-- **Fastest:** hold centre to open **Quick settings**, then press centre on the **Interface** row. It switches between Nokia Symbian (S60 Blue) and Sony Ericsson (W810i). From Maemo the first press goes to S60.
+- **Fastest:** hold centre to open **Quick settings**, then press centre on the **Interface** row. It switches between Nokia and Sony Ericsson (W810i). Nokia is the N95 or Nokia Symbian (S60 Blue), whichever you switched from last. From Maemo the first press goes to Nokia.
 - **All options:** *Settings → Interface & keys*:
-  - **Interface:** Nokia Symbian / Sony Ericsson / Maemo (N900)
+  - **Interface:** Nokia N95 / Nokia Symbian / Sony Ericsson / Maemo (N900)
   - **Theme:**
+    - N95: Deep Plum, Sand, N95 8GB Black, S60 Default
     - S60: Blue, Night
     - SE: W810i Walkman, K750 Cyber-shot, Walkman 2006, Spinnin, Female lines, Gold record, Floroflow, Floom
     - Maemo: Blue, Graphite
@@ -78,7 +80,7 @@ Rules that hold on every screen:
 |:-:|:-:|:-:|
 | ![](img/s60/standby.png) | ![](img/se/standby.png) | ![](img/maemo/standby.png) |
 
-The same in all three interfaces:
+The same in all interfaces:
 
 - **Left softkey:** main menu.
 - **Right softkey:** Contacts.
@@ -88,6 +90,24 @@ The same in all three interfaces:
 - **Holding centre:** quick settings.
 
 The D-pad and centre work differently in each interface:
+
+### Nokia N95
+
+| Active standby (Deep Plum) | Multimedia menu | Sand theme |
+|:-:|:-:|:-:|
+| ![](img/n95/standby.png) | ![](img/n95/multimedia.png) | ![](img/n95/standby_sand.png) |
+
+| Key | What it does |
+|---|---|
+| ◀ ▶ | Move along the **shortcut bar** (6 apps) |
+| ▼ ▲ | Go through the **info rows** and back. Order: sound profile (when not Normal) → notifications (if any) → playing song (if any) → calendar → alarm within 24 h (if any) → WLAN → mobile network |
+| Centre | Open the selected shortcut or row |
+| ◀ ▶ (on the song row) | **Previous / next song** |
+| ▲ on the shortcut bar | **Multimedia menu**: ▲ ▼ turn it, centre opens, the right softkey closes |
+
+The shortcuts are the same ones as in the Nokia Symbian interface below.
+
+**Basic standby:** turn off *Settings → Interface & keys → Active standby* for the plain screen. The D-pad then works as on the phone: ▶ Calendar, ◀ Messages, ▼ Contacts, ▲ Multimedia menu, centre main menu.
 
 ### Nokia Symbian
 
@@ -134,6 +154,26 @@ Maemo's 3 shortcuts are the first three apps in the menu.
 | Nokia Symbian | Sony Ericsson | Maemo |
 |:-:|:-:|:-:|
 | ![](img/s60/menu.png) | ![](img/se/menu.png) | ![](img/maemo/menu.png) |
+
+**Nokia N95** — icons in a grid or a list, with folders.
+
+| Grid | List | Options |
+|:-:|:-:|:-:|
+| ![](img/n95/menu.png) | ![](img/n95/menu_list.png) | ![](img/n95/options.png) |
+
+| Key | What it does |
+|---|---|
+| ◀ ▶ ▲ ▼ | Move; the ends are joined |
+| **1–9, \*, 0, #** | **Open that cell of the visible page directly**, laid out like the keypad. In the list, 1–6 |
+| Centre | Open |
+| Left softkey | Options (below) |
+| Right softkey | Exit, or Back in a folder |
+
+- Apps are sorted into **Tools, Applications, Office** and **Games**; new apps go to Applications. An app that is still running has a small round mark at its icon.
+- **Options → Change view:** Grid or List. **Icon animation:** On or Off.
+- **Options → Move:** the item gets a check mark; move it with the D-pad, centre puts it down, the right softkey cancels.
+- **Options → Move to folder** and **New folder:** your own folders can be renamed, deleted and locked with a PIN.
+- In an options list, an arrow marks a submenu: ▶ or centre opens it, ◀ goes back.
 
 **Nokia Symbian** — a 3-column grid.
 
@@ -409,7 +449,7 @@ SMS links in other apps also open here, with the input sheet already open.
 |:-:|:-:|:-:|
 | ![](img/s60/camera.png) | ![](img/se/camera.png) | ![](img/maemo/camera.png) |
 
-The camera is the same in all three interfaces.
+The camera is the same in all interfaces.
 
 | Key | What it does |
 |---|---|
@@ -567,6 +607,7 @@ The name on top and the progress bar and softkeys at the bottom show on any key;
 - **Interface & keys:**
   - Interface, Theme
   - Network speed, HD label
+  - Active standby (N95 only)
   - Standby shortcuts
   - Centre key (long)
   - Keypad lock method, Automatic lock
