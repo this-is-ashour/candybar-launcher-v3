@@ -20,7 +20,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /** Nokia S60 interface (3rd Edition layout), laid out for the ZMI Z1's 240x320 screen. */
-public final class S60Shell extends Shell {
+public class S60Shell extends Shell {
     private static final int STATUS_H = 50, SOFTKEY_H = 22, SIDE = 16;
 
     /** A skin ("Tema") of the S60 interface: just colours, the layout is shared. */
