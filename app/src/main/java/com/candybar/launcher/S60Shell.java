@@ -431,7 +431,7 @@ public final class S60Shell extends Shell {
                 rf.set(cx + 1, barTop - 1, cx + cell - 1, barTop + 35);
                 drawHighlight(c, rf);
             }
-            Bitmap b = icon(shortcuts.get(i));
+            Bitmap b = appIcon(shortcuts.get(i));
             if (b != null) {
                 Rect dst = new Rect(cx + 3, barTop + 1, cx + 35, barTop + 33);
                 c.drawBitmap(b, null, dst, bp);
@@ -581,6 +581,12 @@ public final class S60Shell extends Shell {
     }
 
     // ---------------------------------------------------------------- menu grid
+        /** App icon: the user's own picture if one was set, otherwise the normal icon. */
+    private Bitmap appIcon(AppEntry e) {
+        if (e.component == null) return icon(e);
+        Bitmap custom = CustomIcons.load(ctx, e.packageName());
+        return custom != null ? custom : icon(e);
+    }
     public int gridColumns() { return 3; }
     public int gridRows(Rect a) { return Math.max(1, a.height() / 62); }
 
@@ -609,7 +615,7 @@ public final class S60Shell extends Shell {
                     String fname = e.action.substring(AppRepo.FOLDER_PREFIX.length());
                     drawFolderIcon(c, ix, iy, !LockedFolders.pin(ctx, fname).isEmpty());
                 } else {
-                    Bitmap b = icon(e);
+                    Bitmap b = appIcon(e);
                     if (b != null) {
                         rf.set(ix, iy, ix + 40, iy + 40);
                         c.drawBitmap(b, null, rf, bp);
