@@ -9,7 +9,7 @@ public final class Shells {
     public static final String SE = "se";
     public static final String MAEMO = "maemo";
 
-    public static final String[] IDS = {S60, N95, SE, MAEMO};
+    public static final String[] IDS = {N95, S60, SE, MAEMO};
 
     private Shells() { }
 
