@@ -164,7 +164,7 @@ Maemo'nun 3 kısayolu menüdeki ilk üç uygulamadır.
 | Tuş | Ne yapar |
 |---|---|
 | ◀ ▶ ▲ ▼ | Gezinir, sondan başa döner |
-| **1–9, \*, 0, #** | Ekrandaki sayfanın o hücresini **doğrudan açar**, dizilişi tuş takımı gibidir. Listede 1–6 |
+| **1–9, \*, 0, #** | Ekrandaki sayfanın o hücresini **doğrudan açar**, dizilişi tuş takımı gibidir. Listede 1–6. Sol tuştan sonra 2 saniye içinde `*` ise tuşları kilitler |
 | Orta | Açar |
 | Sol tuş | Seçenekler (aşağıda) |
 | Sağ tuş | Çıkış, klasördeyken Geri |

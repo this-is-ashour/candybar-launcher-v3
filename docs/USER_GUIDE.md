@@ -164,7 +164,7 @@ Maemo's 3 shortcuts are the first three apps in the menu.
 | Key | What it does |
 |---|---|
 | ◀ ▶ ▲ ▼ | Move; the ends are joined |
-| **1–9, \*, 0, #** | **Open that cell of the visible page directly**, laid out like the keypad. In the list, 1–6 |
+| **1–9, \*, 0, #** | **Open that cell of the visible page directly**, laid out like the keypad. In the list, 1–6. `*` within 2 seconds of the left softkey locks the keypad instead |
 | Centre | Open |
 | Left softkey | Options (below) |
 | Right softkey | Exit, or Back in a folder |
