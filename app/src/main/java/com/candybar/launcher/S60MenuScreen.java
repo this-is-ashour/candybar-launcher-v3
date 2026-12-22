@@ -6,11 +6,13 @@ import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.net.Uri;
 import android.provider.Settings;
+
 import java.util.ArrayList;
 import java.util.List;
 
 /** S60 main menu: 3-column icon grid of every app. Also used for the inside of a folder. */
 public final class S60MenuScreen extends Screen {
+
     private final String folder;   // null = main menu, otherwise the folder shown
     private int selected = 0;
     private int firstRow = 0;
@@ -147,18 +149,30 @@ public final class S60MenuScreen extends Screen {
                 }
             });
         } else if (e.component != null) {
+            final String pkg = e.packageName();
             add(labels, actions, "Open", new Runnable() { @Override public void run() { open(e); } });
+            add(labels, actions, "Change icon", new Runnable() {
+                @Override public void run() { IconPickActivity.launch(ctx, pkg); }
+            });
+            if (CustomIcons.has(ctx, pkg)) {
+                add(labels, actions, "Reset icon", new Runnable() {
+                    @Override public void run() {
+                        CustomIcons.reset(ctx, pkg);
+                        host.toast("Icon reset");
+                    }
+                });
+            }
             add(labels, actions, "App info", new Runnable() {
                 @Override public void run() {
                     host.startSafe(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                            Uri.parse("package:" + e.packageName())));
+                            Uri.parse("package:" + pkg)));
                 }
             });
             add(labels, actions, "Settings", new Runnable() { @Override public void run() { host.showSettings(); } });
             if (folder != null) {
                 add(labels, actions, "Remove from folder", new Runnable() {
                     @Override public void run() {
-                        LockedFolders.removeApp(ctx, folder, e.packageName());
+                        LockedFolders.removeApp(ctx, folder, pkg);
                         host.reloadApps();
                         host.toast("Removed from folder");
                     }
@@ -168,7 +182,7 @@ public final class S60MenuScreen extends Screen {
                     @Override public void run() { pickFolder(e); }
                 });
                 add(labels, actions, "New folder", new Runnable() {
-                    @Override public void run() { askFolderName(null, null); }
+                    @Override public void run() { askFolderName(null, pkg); }
                 });
             }
         } else {
@@ -187,6 +201,7 @@ public final class S60MenuScreen extends Screen {
         String[] items = new String[names.size() + 1];
         items[0] = "New folder...";
         for (int i = 0; i < names.size(); i++) items[i + 1] = names.get(i);
+
         host.showPopup(new Popup(items, new Popup.OnPick() {
             @Override public void onPick(int i) {
                 if (i == 0) {
