@@ -6,18 +6,19 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.util.Log;
-
 import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
-/** Flat list of every launchable app (no "Tools" folder), favourites first. */
+/** Flat list of every launchable app (folders at the top, apps inside folders hidden), favourites first. */
 public final class AppRepo {
     /** Packages pinned to the top of the menu, in this order. */
     private static final List<String> PINNED = Arrays.asList(
@@ -41,12 +42,16 @@ public final class AppRepo {
     public static final String SMS_ICON_KEY = "com.android.mms";
     /** Our keypad web browser (BrowserActivity); icon key = the stock browser's. */
     public static final String ACTION_BROWSER = "candybar.browser", BROWSER_ICON_KEY = "com.android.browser";
+    /** A folder in the main menu: action = FOLDER_PREFIX + folder name. */
+    public static final String FOLDER_PREFIX = "candybar.folder:", FOLDER_ICON_KEY = "candybar.folder";
+
     /** J2ME stamp at the last reload: a game installed meanwhile triggers a menu reload on resume. */
     long gamesStamp;
 
     private final Context ctx;
     private List<AppEntry> apps = new ArrayList<>();
-
+    /** Every app, including the ones hidden inside folders (folder screens read from this). */
+    private List<AppEntry> all = new ArrayList<>();
     private Map<String, String> shellLabels = new HashMap<>();
 
     public AppRepo(Context ctx) { this.ctx = ctx; }
@@ -55,6 +60,8 @@ public final class AppRepo {
     public void setShellLabels(Map<String, String> labels) { shellLabels = labels; }
 
     public List<AppEntry> apps() { return apps; }
+
+    public List<AppEntry> all() { return all; }
 
     public void reload() {
         PackageManager pm = ctx.getPackageManager();
@@ -87,6 +94,7 @@ public final class AppRepo {
         if (!stockSms) list.add(new AppEntry(I18n.t("messages"), null, SMS_ICON_KEY, null, ACTION_MESSAGES));
         list.add(new AppEntry(shellLabels.containsKey(ACTION_BROWSER) ? shellLabels.get(ACTION_BROWSER) : "Web", null,
                 BROWSER_ICON_KEY, null, ACTION_BROWSER));
+
         final Collator coll = Collator.getInstance(new Locale("tr"));
         Collections.sort(list, new Comparator<AppEntry>() {
             @Override public int compare(AppEntry a, AppEntry b) {
@@ -96,8 +104,31 @@ public final class AppRepo {
                 return coll.compare(a.label, b.label);
             }
         });
+
+        all = new ArrayList<>(list);
+
+        // apps inside folders leave the main menu
+        Set<String> hidden = LockedFolders.hidden(ctx);
+        Iterator<AppEntry> it = list.iterator();
+        while (it.hasNext()) {
+            AppEntry e = it.next();
+            if (e.component != null && hidden.contains(e.packageName())) it.remove();
+        }
+
         list.add(new AppEntry(I18n.t("set_title"), null, "candybar.settings", null, ACTION_CANDYBAR_SETTINGS));
+
+        // folders go on top of the menu, in name order
+        List<String> folders = LockedFolders.names(ctx);
+        for (int i = folders.size() - 1; i >= 0; i--) {
+            String f = folders.get(i);
+            list.add(0, new AppEntry(f, null, FOLDER_ICON_KEY, folderIcon(), FOLDER_PREFIX + f));
+        }
+
         apps = list;
+    }
+
+    private android.graphics.drawable.Drawable folderIcon() {
+        return ctx.getResources().getDrawable(android.R.drawable.ic_menu_agenda);
     }
 
     private static int rank(String pkg) {
