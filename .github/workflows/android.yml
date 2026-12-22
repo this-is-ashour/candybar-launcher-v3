@@ -25,7 +25,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y librsvg2-bin
-          sed "s|/src|$PWD|g" scripts/gen-assets.sh | sh
+          sed "s|/src|$PWD|g; s|/samples|$PWD/samples|g" scripts/gen-assets.sh | sh
 
       - name: Build Debug APK
         run: gradle --no-daemon --no-watch-fs assembleDebug
