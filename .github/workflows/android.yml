@@ -1,0 +1,38 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+        - name: Build apk
+  # You may pin to the exact commit or the version.
+  # uses: MirkoMajkicProductDock/BuildAPK@24cc2d17f0c8e391166603bffe50f207b9d75859
+  uses: MirkoMajkicProductDock/BuildAPK@v0.0.1
+  with:
+    # Pass the flavour you want to build artefacts for
+    flavour: # optional, default is release
+             
+          name: candybar-launcher-apk
+          path: app/build/outputs/apk/debug/*.apk
+          
