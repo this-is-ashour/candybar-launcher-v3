@@ -175,6 +175,14 @@ public final class I18n {
         s("shell_se", "Sony Ericsson", "Sony Ericsson");
         s("skin_s60_blue", "S60 Mavi", "S60 Blue");
         s("skin_s60_night", "S60 Gece", "S60 Night");
+        s("skin_s60_silver", "S60 Gümüş (6600)", "S60 Silver (6600)");
+        s("skin_s60_xpress", "XpressMusic Kırmızı", "XpressMusic Red");
+        s("skin_s60_olive", "E-Serisi Zeytin", "E-Series Olive");
+        s("skin_s60_belle", "Symbian Belle Camgöbeği", "Symbian Belle Cyan");
+        s("skin_s60_gold", "Sirocco Altın", "Sirocco Gold");
+        s("skin_s60_n95_plum", "N95 Erik (v9.2)", "N95 Deep Plum (v9.2)");
+        s("skin_s60_n95_sand", "N95 Kum (v9.2)", "N95 Sand (v9.2)");
+        s("skin_s60_n95_8gb", "N95 8GB Siyah (v9.2)", "N95 8GB Black (v9.2)");
         s("shell_maemo", "Maemo (N900)", "Maemo (N900)");
         s("skin_maemo_blue", "Maemo Mavi", "Maemo Blue");
         s("skin_maemo_graphite", "Maemo Grafit", "Maemo Graphite");
