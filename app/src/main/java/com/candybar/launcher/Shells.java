@@ -9,11 +9,13 @@ public final class Shells {
     public static final String SE = "se";
     public static final String MAEMO = "maemo";
 
-    public static final String[] IDS = {N95, S60, SE, MAEMO};
+    public static final String[] IDS = {N95, S60, SE, MAEMO, "era_mono", "era_mid", "era_prime"};
 
     private Shells() { }
 
     public static Shell create(Context ctx, String id) {
+        RetroShell.Era era = RetroShell.find(id);
+        if (era != null) return new RetroShell(ctx, era);
         if (N95.equals(id)) return new N95Shell(ctx);
         if (SE.equals(id)) return new SeShell(ctx);
         if (MAEMO.equals(id)) return new MaemoShell(ctx);
@@ -21,6 +23,8 @@ public final class Shells {
     }
 
     public static String name(String id) {
+        RetroShell.Era era = RetroShell.find(id);
+        if (era != null) return era.name;
         if (N95.equals(id)) return "Nokia N95 (S60 3rd FP1)";
         return I18n.t("shell_" + id);
     }
