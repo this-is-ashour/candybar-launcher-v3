@@ -28,10 +28,25 @@ jobs:
           sed "s|/src|$PWD|g; s|/samples|$PWD/samples|g" scripts/gen-assets.sh | sh
 
       - name: Build Debug APK
-        run: gradle --no-daemon --no-watch-fs assembleDebug
+        run: |
+          set +e
+          gradle --no-daemon --no-watch-fs --console=plain assembleDebug > gradle-build.log 2>&1
+          echo "GRADLE_EXIT=$?" >> "$GITHUB_ENV"
+          cat gradle-build.log
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: CandybarLauncher-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Upload build log (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: gradle-build.log
+
+      - name: Fail if build failed
+        if: env.GRADLE_EXIT != '0'
+        run: exit 1
