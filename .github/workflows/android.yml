@@ -28,26 +28,7 @@ jobs:
           sed "s|/src|$PWD|g; s|/samples|$PWD/samples|g" scripts/gen-assets.sh | sh
 
       - name: Build Debug APK
-        run: |
-          set +e
-          gradle --no-daemon --no-watch-fs --console=plain clean assembleDebug > gradle-build.log 2>&1
-          code=$?
-          cat gradle-build.log
-          if [ "$code" != "0" ]; then
-            python3 - <<'PYEOF'
-import re
-lines = open("gradle-build.log", encoding="utf-8", errors="replace").read().splitlines()
-seen = 0
-for i, l in enumerate(lines):
-    if re.search(r"symbol:|location:|required:|found:|\.java:\d+:|error:|cannot find|incompatible|Compilation|What went wrong|Execution failed", l):
-        esc = l.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-        print("::error::" + esc)
-        seen += 1
-        if seen > 200:
-            break
-PYEOF
-            exit "$code"
-          fi
+        run: gradle --no-daemon --no-watch-fs clean assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
