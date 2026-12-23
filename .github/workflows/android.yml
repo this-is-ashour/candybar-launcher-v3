@@ -34,7 +34,8 @@ jobs:
           code=$?
           cat gradle-build.log
           if [ "$code" != "0" ]; then
-            sed -e 's/%/%25/g' -e 's/\r/%0D/g' gradle-build.log | awk '{ printf "%s%%0A", $0 }' | fold -w 9000 \
+            grep -nE "symbol:|location:|required:|found:|GameScreen|\.java:[0-9]+:|error:|cannot find|incompatible" gradle-build.log | head -150 \
+              | sed -e 's/%/%25/g' -e 's/\r/%0D/g' -e 's/\n/%0A/g' \
               | while IFS= read -r l; do echo "::error::$l"; done
             exit "$code"
           fi
