@@ -33,6 +33,10 @@ final class KeyLock {
     /** Left softkey pressed: remember it, the S60 sequence may follow with *. */
     void leftSoftkey() { lskAt = SystemClock.elapsedRealtime(); }
 
+    /** Drop any half-finished left-softkey + * sequence. Called on every lock/unlock so a stale LSK can't
+     *  make a later * press lock or unlock the keypad unexpectedly. */
+    void resetSequence() { lskAt = 0; }
+
     /** * pressed shortly after the left softkey (S60 lock / unlock sequence). */
     boolean sequenceComplete() {
         boolean ok = s60() && SystemClock.elapsedRealtime() - lskAt < SEQUENCE_MS;
@@ -42,6 +46,7 @@ final class KeyLock {
 
     /** Screen went off: lock now if so configured; returns true when it locked. */
     boolean onScreenOff() {
+        resetSequence();
         screenOffAt = SystemClock.elapsedRealtime();
         if (autoSeconds() == 0 && !locked) { locked = true; return true; }
         return false;

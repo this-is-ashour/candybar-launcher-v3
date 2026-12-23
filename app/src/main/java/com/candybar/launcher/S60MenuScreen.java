@@ -34,16 +34,24 @@ public final class S60MenuScreen extends Screen {
                 : LockedFolders.apps(host.getContext(), host.repo(), folder);
     }
 
+    /** Grid (default) or single-column list, chosen with Options > Change view. */
+    private boolean list() {
+        return host.getContext().getSharedPreferences("candybar", 0).getBoolean("menu_list_s60", false);
+    }
+
     @Override
     public void draw(Canvas c, Rect content) {
         S60Shell th = (S60Shell) host.shell();
         List<AppEntry> apps = apps();
         if (selected >= apps.size()) selected = Math.max(0, apps.size() - 1);
-        visibleRows = th.gridRows(content);
-        int row = selected / th.gridColumns();
+        boolean list = list();
+        int cols = list ? 1 : th.gridColumns();
+        visibleRows = list ? th.listRows(content) : th.gridRows(content);
+        int row = selected / cols;
         if (row < firstRow) firstRow = row;
         if (row >= firstRow + visibleRows) firstRow = row - visibleRows + 1;
-        th.drawMenu(c, content, apps, selected, firstRow);
+        if (list) th.drawMenuList(c, content, apps, selected, firstRow);
+        else th.drawMenu(c, content, apps, selected, firstRow);
     }
 
     @Override
@@ -54,7 +62,7 @@ public final class S60MenuScreen extends Screen {
             if (key == Keys.RSK || key == Keys.END) { host.pop(); return true; }
             return false;
         }
-        int cols = ((S60Shell) host.shell()).gridColumns();
+        int cols = list() ? 1 : ((S60Shell) host.shell()).gridColumns();
         switch (key) {
             case Keys.LEFT:
                 selected = (selected - 1 + n) % n;
@@ -132,6 +140,17 @@ public final class S60MenuScreen extends Screen {
         final Context ctx = host.getContext();
         final List<String> labels = new ArrayList<>();
         final List<Runnable> actions = new ArrayList<>();
+
+        if (folder == null && !(host.shell() instanceof RetroShell)) {   // the era shells draw their own grid
+            add(labels, actions, "Change view", new Runnable() {
+                @Override public void run() {
+                    android.content.SharedPreferences p = ctx.getSharedPreferences("candybar", 0);
+                    p.edit().putBoolean("menu_list_s60", !p.getBoolean("menu_list_s60", false)).apply();
+                    firstRow = 0;
+                    host.invalidate();
+                }
+            });
+        }
 
         if (e.action != null && e.action.startsWith(AppRepo.FOLDER_PREFIX)) {
             final String name = e.action.substring(AppRepo.FOLDER_PREFIX.length());

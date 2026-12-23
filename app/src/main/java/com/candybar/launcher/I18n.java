@@ -5,9 +5,13 @@ import java.util.Map;
 
 /** Runtime-switchable TR/EN strings (Android resources can't switch language per-app on KitKat cleanly). */
 public final class I18n {
-    public static final String TR = "tr", EN = "en";
+    public static final String TR = "tr", EN = "en", AR = "ar";
     private static String lang = TR;
     private static final Map<String, String[]> S = new HashMap<>();
+    /** Arabic overrides; any key missing here falls back to English in {@link #t}. */
+    private static final Map<String, String> AR_MAP = new HashMap<>();
+
+    private static void a(String key, String ar) { AR_MAP.put(key, ar); }
 
     private static void s(String key, String tr, String en) { S.put(key, new String[]{tr, en}); }
 
@@ -171,6 +175,10 @@ public final class I18n {
         s("hotspot_bad_password", "Şifre 8-63 karakter olmalı", "Password must be 8-63 characters");
         s("set_shell", "Arayüz", "Interface");
         s("set_skin", "Tema", "Theme");
+        s("set_font", "Yazı tipi", "Font");
+        s("font_default", "Varsayılan (Roboto)", "Default (Roboto)");
+        s("font_condensed", "Dar (Roboto Condensed)", "Condensed (Roboto Condensed)");
+        s("font_system", "Sistem yazı tipi", "System font");
         s("shell_s60", "Nokia Symbian", "Nokia Symbian");
         s("shell_se", "Sony Ericsson", "Sony Ericsson");
         s("skin_s60_blue", "S60 Mavi", "S60 Blue");
@@ -518,6 +526,8 @@ public final class I18n {
         s("set_none", "Yok", "None");
         s("set_vibrate_ring", "Çalarken titret", "Vibrate when ringing");
         s("set_key_tones", "Tuşlama sesleri", "Dial pad tones");
+        s("set_keypad_tones", "Tuş sesleri", "Keypad sounds");
+        s("set_keypad_tones_sum", "Tuş takımına her basışta bip sesi", "A beep on every keypad press");
         s("set_auto_brightness", "Otomatik parlaklık", "Auto brightness");
         s("set_brightness", "Parlaklık", "Brightness");
         s("set_timeout", "Ekran kapanma süresi", "Screen timeout");
@@ -549,35 +559,198 @@ public final class I18n {
         s("today", "Bugün", "Today");
         s("yesterday", "Dün", "Yesterday");
         s("launch_failed", "Açılamadı", "Could not open");
+        // built-in games
+        s("game_snake", "Yılan", "Snake");
+        s("game_tetris", "Tetris", "Tetris");
+        s("game_breakout", "Tuğla Kırma", "Breakout");
+        s("game_start", "Başlat", "Start");
+        s("game_pause", "Duraklat", "Pause");
+        s("game_resume", "Devam", "Resume");
+        s("game_paused", "Duraklatıldı", "Paused");
+        s("game_resume_hint", "Devam için orta tuş", "Centre key to resume");
+        s("game_over", "Oyun bitti", "Game over");
+        s("game_score", "Skor", "Score");
+        s("game_lives", "Can", "Lives");
+        s("game_ready", "Başlatmak için orta tuş", "Centre key to start");
+        s("game_retry", "Orta tuş: yeniden", "Centre: retry");
+    }
+
+    // Arabic (العربية): the most visible strings. Keys not listed here fall back to English.
+    static {
+        a("menu", "القائمة");
+        a("exit", "خروج");
+        a("back", "رجوع");
+        a("options", "خيارات");
+        a("select", "اختيار");
+        a("cancel", "إلغاء");
+        a("open", "فتح");
+        a("contacts", "جهات الاتصال");
+        a("language", "اللغة: العربية");
+        a("settings", "إعدادات كانديبار");
+        a("set_title", "الإعدادات");
+        a("system_settings", "إعدادات النظام");
+        a("on", "تشغيل");
+        a("off", "إيقاف");
+        a("ok", "موافق");
+        a("saved", "تم الحفظ");
+        a("save_failed", "تعذّر الحفظ");
+        a("change", "تغيير");
+        a("clear", "مسح");
+        a("today", "اليوم");
+        a("yesterday", "أمس");
+        a("launch_failed", "تعذّر الفتح");
+        a("messages", "الرسائل");
+        a("msg_none", "لا توجد رسائل");
+        a("msg_new", "رسالة جديدة");
+        a("msg_send", "إرسال");
+        a("msg_reply", "رد");
+        a("msg_call", "اتصال");
+        a("msg_delete", "حذف الرسالة");
+        a("msg_write", "كتابة رسالة");
+        a("msg_to", "رقم المستلم");
+        a("contacts_title", "اختيار جهة اتصال");
+        a("contacts_none", "لا توجد جهات اتصال");
+        a("contacts_filter", "بحث");
+        a("contact_new", "جهة اتصال جديدة");
+        a("contact_delete", "حذف جهة الاتصال");
+        a("contact_name", "الاسم");
+        a("contact_number", "الرقم");
+        a("contact_phone", "الهاتف");
+        a("dial_title", "طلب رقم");
+        a("dial_save", "حفظ في جهات الاتصال");
+        a("call_log", "آخر المكالمات");
+        a("call_none", "لا توجد مكالمات");
+        a("call_in", "وردة");
+        a("call_out", "صادرة");
+        a("call_missed", "لم يرد");
+        a("call_unknown", "رقم غير معروف");
+        a("files_root", "الملفات");
+        a("files_phone", "الهاتف");
+        a("files_sd", "بطاقة SD");
+        a("files_empty", "المجلد فارغ");
+        a("files_delete", "حذف");
+        a("files_rename", "إعادة تسمية");
+        a("files_new_folder", "مجلد جديد");
+        a("files_copy", "نسخ");
+        a("files_cut", "قص");
+        a("files_paste", "لصق هنا");
+        a("gallery_title", "المعرض");
+        a("gallery_empty", "لا توجد صور");
+        a("gallery_delete_q", "حذف هذه الصورة؟");
+        a("videos", "مقاطع الفيديو");
+        a("music_title", "الموسيقى");
+        a("music_empty", "لا توجد أغاني");
+        a("music_play", "تشغيل");
+        a("music_pause", "إيقاف مؤقت");
+        a("music_library", "المكتبة");
+        a("calc_title", "الآلة الحاسبة");
+        a("notes_title", "الملاحظات");
+        a("notes_new", "ملاحظة جديدة");
+        a("notes_save", "حفظ");
+        a("notes_edit", "تعديل");
+        a("clock_title", "الساعة");
+        a("clock_alarms", "المنبهات");
+        a("clock_stopwatch", "ساعة الإيقاف");
+        a("clock_timer", "المؤقت");
+        a("alarm_new", "منبه جديد");
+        a("alarm_title", "منبه");
+        a("alarm_delete", "حذف المنبه");
+        a("rec_title", "مسجل الصوت");
+        a("cam_photo", "صورة");
+        a("cam_video", "فيديو");
+        a("cam_shoot", "التقاط");
+        a("cam_saved", "تم الحفظ");
+        a("web_home", "الرئيسية");
+        a("web_go", "انتقال");
+        a("web_search", "بحث");
+        a("web_address", "العنوان / البحث");
+        a("set_network", "Wi-Fi والشبكات");
+        a("set_sound", "الصوت والاهتزاز");
+        a("set_display", "الشاشة والطاقة");
+        a("set_system", "الهاتف والنظام");
+        a("set_appearance", "الواجهة والمفاتيح");
+        a("set_shell", "الواجهة");
+        a("set_skin", "السمة");
+        a("set_font", "الخط");
+        a("set_24h", "تنسيق 24 ساعة");
+        a("set_language", "لغة المشغّل");
+        a("set_auto_time", "الوقت التلقائي");
+        a("set_brightness", "السطوع");
+        a("set_timeout", "مهلة إطفاء الشاشة");
+        a("set_battery", "البطارية");
+        a("set_storage", "التخزين");
+        a("set_about", "حول الهاتف");
+        a("set_profile", "الملف");
+        a("set_normal", "عادي");
+        a("set_silent", "صامت");
+        a("set_vibrate", "اهتزاز");
+        a("set_vol_ring", "نغمة الرنين");
+        a("set_vol_media", "الوسائط");
+        a("set_key_tones", "نغمات الأرقام");
+        a("set_keypad_tones", "أصوات المفاتيح");
+        a("set_keypad_tones_sum", "صوت صفير مع كل ضغطة على المفاتيح");
+        a("notifications", "الإشعارات");
+        a("notif_none", "لا توجد إشعارات");
+        a("quick_title", "الإعدادات السريعة");
+        a("power_off", "إيقاف التشغيل");
+        a("power_restart", "إعادة التشغيل");
+        a("power_screenshot", "لقطة الشاشة");
+        a("power_lock", "قفل المفاتيح");
+        a("lock_locked", "تم قفل المفاتيح");
+        a("lock_unlocked", "تم فتح القفل");
+        a("lock_unlock", "فتح القفل");
+        a("tasks_title", "التطبيقات المفتوحة");
+        a("game_snake", "الأفعى");
+        a("game_tetris", "تيتريس");
+        a("game_breakout", "كاسر الطوب");
+        a("game_start", "ابدأ");
+        a("game_pause", "إيقاف مؤقت");
+        a("game_resume", "متابعة");
+        a("game_paused", "متوقف مؤقتًا");
+        a("game_over", "انتهت اللعبة");
+        a("game_score", "النقاط");
+        a("game_lives", "الأرواح");
+        a("game_ready", "اضغط الزر الأوسط للبدء");
+        a("shell_n95", "نوكيا N95");
+        a("shell_s60", "نوكيا سمبيان");
+        a("shell_se", "سوني إريكسون");
+        a("shell_maemo", "ميمو (N900)");
     }
 
     private static final String[] DAYS_TR = {"Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"};
     private static final String[] DAYS_EN = {"Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"};
+    private static final String[] DAYS_AR = {"ح", "ن", "ث", "ر", "خ", "ج", "س"};
 
     /** "3 bildirim" / "1 notification". */
     public static String notifCount(int n) {
         return n == 1 ? t("notif_one") : String.format(java.util.Locale.US, t("notif_count"), n);
     }
 
-    public static void setLang(String l) { lang = EN.equals(l) ? EN : TR; }
+    public static void setLang(String l) { lang = EN.equals(l) ? EN : AR.equals(l) ? AR : TR; }
     public static String lang() { return lang; }
 
     public static String t(String key) {
         String[] v = S.get(key);
+        if (AR.equals(lang)) {
+            String ar = AR_MAP.get(key);
+            if (ar != null) return ar;
+            return v == null ? key : v[1];   // untranslated: fall back to English
+        }
         if (v == null) return key;
         return EN.equals(lang) ? v[1] : v[0];
     }
 
     private static final String[] DAYS_LONG_TR = {"Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"};
     private static final String[] DAYS_LONG_EN = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+    private static final String[] DAYS_LONG_AR = {"الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"};
 
     /** Full weekday name, dayOfWeek per java.util.Calendar (1 = Sunday). */
     public static String dayLong(int dayOfWeek) {
-        return (EN.equals(lang) ? DAYS_LONG_EN : DAYS_LONG_TR)[(dayOfWeek - 1) % 7];
+        return (AR.equals(lang) ? DAYS_LONG_AR : EN.equals(lang) ? DAYS_LONG_EN : DAYS_LONG_TR)[(dayOfWeek - 1) % 7];
     }
 
     /** Short weekday name, dayOfWeek per java.util.Calendar (1 = Sunday). */
     public static String day(int dayOfWeek) {
-        return (EN.equals(lang) ? DAYS_EN : DAYS_TR)[(dayOfWeek - 1) % 7];
+        return (AR.equals(lang) ? DAYS_AR : EN.equals(lang) ? DAYS_EN : DAYS_TR)[(dayOfWeek - 1) % 7];
     }
 }

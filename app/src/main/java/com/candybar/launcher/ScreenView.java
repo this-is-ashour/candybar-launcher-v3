@@ -23,6 +23,7 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
     private String toast;
     private boolean keyTest;
     private String lastKey = "";
+    private android.media.ToneGenerator tones;
 
     private final Runnable clearToast = new Runnable() {
         @Override public void run() { toast = null; invalidate(); }
@@ -165,6 +166,7 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
 
     public void lock() {
         keyLock.locked = true;
+        keyLock.resetSequence();
         goHome();
         toast(I18n.t("lock_locked"));
         lockChanged();
@@ -173,6 +175,7 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
     public void unlock() {
         boolean was = keyLock.locked;
         keyLock.locked = false;
+        keyLock.resetSequence();
         toast(I18n.t("lock_unlocked"));
         invalidate();
         if (was) lockChanged();
@@ -278,6 +281,10 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
             return;
         }
         if ("com.android.music".equals(e.packageName())) { openMusic(); return; }
+        if (e.action != null && e.action.startsWith(Games.ACTION)) {
+            push(Games.screen(this, e.action.substring(Games.ACTION.length())));
+            return;
+        }
         if (e.action != null && e.action.startsWith(J2me.ACTION_PREFIX)) {
             startSafe(J2me.startIntent(e.action.substring(J2me.ACTION_PREFIX.length())));
             return;
@@ -342,6 +349,13 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
         I18n.setLang(lang);
         prefs.edit().putString("lang", I18n.lang()).apply();
         reloadApps();
+        invalidate();
+    }
+
+    /** Re-apply the fonts after the user picked a font family in Settings (the N95 keeps its own font). */
+    public void applyFont() {
+        Fonts.reapply(getContext(), Shells.N95.equals(shell.id()));
+        invalidate();
     }
 
     // hotspot actions, used by HotspotScreen
@@ -459,6 +473,38 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
 
     // ---------------------------------------------------------------- input
 
+    /**
+     * Classic DTMF "keypad sound" on the dial-pad keys (0-9, *, #), when the user turned it on in Sound settings.
+     * Silent in the silent profile; never while the keypad is locked (so lock/unlock stays quiet).
+     */
+    private static final String PREF_KEY_TONES = "keypad_tones";
+    private static final int[] DTMF = {
+            android.media.ToneGenerator.TONE_DTMF_0, android.media.ToneGenerator.TONE_DTMF_1,
+            android.media.ToneGenerator.TONE_DTMF_2, android.media.ToneGenerator.TONE_DTMF_3,
+            android.media.ToneGenerator.TONE_DTMF_4, android.media.ToneGenerator.TONE_DTMF_5,
+            android.media.ToneGenerator.TONE_DTMF_6, android.media.ToneGenerator.TONE_DTMF_7,
+            android.media.ToneGenerator.TONE_DTMF_8, android.media.ToneGenerator.TONE_DTMF_9};
+
+    private void playKeyTone(int key, int keyCode) {
+        if (!prefs.getBoolean(PREF_KEY_TONES, false)) return;
+        android.media.AudioManager am = (android.media.AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
+        if (am != null && am.getRingerMode() == android.media.AudioManager.RINGER_MODE_SILENT) return;
+        int tone;
+        if (key == Keys.STAR) tone = android.media.ToneGenerator.TONE_DTMF_S;
+        else if (key == Keys.POUND) tone = android.media.ToneGenerator.TONE_DTMF_HASH;
+        else if (key == Keys.DIGIT) {
+            int d = keyCode - KeyEvent.KEYCODE_0;
+            if (d < 0 || d > 9) return;
+            tone = DTMF[d];
+        } else return;
+        try {
+            if (tones == null) tones = new android.media.ToneGenerator(android.media.AudioManager.STREAM_MUSIC, 80);
+            tones.startTone(tone, 130);
+        } catch (Exception e) {
+            tones = null;   // no tone generator on this device
+        }
+    }
+
     public boolean handleKey(int keyCode, KeyEvent ev) {
         android.util.Log.d("CANDYBAR", "key " + keyCode + " " + KeyEvent.keyCodeToString(keyCode));
         if (keyTest) {
@@ -467,6 +513,7 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
         }
         int key = Keys.map(keyCode);
         if (key == Keys.NONE) return false;
+        if (!keyLock.locked) playKeyTone(key, keyCode);
         if (keyLock.locked) {   // keypad lock: only the unlock sequence gets through
             if (lockListener != null) lockListener.onLockedKey();
             if (key == Keys.LSK && keyLock.s60()) {

@@ -415,9 +415,7 @@ final class MsgDraw {
     }
 
     static String clock(long ms) {
-        Calendar c = Calendar.getInstance();
-        c.setTimeInMillis(ms);
-        return String.format(Locale.US, "%02d:%02d", c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE));
+        return TimeFmt.hhmm(ms);
     }
 
     /** Today: time; this year: dd.mm; else dd.mm.yy. */

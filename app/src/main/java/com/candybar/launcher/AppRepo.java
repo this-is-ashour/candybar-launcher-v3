@@ -96,6 +96,8 @@ public final class AppRepo {
                 : I18n.t("messages"), null, SMS_ICON_KEY, null, ACTION_MESSAGES));
         list.add(new AppEntry(shellLabels.containsKey(ACTION_BROWSER) ? shellLabels.get(ACTION_BROWSER) : "Web", null,
                 BROWSER_ICON_KEY, null, ACTION_BROWSER));
+        for (String id : Games.IDS)   // our built-in classic games
+            list.add(new AppEntry(Games.label(id), null, Games.ACTION + id, null, Games.ACTION + id));
 
         final Collator coll = Collator.getInstance(new Locale("tr"));
         Collections.sort(list, new Comparator<AppEntry>() {

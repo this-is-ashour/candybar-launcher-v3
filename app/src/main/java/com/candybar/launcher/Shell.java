@@ -368,7 +368,7 @@ public abstract class Shell {
         Calendar now = Calendar.getInstance(), c = Calendar.getInstance();
         c.setTimeInMillis(ms);
         if (now.get(Calendar.YEAR) == c.get(Calendar.YEAR) && now.get(Calendar.DAY_OF_YEAR) == c.get(Calendar.DAY_OF_YEAR))
-            return String.format(Locale.US, "%02d:%02d", c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE));
+            return TimeFmt.hhmm(c);
         return String.format(Locale.US, "%02d.%02d", c.get(Calendar.DAY_OF_MONTH), c.get(Calendar.MONTH) + 1);
     }
 

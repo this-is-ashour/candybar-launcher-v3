@@ -62,6 +62,20 @@ final class SetPages {
             l.add(SetScreen.action(I18n.t("set_skin"), h.shell().skinName(h.shell().skin()), new Runnable() {
                 @Override public void run() { h.showSkinPicker(); }
             }));
+            if (!Shells.N95.equals(h.shell().id())) {   // the N95 interface has its own font
+                final android.content.SharedPreferences fp = ctx.getSharedPreferences("candybar", Context.MODE_PRIVATE);
+                final String[] famNames = {I18n.t("font_default"), I18n.t("font_condensed"), I18n.t("font_system")};
+                final String fam = fp.getString("font", "default");
+                int famCur = 0;
+                for (int i = 0; i < Fonts.FAMILY_IDS.length; i++) if (Fonts.FAMILY_IDS[i].equals(fam)) famCur = i;
+                l.add(SetScreen.choice(I18n.t("set_font"), famNames, famCur, new SetScreen.Choice() {
+                    @Override public void pick(int i) {
+                        fp.edit().putString("font", Fonts.FAMILY_IDS[i]).apply();
+                        h.applyFont();
+                        h.toast(I18n.t("saved"));
+                    }
+                }));
+            }
             final StatusInfo st = h.status();
             l.add(SetScreen.toggle(I18n.t("set_show_speed"), I18n.t("set_show_speed_sum"), st.showSpeed, new SetScreen.Toggle() {
                 @Override public void set(boolean on) {
@@ -286,6 +300,11 @@ final class SetPages {
             l.add(SetScreen.toggle(I18n.t("set_key_tones"), null, keyTones, new SetScreen.Toggle() {
                 @Override public void set(boolean on) { Settings.System.putInt(cr, Settings.System.DTMF_TONE_WHEN_DIALING, on ? 1 : 0); }
             }));
+            final android.content.SharedPreferences kp = ctx.getSharedPreferences("candybar", Context.MODE_PRIVATE);
+            l.add(SetScreen.toggle(I18n.t("set_keypad_tones"), I18n.t("set_keypad_tones_sum"), kp.getBoolean("keypad_tones", false),
+                    new SetScreen.Toggle() {
+                        @Override public void set(boolean on) { kp.edit().putBoolean("keypad_tones", on).apply(); }
+                    }));
             return l;
         }
     };
@@ -403,9 +422,12 @@ final class SetPages {
                 @Override public void set(boolean on) { Settings.System.putString(cr, Settings.System.TIME_12_24, on ? "24" : "12"); }
             }));
             l.add(SetScreen.action(I18n.t("set_date_time"), I18n.t("set_opens_stock"), stock(h, Settings.ACTION_DATE_SETTINGS)));
-            l.add(SetScreen.choice(I18n.t("set_language"), new String[]{"Türkçe", "English"}, I18n.EN.equals(I18n.lang()) ? 1 : 0,
+            int langCur = I18n.AR.equals(I18n.lang()) ? 2 : I18n.EN.equals(I18n.lang()) ? 1 : 0;
+            l.add(SetScreen.choice(I18n.t("set_language"), new String[]{"Türkçe", "English", "العربية"}, langCur,
                     new SetScreen.Choice() {
-                        @Override public void pick(int i) { h.setLanguage(i == 1 ? I18n.EN : I18n.TR); }
+                        @Override public void pick(int i) {
+                            h.setLanguage(i == 1 ? I18n.EN : i == 2 ? I18n.AR : I18n.TR);
+                        }
                     }));
             l.add(SetScreen.action(I18n.t("set_sys_language"), I18n.t("set_opens_stock"), stock(h, Settings.ACTION_LOCALE_SETTINGS)));
             l.add(SetScreen.page(I18n.t("set_storage"), storageSummary(), I18n.t("set_storage"), STORAGE));

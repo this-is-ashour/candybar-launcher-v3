@@ -41,6 +41,7 @@ public class LauncherActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN
                 | WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
                 | WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD);
+        TimeFmt.init(this);
         CandybarService.start(this);
         CandybarNotifications.ensureEnabled(this);
         CandybarNotifications.rebindIfNeeded(getApplicationContext());

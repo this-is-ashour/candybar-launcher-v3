@@ -341,7 +341,7 @@ public class S60Shell extends Shell {
         String date = String.format(Locale.US, "%s %02d.%02d.%04d", I18n.day(cal.get(Calendar.DAY_OF_WEEK)),
                 cal.get(Calendar.DAY_OF_MONTH), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.YEAR));
         c.drawText(date, rf.left + 5, 40, tp);
-        String time = String.format(Locale.US, "%02d:%02d", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
+        String time = TimeFmt.hhmm(cal);
         tp.setTypeface(Fonts.BOLD);
         float tx = rf.right - 5 - tp.measureText(time);
         c.drawText(time, tx, 40, tp);
@@ -494,8 +494,7 @@ public class S60Shell extends Shell {
     }
 
     private static String clock() {
-        Calendar cal = Calendar.getInstance();
-        return String.format(Locale.US, "%02d:%02d", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
+        return TimeFmt.hhmm(Calendar.getInstance());
     }
 
     private void shadowText(Canvas c, String t, float x, float y, int color) {
@@ -627,6 +626,46 @@ public class S60Shell extends Shell {
                 String label = TextUtils.ellipsize(e.label, tp, cw - 6, TextUtils.TruncateAt.END).toString();
                 c.drawText(label, l + (cw - tp.measureText(label)) / 2f, t + ch - 7, tp);
             }
+        }
+        if (scroll) drawScrollbar(c, a.right - 5, a.top + 3, a.bottom - 3, rows, totalRows, firstRow);
+    }
+
+    public int listRows(Rect a) { return Math.max(1, a.height() / 46); }
+
+    /** Single-column list view of the menu (Options > Change view): icon left, label right. */
+    public void drawMenuList(Canvas c, Rect a, List<AppEntry> apps, int selected, int firstRow) {
+        p.setColor(0xFF000000);
+        p.setShader(new LinearGradient(0, a.top, 0, a.bottom, pal.menuTop, pal.menuBottom, Shader.TileMode.CLAMP));
+        c.drawRect(a, p);
+        p.setShader(null);
+        int rows = listRows(a), totalRows = apps.size();
+        boolean scroll = totalRows > rows;
+        float rowH = a.height() / (float) rows;
+        for (int r = 0; r < rows; r++) {
+            int idx = firstRow + r;
+            if (idx >= apps.size()) break;
+            AppEntry e = apps.get(idx);
+            float l = a.left, t = a.top + r * rowH;
+            if (idx == selected) {
+                rf.set(l + 2, t + 1, a.right - 2, t + rowH - 1);
+                drawHighlight(c, rf);
+            }
+            float isz = Math.min(34, rowH - 8), ix = l + 6, iy = t + (rowH - isz) / 2f;
+            if (e.action != null && e.action.startsWith(AppRepo.FOLDER_PREFIX)) {
+                String fname = e.action.substring(AppRepo.FOLDER_PREFIX.length());
+                drawFolderIcon(c, ix, iy, !LockedFolders.pin(ctx, fname).isEmpty());
+            } else {
+                Bitmap b = appIcon(e);
+                if (b != null) {
+                    rf.set(ix, iy, ix + isz, iy + isz);
+                    c.drawBitmap(b, null, rf, bp);
+                }
+            }
+            tp.setTypeface(idx == selected ? Fonts.BOLD : Fonts.NORMAL);
+            tp.setTextSize(13);
+            tp.setColor(idx == selected && pal.dark ? 0xFFFFFFFF : pal.menuText);
+            String label = TextUtils.ellipsize(e.label, tp, a.width() - isz - 20, TextUtils.TruncateAt.END).toString();
+            c.drawText(label, ix + isz + 8, t + rowH / 2f + 5, tp);
         }
         if (scroll) drawScrollbar(c, a.right - 5, a.top + 3, a.bottom - 3, rows, totalRows, firstRow);
     }

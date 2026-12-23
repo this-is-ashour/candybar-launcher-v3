@@ -145,8 +145,7 @@ public final class MaemoShell extends Shell {
     }
 
     static String clock() {
-        Calendar cal = Calendar.getInstance();
-        return String.format(Locale.US, "%02d:%02d", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
+        return TimeFmt.hhmm(Calendar.getInstance());
     }
 
     // ---------------------------------------------------------------- softkeys (the N900 had none; our phone needs labels)
@@ -204,7 +203,7 @@ public final class MaemoShell extends Shell {
         }
         // --- clock widget, right side
         Calendar cal = Calendar.getInstance();
-        String time = String.format(Locale.US, "%d:%02d", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
+        String time = TimeFmt.hhmm(cal);
         String date = I18n.day(cal.get(Calendar.DAY_OF_WEEK)) + " " + String.format(Locale.US, "%02d.%02d.%d",
                 cal.get(Calendar.DAY_OF_MONTH), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.YEAR));
         float cw = 132, ch = 64, cl = a.right - cw - 8, ct = top + SC_ICON + 30;

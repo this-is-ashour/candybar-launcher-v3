@@ -9,11 +9,12 @@ public final class Shells {
     public static final String SE = "se";
     public static final String MAEMO = "maemo";
 
-    public static final String[] IDS = {N95, S60, SE, MAEMO, "era_mono", "era_mid", "era_prime"};
+    public static final String[] IDS = {N95, S60, SE, MAEMO, "era_mono", "era_mid", "era_prime", "era_anna"};
 
     private Shells() { }
 
     public static Shell create(Context ctx, String id) {
+        TimeFmt.init(ctx);
         Fonts.use(ctx, N95.equals(id));
         RetroShell.Era era = RetroShell.find(id);
         if (era != null) return new RetroShell(ctx, era);

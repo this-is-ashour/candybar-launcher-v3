@@ -105,6 +105,7 @@ public final class N95Menu {
         if (userFolder(e) != null) return ROOT;
         String f = saved.get(key(e));
         if (f == null && e.action != null && e.action.startsWith(J2me.ACTION_PREFIX)) f = GAMES;
+        if (f == null && e.action != null && e.action.startsWith(Games.ACTION)) f = GAMES;
         if (f == null) f = PLACE.get(builtInKey(e));
         return f != null ? f : APPS;
     }

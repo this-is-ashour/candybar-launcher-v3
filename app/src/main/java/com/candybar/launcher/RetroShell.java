@@ -30,6 +30,9 @@ public final class RetroShell extends S60Shell {
                 0xFF0C1B33, 0xFFFFB238, 0xFF111111, 6),
         new Era("era_prime", "Prime Dark", 4, 68, 0xFF1B2130, 0xFF05070B, 0xCC000000,
                 0xFFFFFFFF, 0xFF1AA7E8, 0xFFFFFFFF, 12),
+        // Symbian Anna (2011): the bright blue rounded-icon look of the Symbian^3 update.
+        new Era("era_anna", "Symbian Anna", 3, 76, 0xFF0B5FBF, 0xFF3E97E6, 0xFF0A4E9E,
+                0xFFFFFFFF, 0xFFFFFFFF, 0xFF0A4E9E, 10),
     };
 
     private static final int TOP = 28, BOTTOM = 24;
@@ -84,8 +87,7 @@ public final class RetroShell extends S60Shell {
             fill(c, 4 + i * 5, 19 - i * 4, 7 + i * 5, 22,
                  s.inService && i < s.signalLevel ? barText() : 0x55808080, 0);
         Calendar now = Calendar.getInstance();
-        String time = String.format(Locale.US, "%02d:%02d",
-                now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE));
+        String time = TimeFmt.hhmm(now);
         text(c, title != null ? title : time, w / 2f, 19, w - 100, barText(), 13, Paint.Align.CENTER);
         text(c, (s.charging ? "+" : "") + s.batteryPercent + "%", w - 4, 19, 45, barText(), 11, Paint.Align.RIGHT);
     }

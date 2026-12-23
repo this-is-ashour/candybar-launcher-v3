@@ -156,8 +156,7 @@ public final class N95Shell extends Shell {
     }
 
     private static String clock() {
-        Calendar cal = Calendar.getInstance();
-        return String.format(Locale.US, "%02d:%02d", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
+        return TimeFmt.hhmm(Calendar.getInstance());
     }
 
     @Override

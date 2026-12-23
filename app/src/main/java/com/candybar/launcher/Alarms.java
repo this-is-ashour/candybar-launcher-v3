@@ -51,7 +51,7 @@ public final class Alarms {
             return a;
         }
 
-        public String time() { return String.format(Locale.US, "%02d:%02d", hour, minute); }
+        public String time() { return TimeFmt.hhmm(hour, minute); }
     }
 
     static final String KIND_ALARM = "alarm", KIND_TIMER = "timer";

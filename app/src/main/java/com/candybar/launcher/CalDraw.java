@@ -36,7 +36,7 @@ final class CalDraw {
         if (e.allDay) return e.birthday ? "★" : I18n.t("cal_all_day");
         Calendar c = Calendar.getInstance();
         c.setTimeInMillis(e.begin);
-        return String.format(Locale.US, "%02d:%02d", c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE));
+        return TimeFmt.hhmm(c);
     }
 
     // ---------------------------------------------------------------- month
@@ -178,8 +178,7 @@ final class CalDraw {
         Calendar b = Calendar.getInstance(), x = Calendar.getInstance();
         b.setTimeInMillis(e.begin);
         x.setTimeInMillis(e.end);
-        return String.format(Locale.US, "%02d:%02d – %02d:%02d", b.get(Calendar.HOUR_OF_DAY), b.get(Calendar.MINUTE),
-                x.get(Calendar.HOUR_OF_DAY), x.get(Calendar.MINUTE));
+        return TimeFmt.hhmm(b) + " – " + TimeFmt.hhmm(x);
     }
 
     // ---------------------------------------------------------------- detail (label / value lines)

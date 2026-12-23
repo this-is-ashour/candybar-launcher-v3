@@ -157,7 +157,7 @@ public final class AlarmActivity extends Activity {
             float t = (System.currentTimeMillis() / 400) % 2 == 0 ? 0 : 3;   // bell sways
             bell(c, w / 2f + (t == 0 ? -2 : 2), h * 0.22f, accent);
             Calendar cal = Calendar.getInstance();
-            String time = String.format(Locale.US, "%02d:%02d", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE));
+            String time = TimeFmt.hhmm(cal);
             tp.setTypeface(Fonts.LIGHT);
             tp.setTextSize(52);
             tp.setColor(shell.listText(false));
