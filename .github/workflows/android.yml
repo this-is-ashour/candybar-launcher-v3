@@ -34,8 +34,7 @@ jobs:
           code=$?
           cat gradle-build.log
           if [ "$code" != "0" ]; then
-            grep -nE "\.java:[0-9]+:|error:|cannot find|symbol:|location:|incompatible|Compilation|FAILURE|What went wrong|Execution failed" gradle-build.log | head -150 \
-              | sed -e 's/%/%25/g' -e 's/\r/%0D/g' -e 's/\n/%0A/g' \
+            sed -e 's/%/%25/g' -e 's/\r/%0D/g' gradle-build.log | awk '{ printf "%s%%0A", $0 }' | fold -w 9000 \
               | while IFS= read -r l; do echo "::error::$l"; done
             exit "$code"
           fi
