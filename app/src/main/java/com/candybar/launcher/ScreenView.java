@@ -475,6 +475,7 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
 
     /**
      * Classic DTMF "keypad sound" on the dial-pad keys (0-9, *, #), when the user turned it on in Sound settings.
+     * Tone map: 0-9 -> TONE_DTMF_0..9, * -> TONE_DTMF_S, # -> TONE_DTMF_P (Android ToneGenerator naming).
      * Silent in the silent profile; never while the keypad is locked (so lock/unlock stays quiet).
      */
     private static final String PREF_KEY_TONES = "keypad_tones";
@@ -491,7 +492,7 @@ public final class ScreenView extends View implements StatusInfo.Listener, Candy
         if (am != null && am.getRingerMode() == android.media.AudioManager.RINGER_MODE_SILENT) return;
         int tone;
         if (key == Keys.STAR) tone = android.media.ToneGenerator.TONE_DTMF_S;
-        else if (key == Keys.POUND) tone = android.media.ToneGenerator.TONE_DTMF_HASH;
+        else if (key == Keys.POUND) tone = android.media.ToneGenerator.TONE_DTMF_P;
         else if (key == Keys.DIGIT) {
             int d = keyCode - KeyEvent.KEYCODE_0;
             if (d < 0 || d > 9) return;
