@@ -29,14 +29,21 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          code=0
-          gradle --no-daemon --no-watch-fs --console=plain assembleDebug > /tmp/gradle.log 2>&1 || code=$?
+          set +e
+          gradle --no-daemon --no-watch-fs --console=plain assembleDebug > /tmp/gradle.log 2>&1
+          echo "GRADLE_EXIT=$?" >> "$GITHUB_ENV"
           cat /tmp/gradle.log
-          if [ "$code" != "0" ]; then
-            grep -nE "\.java:[0-9]+:|error:|What went wrong|Compilation" /tmp/gradle.log | head -80 \
-              | while IFS= read -r l; do echo "::error::$l"; done
-            exit "$code"
-          fi
+
+      - name: Upload build log (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: /tmp/gradle.log
+
+      - name: Fail if build failed
+        if: failure()
+        run: exit 1
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
