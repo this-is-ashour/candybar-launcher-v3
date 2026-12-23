@@ -102,7 +102,7 @@ abstract class GameScreen extends Screen {
         tp.setTextSize(Math.min(28, a.width() / 8f));
         tp.setColor(0xFFFFFFFF);
         c.drawText(big, cx - tp.measureText(big) / 2f, a.centerY() - 4, tp);
-        tp.setTypeface(Typeface.NORMAL);
+        tp.setTypeface(Fonts.NORMAL);
         tp.setTextSize(Math.min(15, a.width() / 14f));
         tp.setColor(0xFFCCCCCC);
         c.drawText(small, cx - tp.measureText(small) / 2f, a.centerY() + 18, tp);
